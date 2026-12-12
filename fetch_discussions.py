@@ -1,15 +1,18 @@
-"""Kaggle コンペの Discussion を取得し、デスクトップに .txt で出力するスクリプト。
+"""Fetch the discussions of a Kaggle competition and save them as a .txt on the Desktop.
 
-前提:
-    pip install --upgrade kaggle        # Kaggle CLI 2.2.0 以上
-    kaggle auth login                   # もしくは KAGGLE_API_TOKEN / ~/.kaggle/access_token
+Requirements (Python 3.11+):
+    pip install --upgrade kaggle six    # Kaggle CLI 2.2.0 or later
+    kaggle auth login                   # or KAGGLE_API_TOKEN / ~/.kaggle/access_token
 
-使い方:
+Usage:
     python fetch_discussions.py <competition>
     python fetch_discussions.py <competition> --max-topics 30 --sort-by top
-    python fetch_discussions.py <competition> --split      # トピックごとに別ファイル
+    python fetch_discussions.py <competition> --split      # one file per topic
 
-<competition> はコンペ URL の末尾 (例: https://www.kaggle.com/competitions/titanic なら titanic)。
+<competition> is the last part of the competition URL
+(e.g. https://www.kaggle.com/competitions/titanic -> titanic).
+
+This file is ASCII-only on purpose, so it runs whatever encoding it is saved in.
 """
 
 from __future__ import annotations
@@ -23,28 +26,29 @@ from pathlib import Path
 
 from kaggle.api.kaggle_api_extended import KaggleApi
 
-TOPICS_PER_PAGE = 20  # Kaggle API のトピック一覧の 1 ページあたり件数
+DESKTOP_JA = "\u30c7\u30b9\u30af\u30c8\u30c3\u30d7"  # "Desktop" in Japanese
+TOPICS_PER_PAGE = 20  # topics per page returned by the Kaggle API
 
 
 def desktop_dir() -> Path:
-    """デスクトップのパスを返す (Windows の OneDrive デスクトップにも対応)。"""
+    """Return the Desktop folder (also handles the OneDrive Desktop on Windows)."""
     home = Path.home()
     candidates = [
         home / "Desktop",
         home / "OneDrive" / "Desktop",
-        home / "OneDrive" / "デスクトップ",
-        home / "デスクトップ",
+        home / "OneDrive" / DESKTOP_JA,
+        home / DESKTOP_JA,
     ]
     for path in candidates:
         if path.is_dir():
             return path
-    # 見つからなければ作成する
+    # create it if none exists
     candidates[0].mkdir(parents=True, exist_ok=True)
     return candidates[0]
 
 
 def html_to_text(content: str) -> str:
-    """HTML 本文を読みやすいプレーンテキストに変換する。"""
+    """Convert an HTML message body to readable plain text."""
     text = re.sub(r"(?i)<br\s*/?>", "\n", content)
     text = re.sub(r"(?i)</(p|div|h[1-6]|li|pre|blockquote|tr)>", "\n", text)
     text = re.sub(r"(?i)<li[^>]*>", "- ", text)
@@ -68,7 +72,7 @@ def fmt_date(value) -> str:
 
 
 def fetch_topics(api: KaggleApi, competition: str, sort_by: str | None, max_topics: int | None):
-    """トピック一覧をページをまたいで取得する。"""
+    """Fetch the topic list across all pages."""
     topics = []
     page = 1
     while True:
@@ -84,7 +88,7 @@ def fetch_topics(api: KaggleApi, competition: str, sort_by: str | None, max_topi
 
 
 def render_messages(messages, depth: int = 0) -> list[str]:
-    """メッセージとその返信ツリーをインデント付きのテキストにする。"""
+    """Render messages and their reply tree as indented text."""
     lines: list[str] = []
     indent = "    " * depth
     for m in messages or []:
@@ -120,17 +124,17 @@ def safe_filename(name: str, limit: int = 80) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Kaggle Discussion をデスクトップに .txt で保存します")
-    parser.add_argument("competition", help="コンペ名 (URL の末尾, 例: titanic)")
-    parser.add_argument("--max-topics", type=int, default=None, help="取得するトピック数の上限 (既定: すべて)")
+    parser = argparse.ArgumentParser(description="Save Kaggle competition discussions to a .txt file on the Desktop")
+    parser.add_argument("competition", help="competition name (last part of the URL, e.g. titanic)")
+    parser.add_argument("--max-topics", type=int, default=None, help="maximum number of topics to fetch (default: all)")
     parser.add_argument(
         "--sort-by",
         default=None,
         choices=KaggleApi.valid_topic_sort_by,
-        help="トピックの並び順",
+        help="topic sort order",
     )
-    parser.add_argument("--split", action="store_true", help="トピックごとに別の .txt に分けて保存する")
-    parser.add_argument("--out-dir", type=Path, default=None, help="出力先 (既定: デスクトップ)")
+    parser.add_argument("--split", action="store_true", help="save each topic to its own .txt file")
+    parser.add_argument("--out-dir", type=Path, default=None, help="output folder (default: Desktop)")
     args = parser.parse_args(argv)
 
     api = KaggleApi()
@@ -140,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Fetching topic list for '{args.competition}' ...")
     topics = fetch_topics(api, args.competition, args.sort_by, args.max_topics)
     if not topics:
-        print("Discussion が見つかりませんでした。")
+        print("No discussions found.")
         return 1
     print(f"{len(topics)} topics found.")
 
@@ -154,8 +158,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{i}/{len(topics)}] #{topic.id} {topic.title}")
         try:
             text = render_topic(api, args.competition, topic)
-        except Exception as exc:  # 1 件失敗しても残りは続ける
-            print(f"  -> 取得失敗: {exc}", file=sys.stderr)
+        except Exception as exc:  # keep going if one topic fails
+            print(f"  -> failed: {exc}", file=sys.stderr)
             continue
         if args.split:
             path = out_dir / f"{topic.id}_{safe_filename(topic.title)}.txt"
@@ -164,7 +168,7 @@ def main(argv: list[str] | None = None) -> int:
             sections.append(text)
 
     if args.split:
-        print(f"保存しました: {out_dir}")
+        print(f"Saved: {out_dir}")
     else:
         path = out_dir / f"{args.competition}_discussions_{stamp}.txt"
         header = (
@@ -173,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             f"Topics: {len(sections)}\n\n"
         )
         path.write_text(header + "\n".join(sections), encoding="utf-8")
-        print(f"保存しました: {path}")
+        print(f"Saved: {path}")
     return 0
 
 
