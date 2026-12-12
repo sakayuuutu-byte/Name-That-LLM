@@ -21,6 +21,7 @@ import argparse
 import html
 import re
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
@@ -28,6 +29,35 @@ from kaggle.api.kaggle_api_extended import KaggleApi
 
 DESKTOP_JA = "\u30c7\u30b9\u30af\u30c8\u30c3\u30d7"  # "Desktop" in Japanese
 TOPICS_PER_PAGE = 20  # topics per page returned by the Kaggle API
+RETRY_STATUS = {429, 500, 502, 503, 504}  # rate limit / temporary server errors
+
+
+def http_status(exc: Exception) -> int | None:
+    response = getattr(exc, "response", None)
+    status = getattr(response, "status_code", None)
+    if status is None:
+        for code in RETRY_STATUS:
+            if f"{code} " in str(exc):
+                return code
+    return status
+
+
+def call_with_retry(func, *args, retries: int = 6, base_wait: float = 10.0, **kwargs):
+    """Call func, waiting and retrying on 429 Too Many Requests / 5xx errors."""
+    for attempt in range(retries + 1):
+        try:
+            return func(*args, **kwargs)
+        except Exception as exc:
+            status = http_status(exc)
+            if status not in RETRY_STATUS or attempt == retries:
+                raise
+            wait = min(base_wait * (2 ** attempt), 300.0)
+            response = getattr(exc, "response", None)
+            retry_after = getattr(response, "headers", {}).get("Retry-After") if response is not None else None
+            if retry_after and str(retry_after).isdigit():
+                wait = max(wait, float(retry_after))
+            print(f"  -> HTTP {status}, waiting {wait:.0f}s before retry ({attempt + 1}/{retries})", file=sys.stderr)
+            time.sleep(wait)
 
 
 def desktop_dir() -> Path:
@@ -76,7 +106,7 @@ def fetch_topics(api: KaggleApi, competition: str, sort_by: str | None, max_topi
     topics = []
     page = 1
     while True:
-        response = api.competition_list_topics(competition=competition, sort_by=sort_by, page=page)
+        response = call_with_retry(api.competition_list_topics, competition=competition, sort_by=sort_by, page=page)
         batch = list(response.topics or [])
         topics.extend(batch)
         if max_topics is not None and len(topics) >= max_topics:
@@ -104,7 +134,7 @@ def render_messages(messages, depth: int = 0) -> list[str]:
 
 
 def render_topic(api: KaggleApi, competition: str, topic) -> str:
-    response = api.competition_list_topic_messages(competition, int(topic.id), page_size=-1)
+    response = call_with_retry(api.competition_list_topic_messages, competition, int(topic.id), page_size=-1)
     lines = [
         "=" * 80,
         f"Topic #{topic.id}: {topic.title}",
@@ -135,6 +165,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--split", action="store_true", help="save each topic to its own .txt file")
     parser.add_argument("--out-dir", type=Path, default=None, help="output folder (default: Desktop)")
+    parser.add_argument(
+        "--delay", type=float, default=2.0, help="seconds to wait between topics, to avoid rate limits (default: 2)"
+    )
+    parser.add_argument(
+        "--topic-ids", type=int, nargs="+", default=None, help="fetch only these topic ids (e.g. ones that failed)"
+    )
     args = parser.parse_args(argv)
 
     api = KaggleApi()
@@ -142,7 +178,10 @@ def main(argv: list[str] | None = None) -> int:
 
     out_dir = args.out_dir or desktop_dir()
     print(f"Fetching topic list for '{args.competition}' ...")
-    topics = fetch_topics(api, args.competition, args.sort_by, args.max_topics)
+    topics = fetch_topics(api, args.competition, args.sort_by, None if args.topic_ids else args.max_topics)
+    if args.topic_ids:
+        wanted = set(args.topic_ids)
+        topics = [t for t in topics if int(t.id) in wanted]
     if not topics:
         print("No discussions found.")
         return 1
@@ -154,12 +193,16 @@ def main(argv: list[str] | None = None) -> int:
         out_dir.mkdir(parents=True, exist_ok=True)
 
     sections: list[str] = []
+    failed: list[int] = []
     for i, topic in enumerate(topics, 1):
+        if i > 1 and args.delay > 0:
+            time.sleep(args.delay)
         print(f"[{i}/{len(topics)}] #{topic.id} {topic.title}")
         try:
             text = render_topic(api, args.competition, topic)
         except Exception as exc:  # keep going if one topic fails
             print(f"  -> failed: {exc}", file=sys.stderr)
+            failed.append(int(topic.id))
             continue
         if args.split:
             path = out_dir / f"{topic.id}_{safe_filename(topic.title)}.txt"
@@ -174,10 +217,19 @@ def main(argv: list[str] | None = None) -> int:
         header = (
             f"Competition: {args.competition}\n"
             f"Fetched: {datetime.now():%Y-%m-%d %H:%M}\n"
-            f"Topics: {len(sections)}\n\n"
+            f"Topics: {len(sections)}\n"
+            + (f"Failed topic ids: {' '.join(map(str, failed))}\n" if failed else "")
+            + "\n"
         )
         path.write_text(header + "\n".join(sections), encoding="utf-8")
         print(f"Saved: {path}")
+    if failed:
+        print(f"\n{len(failed)} topics failed. Retry them with:", file=sys.stderr)
+        print(
+            f"  python fetch_discussions.py {args.competition} --topic-ids {' '.join(map(str, failed))}",
+            file=sys.stderr,
+        )
+        return 2
     return 0
 
 
