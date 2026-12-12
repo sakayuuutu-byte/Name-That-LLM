@@ -1,0 +1,4 @@
+# Kaggle discussion exports (forum content, not for the repo)
+*_discussions_*.txt
+*_discussions_clean.txt
+__pycache__/
