@@ -3,8 +3,11 @@ Name That LLM
 
 ## Approach notes
 
-- Data: 18 models x 150 prompts. Every prompt was answered once by each model.
-- `src/tfidf_model.py`: char + word TF-IDF + LR (GroupKFold-by-prompt CV acc 34.3%).
-- `src/ntl_post.py`: clusters test texts into prompt groups (ARI 0.93 on train) and
-  solves a one-to-one Hungarian assignment per group -> CV acc 43.8% (+9.5pt).
-  Ensemble its output with UltraBERT probabilities via `ensemble()`, then `assign_by_prompt()`.
+- Metric: balanced accuracy. Hidden test ~4000 rows, uneven model mix, few passages per prompt.
+- Baseline: UltraBERT-380M 5-fold (public notebook), ~0.60 LB.
+- NEGATIVE: hard Hungarian "one model per prompt" assignment scored 0.380 (forum reports the same).
+  Train's 18-per-prompt structure does not carry over to the test.
+- `notebooks/cell3_ensemble_assign.py`: safe post-processing, one switch per submission:
+  1. `SINKHORN_ITERS = 2` (partial class balancing)
+  2. `CENTER_W = 0.25` (light centring inside strict content clusters)
+  3. `W_TFIDF = 0.1` (weak TF-IDF blend)
