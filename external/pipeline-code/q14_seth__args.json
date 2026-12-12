@@ -1,0 +1,40 @@
+{
+ "name": "q14_seth",
+ "backbone": "Qwen3-14B-Base",
+ "keep": 36,
+ "r": 16,
+ "pool_n": 235000,
+ "pool_src": "pool_v12pp_1106_hole20.parquet",
+ "s1_epochs": 2,
+ "tok_budget": 3600,
+ "max_targets": 20,
+ "max_len": 384,
+ "max_total": 1280,
+ "lr1": 0.0001,
+ "seed": 0,
+ "s1_deadline_h": 0,
+ "min_panel": 12,
+ "p_dis": 0.08,
+ "sizes": [
+  1,
+  4
+ ],
+ "rho_same": 0.25,
+ "holdout": 300,
+ "resume": 1,
+ "eval_h": 0.1,
+ "eval_lite": 2,
+ "job_h": 0.1,
+ "smoke": 0,
+ "set": {
+  "sep_ids": [
+   271,
+   50524
+  ],
+  "eos_id": 151643,
+  "layout": "passage eos [sep passage eos]*; span = passage + eos, first token of the input not pooled",
+  "max_total_infer": 1536,
+  "passes": 2
+ },
+ "eos_id": 151643
+}

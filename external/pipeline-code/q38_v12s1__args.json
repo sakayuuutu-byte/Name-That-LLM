@@ -1,0 +1,23 @@
+{
+ "name": "q38_v12",
+ "backbone": "Qwen3.8-27B",
+ "keep": 32,
+ "r": 16,
+ "pool_n": 190000,
+ "s1_epochs": 2,
+ "s2_epochs": 2,
+ "bs": 16,
+ "max_len": 384,
+ "seed": 0,
+ "lr1": 0.0001,
+ "lr2": 5e-05,
+ "folds": "0,1,2,3,4",
+ "full": 1,
+ "s1_ckpt": "",
+ "s2_aug": 0,
+ "pool_src": "ntl_open_pool.parquet",
+ "save_feats": 1,
+ "s1_deadline_h": 4.3,
+ "s2_extra": "",
+ "s2_fill": 0
+}

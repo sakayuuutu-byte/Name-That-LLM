@@ -1,0 +1,23 @@
+{
+ "name": "q8_v12pp",
+ "backbone": "Qwen3-8B-Base",
+ "keep": 34,
+ "r": 16,
+ "pool_n": 235000,
+ "s1_epochs": 2,
+ "s2_epochs": 2,
+ "bs": 16,
+ "max_len": 384,
+ "seed": 0,
+ "lr1": 0.0001,
+ "lr2": 5e-05,
+ "folds": "",
+ "full": 0,
+ "s1_ckpt": "",
+ "s2_aug": 0,
+ "pool_src": "pool_v12pp_1106.parquet",
+ "save_feats": 1,
+ "s1_deadline_h": 7.0,
+ "s2_extra": "",
+ "s2_fill": 0
+}

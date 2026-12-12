@@ -1,0 +1,7 @@
+{
+ "keep": 64,
+ "r": 16,
+ "max_len": 384,
+ "quant": "nf4",
+ "stage": 1
+}
