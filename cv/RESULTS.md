@@ -34,3 +34,17 @@ All true glm/flash/fable rows are already inside the top 40%. Reading more rows 
 Weakest: gemini-3.7-flash 0.50 (<-> 3.8-flash; 3.7 API calls were routed to 3.8, likely a noise floor),
 kimi-k3 0.55 (-> gpt-5.5, fable), gemini-3.8-flash 0.63, claude-fable-5 0.63 (-> glm), gpt-5.6 trio 0.66-0.73.
 The 0.734 notebook has no Kimi likelihood stage; Kimi is the clearest open target.
+
+## exp5: robust candidates (stack + GLM base; even / uneven mixes, 18 or 3 per prompt)
+| variant | m18 even | m18 a1 | m3 even | m3 a1 |
+|---|---|---|---|---|
+| stack + GLM | 0.725 | 0.731 | 0.720 | 0.724 |
+| + cross-fitted class offsets | 0.720 | 0.725 | 0.716 | 0.720 |
+| + 0.1 x late 27B (q38r4) | 0.732 | 0.740 | 0.728 | 0.736 |
+| + 0.2 x late 27B | 0.742 | 0.749 | 0.739 | 0.747 |
+| + 0.3 x late 27B | 0.746 | 0.754 | 0.745 | 0.751 |
+| + 0.5 x late 27B | 0.745 | 0.757 | 0.743 | 0.740 |
+
+- Class offsets lose ~0.005 everywhere: the stacker is already class-balanced, nothing left to correct.
+- The late 27B reader gains +0.017..0.021 in every condition, flat between w 0.2 and 0.3 (robust choice: 0.2).
+  The write-up saw +0.0075 CV / +0.002 board on its own stack, so expect a much smaller LB gain.
