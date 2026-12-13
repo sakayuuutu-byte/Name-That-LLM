@@ -33,6 +33,7 @@ KNOBS = [
     dict(name="CLM_W", pat=r"(CLM_W\s*=\s*)([\d.]+)()", robust=None, why="class-LM weight, no CV evidence yet"),
     dict(name="CLM_W (tuple)", pat=r"(CLM_ENABLED, CLM_W,[^=]*=\s*True,\s*)([\d.]+)()", robust=None, why="class-LM weight, no CV evidence yet"),
     dict(name="GLM_ALPHA", pat=r"(GLM_ALPHA\s*=\s*)([\d.]+)()", robust=None, why="no CV evidence yet"),
+    dict(name="MIX_FROM", pat=r"(MIX_FROM\s*=\s*)(\d+)()", robust=None, why="exact vs approximate group matching size policy, report only"),
     dict(name="GLM_OFFSET", pat=r"(GLM_OFFSET\s*=\s*)([\d.]+)()", robust=None, why="no CV evidence yet"),
     dict(name="STYLE_SCALE", pat=r"(STYLE_SCALE\s*=\s*)([\d.]+)()", robust=None, why="no CV evidence yet"),
 ]
@@ -85,6 +86,8 @@ def watch(a):
 
 
 def pull(ref):
+    if ref.endswith(".ipynb"):                      # a local copy (e.g. uploaded by hand): no Kaggle metadata
+        return {"currentVersionNumber": "local file"}, json.loads(Path(ref).read_text())
     u, s = ref.split("/")
     d = get(f"kernels/pull?userName={u}&kernelSlug={s}")
     return d["metadata"], json.loads(d["blob"]["source"])
@@ -115,7 +118,10 @@ def scan(a):
 
 def robust(a):
     m, nb = scan(a)
+    allc = "\n".join(cells_src(nb))
     changes = []
+    if "mix_from" in allc:
+        print("\nnote: n_exact kept (exact-matching family: the group solver was tested on held-out prompts, not on the board)")
     for c in nb["cells"]:
         if c["cell_type"] != "code":
             continue
@@ -123,6 +129,8 @@ def robust(a):
         for k in KNOBS:
             if k["robust"] is None:
                 continue
+            if k["name"].startswith("n_exact") and "mix_from" in allc:
+                continue    # kirilltym's exact-matching family: n_exact 5 is part of its held-out-tested group solver
             def rep(mm, k=k):
                 new = k["robust"](mm.group(2)) if callable(k["robust"]) else k["robust"]
                 if new != mm.group(2):
