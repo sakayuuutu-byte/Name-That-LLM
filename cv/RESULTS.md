@@ -291,3 +291,41 @@ hurts on the over-predicting base (−0.003/−0.004); with the offset the 0.737
 - Separating signal exists: flash-minus-glm53 paired log-prob t-stat separates Fable vs GLM-5.3 at AUC 0.92 (vs Flash 0.87).
 - After the V1 stage (stacker base, robust setting): GLM-5.3↔Flash swaps go to 0 and GLM→Fable drops (61→30), but
   Fable→GLM stays at 34 of 149; Fable recall 0.58. The 18-class PB-115 head gets only 34/149 Fable rows right.
+
+## exp9 — Fable/GLM referee (cv/exp9_fable_referee.py): negative
+#### base=stack
+```
+base=stack; w=0 is the robust V1 result, w=99 lets the referee decide alone among the 3
+   C     w | recall fable/glm/flash | (18,None)    (18,5)    (18,1)  (3,None)     (3,5)     (3,1)   glmx0.4   glmx2.5 |   mean  diff±2se
+ 0.05   0.0 | 0.557 0.780 0.816      |    0.7345    0.7370    0.7320    0.7261    0.7351    0.7426    0.7359    0.7362 | 0.7350 +0.0000±0.0000
+ 0.05   0.5 | 0.548 0.780 0.800      |    0.7361    0.7378    0.7340    0.7286    0.7376    0.7470    0.7378    0.7367 | 0.7371 +0.0021±0.0012
+ 0.05   1.0 | 0.515 0.778 0.784      |    0.7341    0.7357    0.7318    0.7261    0.7357    0.7460    0.7350    0.7352 | 0.7351 +0.0001±0.0013
+ 0.05   2.0 | 0.447 0.753 0.764      |    0.7302    0.7321    0.7268    0.7224    0.7310    0.7432    0.7311    0.7315 | 0.7311 -0.0038±0.0016
+ 0.05  99.0 | 0.573 0.767 0.784      |    0.7329    0.7351    0.7317    0.7258    0.7314    0.7454    0.7348    0.7334 | 0.7339 -0.0010±0.0012
+ 0.30   0.0 | 0.557 0.780 0.816      |    0.7345    0.7370    0.7320    0.7261    0.7351    0.7426    0.7359    0.7362 | 0.7350 +0.0000±0.0000
+ 0.30   0.5 | 0.555 0.773 0.784      |    0.7344    0.7358    0.7323    0.7263    0.7357    0.7465    0.7355    0.7344 | 0.7352 +0.0002±0.0013
+ 0.30   1.0 | 0.523 0.767 0.780      |    0.7332    0.7344    0.7304    0.7253    0.7346    0.7451    0.7345    0.7346 | 0.7341 -0.0008±0.0014
+ 0.30   2.0 | 0.477 0.749 0.767      |    0.7298    0.7317    0.7277    0.7223    0.7311    0.7424    0.7317    0.7304 | 0.7310 -0.0040±0.0015
+ 0.30  99.0 | 0.546 0.753 0.762      |    0.7295    0.7316    0.7286    0.7230    0.7274    0.7408    0.7318    0.7296 | 0.7304 -0.0046±0.0013
+```
+#### base=sum
+```
+base=sum; w=0 is the robust V1 result, w=99 lets the referee decide alone among the 3
+   C     w | recall fable/glm/flash | (18,None)    (18,5)    (18,1)  (3,None)     (3,5)     (3,1)   glmx0.4   glmx2.5 |   mean  diff±2se
+ 0.05   0.0 | 0.456 0.827 0.827      |    0.7041    0.7067    0.7001    0.6989    0.7031    0.7197    0.7042    0.6963 | 0.7041 +0.0000±0.0000
+ 0.05   0.5 | 0.463 0.822 0.824      |    0.7047    0.7074    0.7007    0.6993    0.7034    0.7205    0.7052    0.6977 | 0.7049 +0.0007±0.0004
+ 0.05   1.0 | 0.465 0.820 0.822      |    0.7056    0.7081    0.7013    0.7000    0.7046    0.7234    0.7058    0.6979 | 0.7059 +0.0017±0.0007
+ 0.05   2.0 | 0.465 0.822 0.818      |    0.7068    0.7090    0.7023    0.7008    0.7048    0.7247    0.7062    0.6996 | 0.7068 +0.0026±0.0008
+ 0.05  99.0 | 0.562 0.782 0.780      |    0.7049    0.7074    0.7010    0.7002    0.7017    0.7228    0.7051    0.6987 | 0.7053 +0.0011±0.0011
+ 0.30   0.0 | 0.456 0.827 0.827      |    0.7041    0.7067    0.7001    0.6989    0.7031    0.7197    0.7042    0.6963 | 0.7041 +0.0000±0.0000
+ 0.30   0.5 | 0.470 0.820 0.822      |    0.7049    0.7077    0.7004    0.6992    0.7027    0.7221    0.7052    0.6973 | 0.7049 +0.0008±0.0006
+ 0.30   1.0 | 0.481 0.820 0.820      |    0.7066    0.7092    0.7013    0.7003    0.7062    0.7231    0.7066    0.6991 | 0.7065 +0.0024±0.0007
+ 0.30   2.0 | 0.488 0.820 0.818      |    0.7081    0.7103    0.7028    0.7018    0.7069    0.7254    0.7077    0.7003 | 0.7079 +0.0038±0.0009
+ 0.30  99.0 | 0.548 0.769 0.767      |    0.7027    0.7051    0.6992    0.6974    0.6992    0.7218    0.7038    0.6956 | 0.7031 -0.0010±0.0013
+```
+The 3-way referee does not raise Fable recall (0.46–0.57 at every weight) and the score change is −0.005…+0.004 with no
+consistent sign. Reasons: (1) the V1 head already uses the paired signal — the AUC-0.92 feature is in its 115 inputs;
+(2) moving rows between Fable and the two GLMs is close to zero-sum for balanced accuracy (300 GLM rows vs 149 Fable);
+(3) almost half of Fable's errors (29 of 63) go to other Claudes (Opus 5 10, Opus 4.6 7, Opus 4.8 6), which a GLM referee
+cannot touch. Reading the 34 Fable→GLM rows next to the GLM answers to the same prompt: same register, em-dash asides,
+"paradox"/"for the first time" framing — they are genuinely hard, not a feature bug.
