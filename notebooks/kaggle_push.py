@@ -1,0 +1,67 @@
+"""Create / update a private Kaggle notebook with all its inputs attached in one call (Kaggle API kernels/push).
+
+The inputs are copied from a base notebook (its live metadata), minus `remove`, plus `add`. Kaggle caps a notebook
+at 50 inputs. Pushing starts a saved-version run right away; it never submits to the competition.
+
+    python notebooks/kaggle_push.py --base sakayuya/0-734-glm-ramp-class-tagged-gpt-sibl-c8b037 \
+        --notebook notebooks/robust-kimi-0734.ipynb --slug sakayuya/ntl-robust-kimi-0734 --title "NTL robust + Kimi 0734" \
+        --variant kimi [--dry-run]
+
+Auth: the API token is injected by this environment's network proxy for www.kaggle.com (no local key needed).
+"""
+import argparse, json, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+API = "https://www.kaggle.com/api/v1"
+
+
+def call(method, path, body=None):
+    cmd = ["curl", "-sS", "-m", "300", "-X", method, f"{API}/{path}"]
+    if body is not None:
+        cmd += ["-H", "Content-Type: application/json", "--data-binary", "@-"]
+    r = subprocess.run(cmd, input=json.dumps(body) if body is not None else None, capture_output=True, text=True)
+    try:
+        return json.loads(r.stdout)
+    except json.JSONDecodeError:
+        sys.exit(f"bad response: {r.stdout[:300]} {r.stderr[:300]}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--base", required=True, help="owner/slug of the notebook whose inputs are copied")
+    ap.add_argument("--notebook", required=True)
+    ap.add_argument("--slug", required=True)
+    ap.add_argument("--title", required=True)
+    ap.add_argument("--variant", choices=["none", "kimi"], default="none")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    owner, slug = a.base.split("/")
+    m = call("GET", f"kernels/pull?userName={owner}&kernelSlug={slug}")["metadata"]
+    ds, kn, md = list(m.get("datasetDataSources") or []), list(m.get("kernelDataSources") or []), list(m.get("modelDataSources") or [])
+    if a.variant == "kimi":
+        from make_kimi import UNUSED_INPUTS, KIMI_INPUTS
+        gone = set(UNUSED_INPUTS)
+        missing = gone - set(ds) - set(kn)
+        assert not missing, f"not inputs of the base: {missing}"
+        ds = [s for s in ds if s not in gone] + [s for s in KIMI_INPUTS["datasets"] if s not in ds]
+        kn = [s for s in kn if s not in gone]
+        md = md + [s for s in KIMI_INPUTS["models"] if s not in md]
+    comp = m.get("competitionDataSources") or ["name-that-llm"]
+    n = len(ds) + len(kn) + len(md) + len(comp)
+    print(f"inputs: {len(ds)} datasets, {len(kn)} notebook outputs, {len(md)} models, {len(comp)} competition = {n}")
+    assert n <= 50, "Kaggle allows at most 50 inputs"
+    body = dict(slug=a.slug, newTitle=a.title, text=Path(a.notebook).read_text(), language="python", kernelType="notebook",
+                isPrivate=True, enableGpu=True, enableTpu=False, enableInternet=False,
+                machineShape=m.get("machineShape") or "NvidiaTeslaT4", datasetDataSources=ds, competitionDataSources=comp,
+                kernelDataSources=kn, modelDataSources=md, categoryIds=[])
+    if a.dry_run:
+        print("dry run: nothing pushed")
+        return
+    r = call("POST", "kernels/push", body)
+    print(json.dumps(r, indent=1)[:1500])
+
+
+if __name__ == "__main__":
+    main()

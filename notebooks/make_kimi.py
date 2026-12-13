@@ -20,6 +20,21 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "notebooks" / "robust-0734-no-lb-tuning.ipynb"
 DST = ROOT / "notebooks" / "robust-kimi-0734.ipynb"
 
+# inputs that only the disabled comp stack (cell 24, COMP_SEC = 0) reads: dropped to stay under Kaggle's 50-input limit
+UNUSED_INPUTS = [
+    "seyitkaangunes/ntl-extra-api-passages", "abdullah1afify/ntl-generations", "dophuchung/ntl-proxy-generations",
+    "zbigniewkirchner/ntl-qwen3-8b-lora-claude-head", "lucasboesen/ntl-free-proxy-generations", "nuridudak/ntl-two-stage-encoders",
+    "prvsiyan/prvsiyans-extended-name-that-llm-dataset", "lucasboesen/name-that-llm-extract-encoders2",
+    "lucasboesen/name-that-llm-electra-large-weights", "lucasboesen/name-that-llm-desklib-weights",
+    "lucasboesen/name-that-llm-train-lora24-s7", "lucasboesen/name-that-llm-train-tokattn",
+    "lucasboesen/name-that-llm-train-tokattn2", "vnton37nguyn/ntl-train-lora-qwen25-instyle",
+]
+KIMI_INPUTS = dict(
+    datasets=["siddhantrajhans/name-that-llm-pipeline-code"],
+    models=[f"andy2709/kimi-k3-int3-t4/pyTorch/int3-t4-p{i}/{2 if i == 7 else 1}" for i in range(8)]  # p7 is at version 2
+         + [f"rameshln/ntl-glm53-int4-store/pyTorch/int4-g64-p{i}/1" for i in range(1, 7)],
+)
+
 EDITS = [
     (31, "'--max-cover', '0.40'", "'--max-cover', '0.20'"),
     (28, "V1_DEADLINE_H = 8.8 ", "V1_DEADLINE_H = 7.6 "),
@@ -253,6 +268,17 @@ for i, old, new in EDITS:
     if src.count(old) != 1:
         sys.exit(f"cell {i}: expected 1 match of {old!r}, found {src.count(old)}")
     cells[i]["source"] = src.replace(old, new).splitlines(keepends=True)
+
+# drop the unused inputs from the presence checks (cells 3, 6, 7: the _SLUGS lists)
+import ast, re
+_drop = {u.split("/")[1] for u in UNUSED_INPUTS}
+for i in (3, 6, 7):
+    src = "".join(cells[i]["source"])
+    m = re.search(r"_SLUGS = (\[.*?\])", src, re.S)
+    slugs = ast.literal_eval(m.group(1))
+    assert _drop <= set(slugs), (i, _drop - set(slugs))
+    src = src[:m.start(1)] + json.dumps([x for x in slugs if x not in _drop]) + src[m.end(1):]
+    cells[i]["source"] = src.splitlines(keepends=True)
 
 # the Kimi stage goes right after the class-LM cell (35), before the commit-only sample cell (36)
 code_cell = {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": KIMI_CODE.splitlines(keepends=True)}
