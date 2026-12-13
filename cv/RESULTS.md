@@ -379,3 +379,50 @@ Base: cross-fitted stacker; exact = distinct-author posterior (kirilltym prompt_
 - So the size of the prize depends on two unknowns of the hidden test: answers per prompt and how pure the inferred
   groups are. Thread #753053 proposes measuring both at inference time by mixing labelled train passages into the test
   batch before clustering (never run publicly).
+
+## exp11 — pick the comparison strength on labelled passages mixed into the test batch (cv/exp11_injected_calibration.py)
+Mean-field "at most once per group" operator with strength beta; groups from TF-IDF content clustering of test+probe passages together; probe structure chosen by matching cluster-size histograms. 8 worlds × 6 hidden-test shapes, two clustering regimes (thr 0.12 ≈ pure groups, thr 0.04 ≈ crowded/merged groups).
+#### thr 0.12
+```
+
+test shape  | b=0.0  b=0.25 b=0.5  b=1.0  b=2.0  | adaptive | oracle | chosen betas | probe m picked
+1-2 even    | 0.7122 0.7150 0.7158 0.7147 0.7141 |  0.7150  | 0.7168 | 0.25,0.5,2.0,0.0,1.0,0.25,0.25,1.0 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+1-2 uneven  | 0.6741 0.6741 0.6741 0.6741 0.6741 |  0.6741  | 0.6741 | 0.25,0.0,0.0,0.25,0.0,2.0,0.25,0.0 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+3 uneven    | 0.6962 0.6962 0.6962 0.6967 0.6967 |  0.6962  | 0.6967 | 0.0,0.25,2.0,0.0,0.0,0.0,1.0,0.0 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+6 even      | 0.6927 0.7030 0.7077 0.7106 0.7078 |  0.7093  | 0.7120 | 0.25,0.5,1.0,0.5,1.0,1.0,1.0,1.0 | 6,6,6,6,6,6,6,6
+18 uneven   | 0.6888 0.6969 0.7029 0.7093 0.7090 |  0.7081  | 0.7113 | 1.0,2.0,2.0,0.5,1.0,0.5,0.5,1.0 | 6,6,6,6,6,6,6,6
+18 even     | 0.6914 0.7213 0.7365 0.7560 0.7376 |  0.7560  | 0.7560 | 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0 | 18,18,18,18,18,18,18,18
+
+  fixed beta 0.0 : 0.0186 / 0.0646
+  fixed beta 0.25: 0.0101 / 0.0347
+  fixed beta 0.5 : 0.0056 / 0.0195
+  fixed beta 1.0 : 0.0009 / 0.0021
+  fixed beta 2.0 : 0.0046 / 0.0184
+  adaptive      : 0.0014 / 0.0032
+```
+#### thr 0.04
+```
+
+test shape  | b=0.0  b=0.25 b=0.5  b=1.0  b=2.0  | adaptive | oracle | chosen betas | probe m picked
+1-2 even    | 0.7122 0.7175 0.7142 0.7108 0.7100 |  0.7122  | 0.7257 | 0.25,0.5,0.25,0.0,1.0,0.25,2.0,1.0 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+1-2 uneven  | 0.6741 0.6724 0.6682 0.6497 0.6497 |  0.6731  | 0.6741 | 0.25,0.0,0.25,0.5,0.0,2.0,0.25,0.25 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+3 uneven    | 0.6962 0.6917 0.6911 0.6880 0.6846 |  0.6929  | 0.6962 | 0.0,2.0,0.5,0.0,0.0,0.0,1.0,0.25 | 1-2,1-2,1-2,1-2,1-2,1-2,1-2,1-2
+6 even      | 0.6927 0.7012 0.7058 0.7039 0.6998 |  0.7057  | 0.7083 | 0.25,1.0,0.25,0.5,0.5,0.25,2.0,1.0 | 6,6,6,6,6,6,6,6
+18 uneven   | 0.6888 0.6957 0.7003 0.7011 0.6921 |  0.6973  | 0.7044 | 0.25,0.5,0.0,0.25,0.25,0.5,0.25,1.0 | 6,6,6,6,6,6,6,6
+18 even     | 0.6914 0.7259 0.7444 0.7653 0.7439 |  0.7653  | 0.7653 | 1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0 | 18,18,18,18,18,18,18,18
+
+  fixed beta 0.0 : 0.0198 / 0.0738
+  fixed beta 0.25: 0.0116 / 0.0394
+  fixed beta 0.5 : 0.0083 / 0.0208
+  fixed beta 1.0 : 0.0092 / 0.0244
+  fixed beta 2.0 : 0.0156 / 0.0244
+  adaptive      : 0.0046 / 0.0134
+```
+- Regret vs the per-world best strength, worst over the two regimes: adaptive 0.0046 · fixed beta 0.5 0.0083 · beta 1.0 0.0092
+  · beta 0.25 0.0116 · beta 0 (no comparison) 0.0198. The adaptive rule is the only one near the best in BOTH regimes
+  (it halves the minimax regret); with pure groups a fixed beta 1.0 is as good.
+- Histogram matching always picked a sensible probe structure (1-2 for the 1-2/3 shapes, 6 for 6/18-uneven, 18 for 18).
+- The prize depends on the hidden shape: with 1-2 answers per prompt the best possible gain is ≤ +0.005 (even) and ~0
+  (uneven); it is large only with many answers per prompt (+0.06 at 18 even).
+- Limits: only 75 test prompts per world, so the crowding of a ~4,000-passage test is imitated by the low threshold, not
+  reproduced; probe probabilities must be out-of-fold for the SAME ensemble, which the 0.737 notebook does not have.
