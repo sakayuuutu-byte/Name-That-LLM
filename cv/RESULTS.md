@@ -345,3 +345,37 @@ Evidence against a clean "routed to 3.8" story:
 Practical reading: either way the 3.7 recall has a ceiling near what we see (~0.5); class offsets were already negative
 (exp5), so there is nothing to tune. The within-prompt ranking (72%) is far better than the absolute call (recall 0.50):
 this is what the prompt-group joint (n_exact) exploits.
+
+## exp10 — value and fragility of comparing answers to the same prompt (cv/exp10_compare_in_groups.py)
+Base: cross-fitted stacker; exact = distinct-author posterior (kirilltym prompt_dp); half = 50/50 with indep; bad = share of each group moved to another prompt.
+```
+ 2  even   0.00 | 0.6986 | 0.7045 0.7043 0.7037 | 0.7031 0.7034 0.7018
+ 2  even   0.34 | 0.6933 | 0.6930 0.6943 0.6966 | 0.6977 0.6967 0.6950
+ 2  uneven 0.00 | 0.6795 | 0.6809 0.6807 0.6807 | 0.6801 0.6816 0.6816
+ 2  uneven 0.34 | 0.6812 | 0.6703 0.6749 0.6749 | 0.6743 0.6740 0.6784
+ 3  even   0.00 | 0.7030 | 0.7093 0.7098 0.7077 | 0.7077 0.7072 0.7077
+ 3  even   0.34 | 0.6956 | 0.6895 0.6920 0.6938 | 0.6941 0.6952 0.6974
+ 3  uneven 0.00 | 0.7043 | 0.7057 0.7044 0.7029 | 0.7049 0.7057 0.7046
+ 3  uneven 0.34 | 0.7041 | 0.7013 0.7011 0.7026 | 0.7029 0.7041 0.7067
+ 5  even   0.00 | 0.6892 | 0.7077 0.7049 0.7014 | 0.7011 0.7001 0.6977
+ 5  even   0.34 | 0.6939 | 0.6883 0.6908 0.6949 | 0.6973 0.6981 0.6965
+ 5  uneven 0.00 | 0.6832 | 0.6903 0.6899 0.6873 | 0.6866 0.6871 0.6866
+ 5  uneven 0.34 | 0.6794 | 0.6741 0.6779 0.6806 | 0.6798 0.6821 0.6835
+ 9  even   0.00 | 0.6886 | 0.7297 0.7281 0.7192 | 0.7168 0.7142 0.7078
+ 9  even   0.34 | 0.6936 | 0.6805 0.6900 0.6972 | 0.6974 0.6993 0.6978
+ 9  uneven 0.00 | 0.6898 | 0.6982 0.6982 0.6979 | 0.6964 0.6950 0.6966
+ 9  uneven 0.34 | 0.6840 | 0.6779 0.6814 0.6877 | 0.6867 0.6870 0.6843
+18  even   0.00 | 0.6897 | 0.8096 0.7999 0.7618 | 0.7875 0.7745 0.7371
+18  even   0.34 | 0.6902 | 0.6657 0.6920 0.7060 | 0.7030 0.7058 0.7069
+18  uneven 0.00 | 0.6898 | 0.7092 0.7083 0.7002 | 0.7033 0.7013 0.6970
+18  uneven 0.34 | 0.6906 | 0.6825 0.6882 0.6920 | 0.6976 0.6998 0.6969
+
+[exited with code 0]
+```
+- Complete, correct groups of 18: exact +0.12 (0.690 → 0.810). This is the whole "Hungarian works in CV" story.
+- The gain collapses with what the test probably looks like: uneven mix (many authors absent) +0.002…+0.019;
+  m ≤ 5: +0.001…+0.019.
+- With a third of each group wrong, exact at T=1 LOSES 0.005…0.025; softer versions (T 2.5, or half) are ~neutral.
+- So the size of the prize depends on two unknowns of the hidden test: answers per prompt and how pure the inferred
+  groups are. Thread #753053 proposes measuring both at inference time by mixing labelled train passages into the test
+  batch before clustering (never run publicly).
