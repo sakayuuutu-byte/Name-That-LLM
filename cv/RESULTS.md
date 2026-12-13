@@ -48,3 +48,17 @@ The 0.734 notebook has no Kimi likelihood stage; Kimi is the clearest open targe
 - Class offsets lose ~0.005 everywhere: the stacker is already class-balanced, nothing left to correct.
 - The late 27B reader gains +0.017..0.021 in every condition, flat between w 0.2 and 0.3 (robust choice: 0.2).
   The write-up saw +0.0075 CV / +0.002 board on its own stack, so expect a much smaller LB gain.
+
+## exp6 — exact V1 features vs proxy (cv/exp6_exact_pb115.py)
+Exact file: lumibee/ntl-prefixb-full-115 (paired_token_features.parquet, the 61 features the 0.734 notebook's V1 stage reads; 2699 train rows).
+Same-named columns in the proxy parquet correlate only ~0.51–0.56 with the exact ones (different quantisation / prefix), so they are not the same measurements.
+Stacker + features, 3 fold seeds:
+
+| | full | m3 even | m3 α=5 | m3 α=1 |
+|---|---|---|---|---|
+| stacker | 0.690 | 0.695 | 0.682 | 0.677 |
+| + proxy int4_d9 | 0.717 | 0.719 | 0.714 | 0.690 |
+| + proxy chatc | 0.707 | 0.711 | 0.706 | 0.690 |
+| + exact61 | 0.715 | 0.718 | 0.706 | 0.710 |
+
+Size of the GLM gain matches (+0.025), so earlier conclusions about "GLM helps" hold; setting-level conclusions should be redone on the exact file.
