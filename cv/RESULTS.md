@@ -281,3 +281,13 @@ the 2.5× GLM condition does not punish it. It helps when the base over-predicts
 +0.002…+0.005 at 0.50) and is neutral when the base is calibrated (stacker: −0.002…+0.002). High alpha + ramp without the offset
 hurts on the over-predicting base (−0.003/−0.004); with the offset the 0.737 combination (alpha .55 + ramp .10 + offset .50) is
 −0.001…+0.003 against our robust setting. Verdict: keep the 0.737 GLM settings as they are; nothing to revert.
+
+## Investigation: why Claude Fable 5 is confused with GLM
+- Stacker OOF confusions: gemini-3.7↔3.8 95, glm↔flash 75, **fable↔glm-5.3 53, fable↔flash 41** (other Claudes are not confused with GLM as much).
+- GLM likelihood by true author (lumibee PB-115 features): under BOTH GLM models, all Claude authors sit just below GLM's own
+  texts and far above every non-Claude author. Fable is 2nd under glm53 (lp_mean −2.159 vs GLM-5.3's own −2.089) and its
+  **median** token log-prob is higher than GLM's own under both models (glm53: −0.773 vs −0.804; flash: −0.771 vs −0.793).
+  → GLM writes very much like Claude (consistent with distillation from Claude outputs); Fable / Opus-4.6 are the closest.
+- Separating signal exists: flash-minus-glm53 paired log-prob t-stat separates Fable vs GLM-5.3 at AUC 0.92 (vs Flash 0.87).
+- After the V1 stage (stacker base, robust setting): GLM-5.3↔Flash swaps go to 0 and GLM→Fable drops (61→30), but
+  Fable→GLM stays at 34 of 149; Fable recall 0.58. The 18-class PB-115 head gets only 34/149 Fable rows right.
