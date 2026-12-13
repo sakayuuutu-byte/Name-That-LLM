@@ -329,3 +329,19 @@ consistent sign. Reasons: (1) the V1 head already uses the paired signal — the
 (3) almost half of Fable's errors (29 of 63) go to other Claudes (Opus 5 10, Opus 4.6 7, Opus 4.8 6), which a GLM referee
 cannot touch. Reading the 34 Fable→GLM rows next to the GLM answers to the same prompt: same register, em-dash asides,
 "paradox"/"for the first time" framing — they are genuinely hard, not a feature bug.
+
+## Investigation: is part of "gemini-3.7-flash" really 3.8? (inconclusive, leaning "close versions", not proven routing)
+Evidence for a 3.8-like subset inside the 3.7 label:
+- Within the same prompt, the 5 readers rank the 3.8 answer above the 3.7 answer only 72% of the time (3.8 vs 3.6: 93%).
+- Splitting 3.7 answers by how 3.8-like the readers find them, the 3.8-like half is ALSO indistinguishable from the same
+  prompt's 3.8 answer on an independent signal (GLM-5.3 mean log-prob gap −0.02 vs +0.21 for the other half, which matches
+  the 3.6-vs-3.8 gap of +0.21; Mann-Whitney p = 0.006); length gap +0.10 vs +0.34 (p = 0.25).
+- 3.7~3.8 answers to the same prompt have the heaviest upper tail of word-n-gram similarity (p75 0.288, p90 0.367; other
+  same-family pairs p90 0.29–0.34).
+Evidence against a clean "routed to 3.8" story:
+- No near-duplicates (most similar 3.7/3.8 pair: cosine 0.46, clearly two independent samples).
+- No clustering by prompt order (runs test z = −0.39) — but prompt ids may not follow collection time.
+- Similarity to the 3.8 answer does not track the readers' 3.8-likeness (Spearman r = −0.01).
+Practical reading: either way the 3.7 recall has a ceiling near what we see (~0.5); class offsets were already negative
+(exp5), so there is nothing to tune. The within-prompt ranking (72%) is far better than the absolute call (recall 0.50):
+this is what the prompt-group joint (n_exact) exploits.
