@@ -38,7 +38,11 @@ siddhantrajhans' d9i entry (`kint3_fusion_d9i_top3_kp69.json`, probe block dropp
 """
 
 KIMI_CODE = r'''# ---- Kimi-K3 INT3 likelihood fusion (robust + Kimi variant): last stage, fail-safe ----
-import glob, json, os, shutil, subprocess, sys, time
+# Two optional checks, both off by default (the normal submission is never affected by them):
+#   KIMI_REHEARSAL_N > 0 : in the saved version (commit), run this stage on N official train rows with the public
+#                          out-of-fold stack as the base -> the log shows time, rows read and the kimi-k3 recall change.
+#   KIMI_DIAG = True     : DIAGNOSTIC SUBMISSION ONLY. Encodes the stage's outcome in the score band (see _kimi_diag).
+import glob, hashlib, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 KIMI_ENABLED = True
@@ -48,6 +52,9 @@ KIMI_MAX_CHANGED = 0.06      # keep the submission untouched if the fusion would
 KIMI_E_REF = 0.95            # mean entropy of the stack the fusion was fitted on (local CV: 0.93 to 1.04)
 KIMI_FUSION = 'kint3_fusion_d9i_top3_kp69.json'
 KIMI_WORK = Path('/kaggle/temp/kimi')
+KIMI_REHEARSAL_N = 0         # e.g. 2699 (all train rows); commit only, needs GPU T4 x2, about 1 h
+KIMI_REHEARSAL_S = 80 * 60   # time budget of the rehearsal
+KIMI_DIAG = False            # True only in a separate diagnostic submission: it lowers that submission's score on purpose
 
 
 def _kimi_assets():
@@ -64,17 +71,6 @@ def _kimi_assets():
     return code[0]
 
 
-def _kimi_logits():
-    """Post-GLM log-probs (prefix-votes.npz) if the GLM stage applied, else the stack's final logits."""
-    for path in ('/kaggle/temp/prefix-votes.npz', FINAL_LOGITS):
-        if os.path.exists(path):
-            with np.load(path, allow_pickle=False) as z:
-                key = 'logits' if 'logits' in z.files else 'logp' if 'logp' in z.files else z.files[0]
-                return path, z[key].astype(np.float64), [str(x) for x in z['labels']] if 'labels' in z.files else None, \
-                    [str(x) for x in z['ids']] if 'ids' in z.files else None
-    raise FileNotFoundError('no base logits')
-
-
 def _log_softmax(z):
     z = z - z.max(1, keepdims=True)
     return z - np.log(np.exp(z).sum(1, keepdims=True))
@@ -84,86 +80,102 @@ def _entropy(z):
     return float(-(np.exp(z) * z).sum(1).mean())
 
 
-def _kimi_stage():
-    rep = {'status': 'started'}
-    t_end = NB_T0 + KIMI_END_H * 3600
-    left = t_end - time.time()
-    rep['left_s'] = round(left)
-    if left < KIMI_MIN_S:
-        rep['status'] = f'skipped: {left:.0f} s left'
-        return rep
-    code = _kimi_assets()
-    KIMI_WORK.mkdir(parents=True, exist_ok=True)
-    cdir = KIMI_WORK / 'code'
-    shutil.copytree(code, cdir, dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.parquet', '*__tokenizer.json'))
-
-    # fusion: drop the layer-69 probe (its weights are not attached); score GLM-5.3 first so the Kimi set gets the
-    # remaining time (ll_member_k3 scores sets in fusion order) -> permute the feature columns with the sets
-    S = json.load(open(cdir / KIMI_FUSION))
-    S.pop('kp', None)
-    assert S['sets'] == ['kint3', 'glm53q3'] and S['stats'] == ['mean', 'tail_mean'] and S['target'] == ['kimi-k3'], S['sets']
-    perm = [2, 3, 0, 1]
-    S['sets'] = ['glm53q3', 'kint3']
-    S['features'] = [S['features'][i] for i in perm]
-    S['mean'] = [S['mean'][i] for i in perm]
-    S['scale'] = [S['scale'][i] for i in perm]
-    S['W'] = np.asarray(S['W'], dtype=np.float64)[perm].tolist()
-    json.dump(S, open(KIMI_WORK / 'fusion.json', 'w'))
-    L = S['labels']
-
-    test = pd.read_csv(V1_TEST_CSV, dtype={'id': str})
-    src, Z, zl, zi = _kimi_logits()
-    if zi is not None:
-        assert zi == test.id.astype(str).tolist(), 'Kimi: base logits are not in test order'
-    zl = zl or sorted(L)
-    Z = _log_softmax(Z[:, [zl.index(l) for l in L]])
-    lo, hi = 0.05, 20.0                      # temperature t with mean entropy of log_softmax(t Z) == KIMI_E_REF
+def _temper(Z):
+    """log_softmax(t Z) with t chosen so the mean entropy equals KIMI_E_REF."""
+    Z = _log_softmax(Z)
+    lo, hi = 0.05, 20.0
     for _ in range(60):
         mid = (lo * hi) ** 0.5
         if _entropy(_log_softmax(mid * Z)) > KIMI_E_REF:
             lo = mid
         else:
             hi = mid
-    B = _log_softmax(mid * Z)
-    rep.update(base=src, temperature=round(mid, 4))
-    np.save(KIMI_WORK / 'blend.npy', B)
+    return _log_softmax(mid * Z), mid
 
-    out = KIMI_WORK / 'out.npy'
+
+def _kimi_prepare(work):
+    code = _kimi_assets()
+    work.mkdir(parents=True, exist_ok=True)
+    cdir = work / 'code'
+    shutil.copytree(code, cdir, dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.parquet', '*__tokenizer.json'))
+    # drop the layer-69 probe (its weights are not attached); score GLM-5.3 first so the Kimi set gets the remaining
+    # time (ll_member_k3 scores sets in fusion order) -> permute the feature columns together with the sets
+    S = json.load(open(cdir / KIMI_FUSION))
+    S.pop('kp', None)
+    assert S['sets'] == ['kint3', 'glm53q3'] and S['stats'] == ['mean', 'tail_mean'] and S['target'] == ['kimi-k3'], S['sets']
+    perm = [2, 3, 0, 1]
+    S['sets'] = ['glm53q3', 'kint3']
+    for key in ('features', 'mean', 'scale'):
+        S[key] = [S[key][i] for i in perm]
+    S['W'] = np.asarray(S['W'], dtype=np.float64)[perm].tolist()
+    json.dump(S, open(work / 'fusion.json', 'w'))
+    return cdir, S['labels']
+
+
+def _kimi_fuse(work, cdir, test_csv, B, t_end):
+    """Runs ll_member_k3 on base log-probs B (rows of test_csv, fusion label order); returns the fused matrix or None."""
+    np.save(work / 'blend.npy', B)
+    out = work / 'out.npy'
     if out.exists():
         out.unlink()
-    budget = t_end - time.time() - 120
-    cmd = [sys.executable, '-u', str(cdir / 'll_member_k3.py'), V1_TEST_CSV, str(KIMI_WORK / 'blend.npy'), '/tmp',
-           str(KIMI_WORK / 'scratch'), str(out), '--fusion', str(KIMI_WORK / 'fusion.json'),
+    cmd = [sys.executable, '-u', str(cdir / 'll_member_k3.py'), str(test_csv), str(work / 'blend.npy'), '/tmp',
+           str(work / 'scratch'), str(out), '--fusion', str(work / 'fusion.json'),
            '--set', f'glm53q3=gint4={cdir}/glm_prefix_ids.txt={cdir}', '--set', f'kint3=kint3={cdir}/kimi_prefix.txt={cdir}',
-           '--budget', str(max(60.0, budget))]
+           '--budget', str(max(60.0, t_end - time.time() - 120))]
     env = dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True', PYTHONPATH=str(cdir))
     try:
-        rep['exit'] = subprocess.run(cmd, env=env, timeout=max(60.0, t_end - time.time() - 60)).returncode
+        subprocess.run(cmd, env=env, timeout=max(60.0, t_end - time.time() - 60))
     except subprocess.TimeoutExpired:
-        rep['exit'] = 'timeout'
-    if not out.exists():
-        rep['status'] = 'no fusion applied'
-        return rep
+        print('Kimi: ll_member_k3 timed out', flush=True)
+    return np.load(out) if out.exists() else None
 
-    C = np.load(out)
+
+def _kimi_moves(B, C, L, labels_now):
+    """Apply only the fusion's moves into / out of kimi-k3 to the current labels."""
     k = L.index('kimi-k3')
     old, new = B.argmax(1), C.argmax(1)
-    moved = np.where(old != new)[0]          # the fusion only moves the kimi-k3 column
-    sub = pd.read_parquet(OUT)
-    assert sub.id.astype(str).tolist() == test.id.astype(str).tolist()
-    labels_now = sub.model.to_numpy().copy()
+    labels_now = labels_now.copy()
     changed = 0
-    for i in moved:
+    for i in np.where(old != new)[0]:
         if new[i] == k and labels_now[i] != 'kimi-k3':
             labels_now[i] = 'kimi-k3'; changed += 1
         elif old[i] == k and labels_now[i] == 'kimi-k3':
             labels_now[i] = L[new[i]]; changed += 1
-    rep.update(moved=int(len(moved)), changed=changed, share=round(changed / len(sub), 4))
+    return labels_now, changed
+
+
+def _kimi_stage():
+    rep = {'status': 'started'}
+    t_end = NB_T0 + KIMI_END_H * 3600
+    left = t_end - time.time()
+    rep['left_s'] = round(left)
+    if left < KIMI_MIN_S:
+        rep['status'] = 'skipped_time'
+        return rep
+    cdir, L = _kimi_prepare(KIMI_WORK)
+    test = pd.read_csv(V1_TEST_CSV, dtype={'id': str})
+    src = '/kaggle/temp/prefix-votes.npz' if os.path.exists('/kaggle/temp/prefix-votes.npz') else FINAL_LOGITS
+    with np.load(src, allow_pickle=False) as z:
+        key = 'logits' if 'logits' in z.files else 'logp' if 'logp' in z.files else z.files[0]
+        Z = z[key].astype(np.float64)
+        zl = [str(x) for x in z['labels']] if 'labels' in z.files else sorted(L)
+        if 'ids' in z.files:
+            assert [str(x) for x in z['ids']] == test.id.astype(str).tolist(), 'Kimi: base logits are not in test order'
+    B, t = _temper(Z[:, [zl.index(l) for l in L]])
+    rep.update(base=src, temperature=round(t, 4))
+    C = _kimi_fuse(KIMI_WORK, cdir, V1_TEST_CSV, B, t_end)
+    if C is None:
+        rep['status'] = 'no_fusion'
+        return rep
+    sub = pd.read_parquet(OUT)
+    assert sub.id.astype(str).tolist() == test.id.astype(str).tolist()
+    labels_new, changed = _kimi_moves(B, C, L, sub.model.to_numpy())
+    rep.update(changed=changed, share=round(changed / len(sub), 4))
     if changed / len(sub) > KIMI_MAX_CHANGED:
-        rep['status'] = 'skipped: too many changes'
+        rep['status'] = 'too_many_changes'
         return rep
     tmp = KIMI_WORK / 'submission.tmp.parquet'
-    pd.DataFrame({'id': sub.id, 'model': labels_now}).to_parquet(tmp, index=False)
+    pd.DataFrame({'id': sub.id, 'model': labels_new}).to_parquet(tmp, index=False)
     chk = pd.read_parquet(tmp)
     assert chk.id.tolist() == sub.id.tolist() and chk.model.isin(L).all()
     os.replace(tmp, OUT)
@@ -171,17 +183,67 @@ def _kimi_stage():
     return rep
 
 
+def _kimi_rehearsal(n):
+    """Commit only: the same stage on n official train rows; base = public out-of-fold stack (5 stage-1 readers)."""
+    from sklearn.metrics import balanced_accuracy_score as _ba
+    t0 = time.time()
+    work = Path('/kaggle/temp/kimi-rehearsal')
+    cdir, L = _kimi_prepare(work)
+    tr = pd.read_csv(os.path.join(DATA, 'train.csv'), dtype={'id': str})
+    tr = tr.sample(n=min(n, len(tr)), random_state=0).reset_index(drop=True)
+    Z = 0.0
+    for m in ('q14_seth', 'q38_mix', 'q25_v5e2', 'q14_gfl', 'q8_mix'):
+        f = glob.glob(f'/kaggle/input/**/oof__{m}__stage1_on_train.npz', recursive=True)[0]
+        with np.load(f, allow_pickle=False) as z:
+            assert [str(x) for x in z['labels']] == L
+            Z = Z + pd.DataFrame(z['lp'], index=[str(x) for x in z['ids']]).loc[tr.id].to_numpy(np.float64)
+    B, t = _temper(Z)
+    tr[['id', 'text']].to_csv(work / 'test.csv', index=False)
+    C = _kimi_fuse(work, cdir, work / 'test.csv', B, time.time() + KIMI_REHEARSAL_S)
+    y = tr.model.to_numpy()
+    before = np.asarray(L)[B.argmax(1)]
+    rep = {'rows': len(tr), 'temperature': round(t, 4), 'seconds': round(time.time() - t0)}
+    if C is None:
+        rep['status'] = 'no_fusion'
+    else:
+        after, changed = _kimi_moves(B, C, L, before)
+        kim = y == 'kimi-k3'
+        rep.update(status='applied', changed=changed, ba_before=round(_ba(y, before), 4), ba_after=round(_ba(y, after), 4),
+                   kimi_recall_before=round(float((before[kim] == 'kimi-k3').mean()), 4),
+                   kimi_recall_after=round(float((after[kim] == 'kimi-k3').mean()), 4))
+    print('[kimi rehearsal]', json.dumps(rep), flush=True)
+    print('[kimi rehearsal] note: the author fitted the fusion on these train rows, so the BA gain is optimistic; '
+          'time and rows read are the point', flush=True)
+    return rep
+
+
+def _kimi_diag(rep):
+    """DIAGNOSTIC SUBMISSION ONLY: keep a stable share f of the rows, set the rest to 'gpt-5.5'.
+    f: applied 1.0 | no_fusion 0.75 | skipped_time 0.5 | anything else (errors, too many changes) 0.25.
+    With a ~0.73 base the public score lands near 0.73 / 0.55 / 0.38 / 0.20, far apart against LB noise (~0.01)."""
+    f = {'applied': 1.0, 'no_fusion': 0.75, 'skipped_time': 0.5}.get(rep.get('status'), 0.25)
+    sub = pd.read_parquet(OUT)
+    h = np.array([int(hashlib.md5(str(i).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF for i in sub.id])
+    sub.loc[h >= f, 'model'] = 'gpt-5.5'
+    sub.to_parquet(OUT, index=False)
+    print('Kimi DIAG: kept share', f, flush=True)
+
+
 if KIMI_ENABLED and FAST_COMMIT:
     print('Kimi assets ok:', _kimi_assets(), flush=True)   # the commit fails here if an input is missing
+    if KIMI_REHEARSAL_N > 0:
+        _kimi_rehearsal(KIMI_REHEARSAL_N)
 
 if KIMI_ENABLED and not FAST_COMMIT and os.path.exists(OUT):
     _kimi_t0 = time.time()
     try:
         _kimi_rep = _kimi_stage()
     except Exception as _e_kimi:
-        _kimi_rep = {'status': 'failed (submission untouched)', 'error': repr(_e_kimi)[:300]}
+        _kimi_rep = {'status': 'failed', 'error': repr(_e_kimi)[:300]}
     _kimi_rep['seconds'] = round(time.time() - _kimi_t0)
     print('Kimi stage:', json.dumps(_kimi_rep, default=str), flush=True)
+    if KIMI_DIAG:
+        _kimi_diag(_kimi_rep)
 '''
 
 nb = json.loads(SRC.read_text())
