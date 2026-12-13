@@ -20,3 +20,17 @@ Robust eval: m = passages kept per prompt (18 or 3); a = Dirichlet alpha of the 
 
 - Sinkhorn gains nothing on an even mix and loses 2-6 points on uneven mixes -> Private risk.
 - GLM likelihood features: +0.03, stable in every condition. 27B late reader: +0.017.
+
+## exp3: GLM likelihood coverage (rows ranked by stacker GLM-likeness, as the notebook's queue)
+| coverage | 0% | 20% | 40% (notebook) | 60% | 100% |
+|---|---|---|---|---|---|
+| BA | 0.690 | 0.736 | 0.735 | 0.732 | 0.728 |
+
+All true glm/flash/fable rows are already inside the top 40%. Reading more rows does not help
+(slightly hurts), so speeding GLM up to raise coverage is not worth it. 20% coverage looks enough
+-> the saved GLM time can go to another stage (Kimi).
+
+## exp4: per-class recall (stack + GLM + 0.2 x 27B, BA 0.742; family accuracy 0.903)
+Weakest: gemini-3.7-flash 0.50 (<-> 3.8-flash; 3.7 API calls were routed to 3.8, likely a noise floor),
+kimi-k3 0.55 (-> gpt-5.5, fable), gemini-3.8-flash 0.63, claude-fable-5 0.63 (-> glm), gpt-5.6 trio 0.66-0.73.
+The 0.734 notebook has no Kimi likelihood stage; Kimi is the clearest open target.
