@@ -426,3 +426,9 @@ test shape  | b=0.0  b=0.25 b=0.5  b=1.0  b=2.0  | adaptive | oracle | chosen be
   (uneven); it is large only with many answers per prompt (+0.06 at 18 even).
 - Limits: only 75 test prompts per world, so the crowding of a ~4,000-passage test is imitated by the low threshold, not
   reproduced; probe probabilities must be out-of-fold for the SAME ensemble, which the 0.737 notebook does not have.
+
+## exp12 — the 0.737 notebook's soft Sinkhorn (--sinkhorn 0.30, target mix 0.35) (cv/exp12_soft_sinkhorn.py)
+Missed by the first scanner (multi-line, double-quoted flag; fixed). Stacker OOF, 3 seeds:
+even mixes ±0.0005; uneven mixes −0.002 (α 1, m18) … −0.0075 (α 0.3, m3); mean −0.0024. rho 1.0 (pull fully to the train
+prior) is worse (−0.007 mean). It is a mild bet that the test mix is near uniform → robust value 0.0. notebooks/robust-0737.ipynb
+= the 0.737 with only this change.

@@ -19,15 +19,15 @@ WATCH = ROOT / "watch"
 
 # Settings that public notebooks tune on the public board. robust: value we set (None = report only), why: our evidence.
 KNOBS = [
-    dict(name="sinkhorn", pat=r"('--sinkhorn',\s*')([\d.]+)(')", robust="0.0",
-         why="CV: no gain on an even mix, -2 to -6 points on uneven mixes (cv/RESULTS.md exp2)"),
+    dict(name="sinkhorn", pat=r"([\"']--sinkhorn[\"'],\s*[\"'])([\d.]+)([\"'])", robust="0.0",
+         why="CV: hard version -2 to -6 points on uneven mixes (exp2); the soft 0.30 one -0.003 to -0.008 on uneven mixes (exp12)"),
     dict(name="n_exact (group joint)", pat=r"(_ga\.fit\([\s\S]{0,600}?n_exact=)(\d+)()", robust="3",
          why="exact group joint size raised on the public board; reverted to the original 3"),
-    dict(name="hybrid-alpha", pat=r"('--hybrid-alpha',\s*')([\d.]+)(')", robust="0.35",
+    dict(name="hybrid-alpha", pat=r"([\"']--hybrid-alpha[\"'],\s*[\"'])([\d.]+)([\"'])", robust="0.35",
          why="CV exp7: 0.20-0.50 all equal; keep the original 0.35"),
     dict(name="tail ramp", pat=r"(delta \+= )([.\d]+)(\*ramp)", robust="0.0",
          why="CV exp7: no effect at cover 0.40"),
-    dict(name="max-cover", pat=r"('--max-cover',\s*')([\d.]+)(')", robust=lambda v: "0.40" if float(v) > 0.45 else v,
+    dict(name="max-cover", pat=r"([\"']--max-cover[\"'],\s*[\"'])([\d.]+)([\"'])", robust=lambda v: "0.40" if float(v) > 0.45 else v,
          why="CV exp7: 0.30-0.40 best on 4 bases, >= 0.60 worse"),
     dict(name="V1_DEADLINE_H", pat=r"(V1_DEADLINE_H\s*=\s*)([\d.]+)()", robust=None, why="time budget, report only"),
     dict(name="CLM_W", pat=r"(CLM_W\s*=\s*)([\d.]+)()", robust=None, why="class-LM weight, no CV evidence yet"),
