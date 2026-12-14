@@ -500,3 +500,19 @@ cv/exp15_qwen_selfscore.py, Qwen3-1.7B-Base on CPU (20 min for 2,699 passages, f
 ids are 12 hex chars, not md5/sha1/sha256/sha512/blake2b of text, model, prompt or their joins; predicting the model from id
 digits gives BA 0.054 (chance 0.056); one of 12 positions shows chi2 p 0.012 (expected by chance across 12 tests); train rows
 are sorted by id and well mixed (prompt runs 2,680 vs 2,681 expected at random).
+### H6 — setting-matched detector for a weak class (Kimi) → finding confirmed, no score gain
+cv/exp16_setting_matched.py. char+word TF-IDF LR "kimi vs 17 others", 1,600 Kimi pool rows per reasoning setting, same negatives
+(1,200 per other label), scored on host train (pool is deduplicated against train).
+```
+Kimi rows used   AUC vs rest on host train   hardest pairs
+reasoning high        0.841                  gpt-5.5 0.65, gpt-5.6-sol 0.74, terra 0.74
+default               0.756                  gpt-5.5 0.63, qwen 0.64, glm-flash 0.65
+unknown               0.730                  glm 0.49, glm-flash 0.50, opus-5 0.50
+all settings mixed    0.789                  gpt-5.5 0.66, glm-flash 0.66, glm 0.67
+reasoning off         0.607                  sonnet 0.50, qwen 0.52, glm-flash 0.52
+```
+- The host's Kimi passages match reasoning-on generations: same data size, high beats mixed by +0.05 AUC and off by +0.23.
+  (Anyone training a Kimi reader should drop reasoning-off rows.)
+- But fused into the 5-reader stacker (nested weight): BA 0.6895 vs 0.6897 without, Kimi recall 0.531 vs 0.529; m3 conditions equal.
+  The stacker already separates Kimi at AUC 0.936 (kimi vs gpt-5.5 0.940 vs the detector's 0.647); detector/stacker correlation 0.57.
+  A surface-feature detector is too weak to add anything; the gain would need readers re-trained on setting-matched data.
