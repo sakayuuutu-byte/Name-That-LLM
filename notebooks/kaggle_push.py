@@ -58,6 +58,9 @@ def main():
         assert old in ds, f"not a dataset input of the base: {old}"
         ds = [new if s == old else s for s in ds]
         print(f"swap {old} -> {new}")
+        nbj = json.loads(Path(a.notebook).read_text())
+        stale = [i for i, c in enumerate(nbj["cells"]) if c["cell_type"] == "code" and f'"{old}"' in "".join(c["source"])]
+        assert not stale, f"code cells {stale} still name {old}: the scoring run's input check would fail; rename it there too"
     comp = m.get("competitionDataSources") or ["name-that-llm"]
     n = len(ds) + len(kn) + len(md) + len(comp)
     print(f"inputs: {len(ds)} datasets, {len(kn)} notebook outputs, {len(md)} models, {len(comp)} competition = {n}")
