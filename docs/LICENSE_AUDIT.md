@@ -41,3 +41,8 @@ atsushimatsumura の 3 つは、説明文によれば jinghengwu の「バイト
 - 運営の回答が出るまでは今のままにします。
 - 「ライセンスなしは対象外」と出たら、(1) jinghengwu → atsushimatsumura に差し替え (点数は変わらない)、(2) q14-lora-v4 を外す。
 - (1) は今すぐやっても損がないので、robust-0737 (2 枠目) を作るときに一緒に入れるのがおすすめです。
+
+## Added for robust-kimi-0737 (2026-12-14)
+- Model `andy2709/kimi-k3-int3-t4` (8 instances, p7 at version 2): licence "Other (specified in description)"; the
+  description reproduces the Kimi K3 License (permissive, MIT-style grant) and ships it as `LICENSE` in every instance. OK.
+- The GLM-5.3 int4 store (rameshln) and `siddhantrajhans/name-that-llm-pipeline-code` (Apache-2.0) were already inputs.

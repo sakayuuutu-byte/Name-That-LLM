@@ -542,3 +542,11 @@ Half-vs-half consistency of the exact-context bias:
 Gemini mean 0.210 vs controls 0.150 (sd 0.053): no Gemini-only footprint; the bias is ordinary phrasing style that every lab has.
 Cross-version: 3.7~3.8 +0.293, 3.6~3.8 +0.282, 3.6~3.7 +0.238, 3.1pro~3.8 +0.253; control gpt sol~terra +0.270, opus-5~sonnet-5 +0.154; cross-lab pairs negative (−0.09, −0.14; reference artefact).
 **Verdict: no.** No watermark-like signal stands out from house style, and 3.7 and 3.8 share the same bias as strongly as any same-lab pair. A SynthID key would also be shared across Gemini versions, so even a real watermark would not separate 3.7 from 3.8.
+
+## Kimi-K3 stage on robust-0737 (notebooks/make_kimi0737.py) — design, not yet run
+- Local (stacker OOF): kimi-k3 recall 0.54; rows with kimi in top 3: 22 % of rows, 77 % of true Kimi; p>0.05: 16 % / 79 %.
+- 0.734 rehearsal (train, commit run): 816 rows, GLM int4 ref 762 s + Kimi 2,851 s (2 passes), BA +0.0115, recall 0.593 -> 0.740
+  (optimistic, fusion fitted on these rows). Kimi cost is per pass over 1.19 TB of weights (~140k tokens per pass), not per row.
+- No free time in 0.737 -> GSQ 27B off (share 3.25 %, blocks the base stage up to 90 min); V1 deadline = min(8.55 h, start + 1.55 h)
+  so V1 keeps robust-0737's window; Kimi last, only with >= 50 min left before 8.75 h. Runs if GSQ took >= ~31 min (or V1 hit its token cap).
+- Diagnostic copy encodes the outcome in the score band: applied ~0.73 | no_fusion ~0.63 | skipped 0.26-0.53 (more = more time left) | error ~0.16.

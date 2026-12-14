@@ -33,7 +33,7 @@ def main():
     ap.add_argument("--notebook", required=True)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title", required=True)
-    ap.add_argument("--variant", choices=["none", "kimi"], default="none")
+    ap.add_argument("--variant", choices=["none", "kimi", "kimi0737"], default="none")
     ap.add_argument("--swap", action="append", default=[], metavar="OLD=NEW",
                     help="replace a dataset input of the base by another (repeatable)")
     ap.add_argument("--dry-run", action="store_true")
@@ -50,6 +50,9 @@ def main():
         ds = [s for s in ds if s not in gone] + [s for s in KIMI_INPUTS["datasets"] if s not in ds]
         kn = [s for s in kn if s not in gone]
         md = md + [s for s in KIMI_INPUTS["models"] if s not in md]
+    if a.variant == "kimi0737":  # robust-0737 already has the GLM int4 store and the pipeline code: add the Kimi weights
+        from make_kimi0737 import KIMI_MODELS
+        md = md + [s for s in KIMI_MODELS if s not in md]
     for sw in a.swap:
         old, new = sw.split("=")
         assert old in ds, f"not a dataset input of the base: {old}"
