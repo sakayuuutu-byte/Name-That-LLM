@@ -488,3 +488,11 @@ cos < 0.4           322      13.2       0.077     0.571         0.599          0
 (Same-model answer pairs average word-cos 0.20–0.26: independent samples, not copies.) A plain per-passage TF-IDF model reaches
 ~0.33 balanced accuracy, so "nearest reference answer to the same prompt" is about twice as strong. It would matter only if test
 passages answer the 150 train prompts — which has not been measured; next step is a cheap CPU diagnostic submission.
+### H3 — an open Qwen model finds qwen3.8-max passages unusually likely (like GLM does for GLM) → No (with a small proxy)
+cv/exp15_qwen_selfscore.py, Qwen3-1.7B-Base on CPU (20 min for 2,699 passages, first 320 tokens).
+- Mean token log-prob: qwen3.8-max ranks 12th of 18 (−3.84); the top is Claude Opus 4.6 / Gemini 3.1 Pro / Opus 4.8.
+  Within the same prompt (removes topic) its mean rank is 10.95 of 18 (log-prob) and 9.82 (log-prob minus entropy) — middle.
+- AUC qwen3.8-max vs all others: 0.41–0.48 on every statistic (≤ 0.5 = Qwen does NOT prefer its own family's text).
+- Contrast: GLM-5.3 / Flash put GLM (and Claude) texts far above everyone else. Qwen3 → Qwen3.8-max shows no such family pull.
+- Caveat: 1.7B and an older generation; the write-up's Qwen3.8-27B likelihood also lost as a general feature (−0.0015…−0.0048).
+  Both point the same way: no cheap Qwen self-recognition signal.
