@@ -516,3 +516,10 @@ reasoning off         0.607                  sonnet 0.50, qwen 0.52, glm-flash 0
 - But fused into the 5-reader stacker (nested weight): BA 0.6895 vs 0.6897 without, Kimi recall 0.531 vs 0.529; m3 conditions equal.
   The stacker already separates Kimi at AUC 0.936 (kimi vs gpt-5.5 0.940 vs the detector's 0.647); detector/stacker correlation 0.57.
   A surface-feature detector is too weak to add anything; the gain would need readers re-trained on setting-matched data.
+### H7–H9 — information of a different kind than the readers' (quick checks) → No
+- H7 tokenizer efficiency (do models write text their own tokenizer compresses well?): Qwen3 tokens per word, within-prompt rank:
+  qwen3.8-max 9.85 of 18 (middle); gpt-6-astra is the most efficient (3.73) because of plain wording, not tokenizer fit.
+- H9 knowledge cutoff (latest year mentioned): only 0–4% of passages mention any year. No signal.
+- H8 surprisal / temperature profile (Qwen3-1.7B log-prob, entropy, log-prob minus negative entropy; exp15 file) added to the
+  5-reader stacker: full BA 0.6897 → 0.6833, m3 even 0.6903 → 0.6852, m3 uneven 0.6797 → 0.6842 — mixed, net negative
+  (same direction as the write-up's non-label likelihoods, −0.0015…−0.0048).
