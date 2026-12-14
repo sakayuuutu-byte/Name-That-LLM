@@ -550,3 +550,6 @@ Cross-version: 3.7~3.8 +0.293, 3.6~3.8 +0.282, 3.6~3.7 +0.238, 3.1pro~3.8 +0.253
 - No free time in 0.737 -> GSQ 27B off (share 3.25 %, blocks the base stage up to 90 min); V1 deadline = min(8.55 h, start + 1.55 h)
   so V1 keeps robust-0737's window; Kimi last, only with >= 50 min left before 8.75 h. Runs if GSQ took >= ~31 min (or V1 hit its token cap).
 - Diagnostic copy encodes the outcome in the score band: applied ~0.73 | no_fusion ~0.63 | skipped 0.26-0.53 (more = more time left) | error ~0.16.
+- **Result (2026-12-14): robust-kimi-0737 public 0.720** vs robust-0737 v2 0.724 (same base without Kimi, GSQ on) and V31 copy 0.728.
+  Save run: assets ok, 3 rows verified. Whether the Kimi stage ran is unknown (no diag run). −0.004 is within run-to-run noise;
+  no sign of a gain. Superseded: the real 0.737 (kirilltym V27) already contains a Kimi stage sharing the V1 GLM pass, plus ATLAS 4B.
