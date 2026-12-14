@@ -1,0 +1,23 @@
+K=4 min count 3; words per model 1,500,000; reference 6,000,000 words per half
+  gemini-3.1-pro-preview   google     half-vs-half +0.2773  (pairs   7380, se~0.012)
+  gemini-3.6-flash         google     half-vs-half +0.2349  (pairs   7994, se~0.011)
+  gemini-3.7-flash         google     half-vs-half +0.1282  (pairs   2973, se~0.018)
+  gemini-3.8-flash         google     half-vs-half +0.2005  (pairs   6744, se~0.012)
+  claude-opus-5            anthropic  half-vs-half +0.1883  (pairs   7847, se~0.011)
+  claude-sonnet-5          anthropic  half-vs-half +0.1767  (pairs  10880, se~0.010)
+  gpt-5.6-sol              openai     half-vs-half +0.1837  (pairs   7234, se~0.012)
+  gpt-5.6-terra            openai     half-vs-half +0.1678  (pairs   7121, se~0.012)
+  glm-5.3                  zai        half-vs-half +0.1457  (pairs  11596, se~0.009)
+  kimi-k3                  moonshot   half-vs-half +0.0360  (pairs   9980, se~0.010)
+
+Gemini mean +0.2102  vs controls mean +0.1497 (sd 0.0527)
+
+cross-version agreement corr(e_M1 vs R1, e_M2 vs R2)
+  gemini-3.7-flash         ~ gemini-3.8-flash   +0.2926  (pairs 9942, se~0.010)
+  gemini-3.6-flash         ~ gemini-3.8-flash   +0.2821  (pairs 15614, se~0.008)
+  gemini-3.6-flash         ~ gemini-3.7-flash   +0.2379  (pairs 9486, se~0.010)
+  gemini-3.1-pro-preview   ~ gemini-3.8-flash   +0.2525  (pairs 14263, se~0.008)
+  gpt-5.6-sol              ~ gpt-5.6-terra      +0.2702  (pairs 19702, se~0.007)
+  claude-opus-5            ~ claude-sonnet-5    +0.1537  (pairs 16915, se~0.008)
+  gemini-3.8-flash         ~ gpt-5.6-sol        -0.0886  (pairs 20796, se~0.007)
+  gemini-3.7-flash         ~ claude-opus-5      -0.1386  (pairs 11795, se~0.009)

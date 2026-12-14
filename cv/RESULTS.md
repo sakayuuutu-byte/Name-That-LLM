@@ -523,3 +523,22 @@ reasoning off         0.607                  sonnet 0.50, qwen 0.52, glm-flash 0
 - H8 surprisal / temperature profile (Qwen3-1.7B log-prob, entropy, log-prob minus negative entropy; exp15 file) added to the
   5-reader stacker: full BA 0.6897 → 0.6833, m3 even 0.6903 → 0.6852, m3 uneven 0.6797 → 0.6842 — mixed, net negative
   (same direction as the write-up's non-label likelihoods, −0.0015…−0.0048).
+
+## exp17 — SynthID-style watermark probe (can it separate gemini-3.7 from 3.8?)
+
+`cv/exp17_synthid_probe.py POOL 4 3 1500000` (word/punct proxy tokens, K=4 exact context minus K-1 context, prompt-disjoint halves, disjoint other-lab references).
+
+Half-vs-half consistency of the exact-context bias:
+
+| model | r | model | r |
+|---|---|---|---|
+| gemini-3.1-pro | +0.277 | claude-opus-5 | +0.188 |
+| gemini-3.6-flash | +0.235 | claude-sonnet-5 | +0.177 |
+| gemini-3.7-flash | +0.128 (few words) | gpt-5.6-sol | +0.184 |
+| gemini-3.8-flash | +0.201 | gpt-5.6-terra | +0.168 |
+| | | glm-5.3 | +0.146 |
+| | | kimi-k3 | +0.036 |
+
+Gemini mean 0.210 vs controls 0.150 (sd 0.053): no Gemini-only footprint; the bias is ordinary phrasing style that every lab has.
+Cross-version: 3.7~3.8 +0.293, 3.6~3.8 +0.282, 3.6~3.7 +0.238, 3.1pro~3.8 +0.253; control gpt sol~terra +0.270, opus-5~sonnet-5 +0.154; cross-lab pairs negative (−0.09, −0.14; reference artefact).
+**Verdict: no.** No watermark-like signal stands out from house style, and 3.7 and 3.8 share the same bias as strongly as any same-lab pair. A SynthID key would also be shared across Gemini versions, so even a real watermark would not separate 3.7 from 3.8.
