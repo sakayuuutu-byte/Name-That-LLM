@@ -432,3 +432,15 @@ Missed by the first scanner (multi-line, double-quoted flag; fixed). Stacker OOF
 even mixes ±0.0005; uneven mixes −0.002 (α 1, m18) … −0.0075 (α 0.3, m3); mean −0.0024. rho 1.0 (pull fully to the train
 prior) is worse (−0.007 mean). It is a mild bet that the test mix is near uniform → robust value 0.0. notebooks/robust-0737.ipynb
 = the 0.737 with only this change.
+
+## C — 0.737 の「組を使う部品」は test の形で損をしていないか (2026-12-14、机上の検討)
+0.737 で組 (Qwen3 埋め込み 0.70、上限 18) を使う部品は次の 4 つです:
+twin 中心化ヘッド (adapt_w 1.0 × twin 0.35、5 つの読み手)、ガウス組ヘッド (q14v5 0.70、q8v5 0.44、組の大きさ 2–5 は厳密、6–9 は近似、10–18 は半々)、
+native_cent、Sinkhorn (robust 版では 0)。
+- 外部の報告: test は 1 組あたり平均約 3 文 (#766920)、1〜2 文 (#767607)。私たちの share2 は x≈0.90 で、これらと矛盾しません。
+- exp10 (m=2–3、不揃い): 厳密な組の事後確率で +0.000…+0.006、組の 1/3 が間違っていると −0.010…−0.005。小さい組では得も損も小さい。
+- twin とガウスのヘッドは GPU の特徴量が必要で、手元では再現できません。
+- 大事な点: これらの部品の効き方は「組の形」で決まり、「クラスの比率」では決まりません。組の形は public と private で同じ生成方法なので、
+  public LB で確かめられた分は private にも持ち越されるはずです。一方、クラスの比率に効く Sinkhorn は public と private で比率が違うので危険です。
+- 結論: 組を使う部品はそのまま残します。外すのは Sinkhorn だけです (これは robust-0737 の方針と同じ)。
+  LB での除去実験は、揺れが ±0.006 あるので、1 回では判定できない見込みです → やりません。
