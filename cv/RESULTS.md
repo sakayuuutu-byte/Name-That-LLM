@@ -466,3 +466,25 @@ clean Vertex (alperen, n=666) −0.124
   3.7↔3.8 is a real ceiling (clean-data AUC ≈ 0.6 with surface features), not label noise in the competition data.
 - Side effect worth knowing: readers trained on pools from before Nov 2 (Open Pool ≤ v10, nlm_pool_v5 …) saw thousands of
   routed "3.7" rows that are 3.8; they were taught that 3.7 ≈ 3.8. Not fixable without retraining.
+
+## Hypothesis round (2026-12-14): ideas not seen in discussions or public code
+### H0 — invisible characters carry a model fingerprint → No
+train.csv has no double spaces, newlines, leading or trailing spaces; the host normalised the text. Only the known typography
+(em dash, curly quotes) and a handful of accented letters / superscripts.
+### H1 — Kimi / Qwen are weak because the served version changed after the host generated its data → Not supported
+- qwen3.8-max: served `0902` vs `prime` have the same pool recognisability (style_score 0.32 vs 0.31); every source and version is
+  low (fidelity 0.39–0.69). Cause still unknown.
+- kimi-k3: driven by the reasoning setting, not by version: fidelity off 0.27 / default 0.62 / high 0.81 (Open Pool's own
+  fidelity_by_reasoning.csv — already documented by the pool curator).
+### H2 (local part) — given reference answers to the SAME prompt (one per model), is the nearest one the same model? → Yes, strongly
+cv/exp14_same_prompt_nn.py. Open Pool prompts with ≥12 models where one model answered twice (96 prompts, 6 sources; every pool
+prompt belongs to one source, so query and candidates share one generator — the host train/test situation).
+```
+near-copy filter   queries  candidates  chance   1-NN word1-2  1-NN char3-5   family
+none (cos<0.98)     392      13.2       0.077     0.651         0.640          0.74–0.76
+cos < 0.6           381      13.2       0.077     0.661         0.672          0.74–0.75
+cos < 0.4           322      13.2       0.077     0.571         0.599          0.70–0.72
+```
+(Same-model answer pairs average word-cos 0.20–0.26: independent samples, not copies.) A plain per-passage TF-IDF model reaches
+~0.33 balanced accuracy, so "nearest reference answer to the same prompt" is about twice as strong. It would matter only if test
+passages answer the 150 train prompts — which has not been measured; next step is a cheap CPU diagnostic submission.
