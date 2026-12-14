@@ -444,3 +444,25 @@ native_cent、Sinkhorn (robust 版では 0)。
   public LB で確かめられた分は private にも持ち越されるはずです。一方、クラスの比率に効く Sinkhorn は public と private で比率が違うので危険です。
 - 結論: 組を使う部品はそのまま残します。外すのは Sinkhorn だけです (これは robust-0737 の方針と同じ)。
   LB での除去実験は、揺れが ±0.006 あるので、1 回では判定できない見込みです → やりません。
+
+## exp13 — is the host's gemini-3.7-flash label partly 3.8 (API routing)? (cv/exp13_gemini37_routing.py) → No
+Background: since Oct 8, AI Studio routes gemini-3.7-flash requests to 3.8 (#766308/#766556). The Open Pool curator found
+AI-Studio "3.7" rows indistinguishable from 3.8 (AUC 0.498) and since v11 (Nov 2) keeps only documented Vertex AI 3.7 rows
+(13,141 others moved to gemini37_unverified.parquet); that lifted real-passage 3.7 recall 0.21 → 0.42.
+Tool: char 1-5 + word 1-2 TF-IDF LR, 3.7 vs 3.8, fit on c0nn1e Vertex matched pairs (prompt-split AUC 0.592). Weak but stable:
+other clean Vertex sources AUC 0.577–0.592.
+```
+                          3.6     3.7     3.8    position of 3.7 (0 = like 3.8, 1 = like 3.6)
+alperen (Vertex)        -0.173  -0.076  +0.062   0.59
+lxdlxdlxd (Vertex)      -0.121  -0.047  +0.123   0.70
+HOST train              -0.278  -0.124  +0.131   0.62
+host AUC 3.7 vs 3.8 0.624 (clean Vertex 0.58–0.59); same-prompt gap score(3.7)−score(3.8): host −0.255 (95% CI −0.358…−0.153),
+clean Vertex (alperen, n=666) −0.124
+```
+- If a share π of host "3.7" were really 3.8, the position would shrink to (1−π)·0.65; it is 0.62 → π ≈ 0 (roughly < 0.3).
+- Positive control works per source: harshitkmr (+0.037), drjcfmd (+0.075), willrice/OpenRouter (+0.011) unverified 3.7 rows sit
+  on the 3.8 side; coiland1 (−0.283) does not (its rows were set aside for being near a training prompt, not for routing).
+- Conclusion: the host's 3.7 passages are genuine 3.7. The earlier "3.8-like half" is natural spread of two very close versions.
+  3.7↔3.8 is a real ceiling (clean-data AUC ≈ 0.6 with surface features), not label noise in the competition data.
+- Side effect worth knowing: readers trained on pools from before Nov 2 (Open Pool ≤ v10, nlm_pool_v5 …) saw thousands of
+  routed "3.7" rows that are 3.8; they were taught that 3.7 ≈ 3.8. Not fixable without retraining.
