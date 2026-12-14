@@ -34,6 +34,8 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--variant", choices=["none", "kimi"], default="none")
+    ap.add_argument("--swap", action="append", default=[], metavar="OLD=NEW",
+                    help="replace a dataset input of the base by another (repeatable)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -48,6 +50,11 @@ def main():
         ds = [s for s in ds if s not in gone] + [s for s in KIMI_INPUTS["datasets"] if s not in ds]
         kn = [s for s in kn if s not in gone]
         md = md + [s for s in KIMI_INPUTS["models"] if s not in md]
+    for sw in a.swap:
+        old, new = sw.split("=")
+        assert old in ds, f"not a dataset input of the base: {old}"
+        ds = [new if s == old else s for s in ds]
+        print(f"swap {old} -> {new}")
     comp = m.get("competitionDataSources") or ["name-that-llm"]
     n = len(ds) + len(kn) + len(md) + len(comp)
     print(f"inputs: {len(ds)} datasets, {len(kn)} notebook outputs, {len(md)} models, {len(comp)} competition = {n}")
