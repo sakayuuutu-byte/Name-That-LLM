@@ -496,3 +496,7 @@ cv/exp15_qwen_selfscore.py, Qwen3-1.7B-Base on CPU (20 min for 2,699 passages, f
 - Contrast: GLM-5.3 / Flash put GLM (and Claude) texts far above everyone else. Qwen3 → Qwen3.8-max shows no such family pull.
 - Caveat: 1.7B and an older generation; the write-up's Qwen3.8-27B likelihood also lost as a general feature (−0.0015…−0.0048).
   Both point the same way: no cheap Qwen self-recognition signal.
+### H5 — ids or row order leak the label → No
+ids are 12 hex chars, not md5/sha1/sha256/sha512/blake2b of text, model, prompt or their joins; predicting the model from id
+digits gives BA 0.054 (chance 0.056); one of 12 positions shows chi2 p 0.012 (expected by chance across 12 tests); train rows
+are sorted by id and well mixed (prompt runs 2,680 vs 2,681 expected at random).
