@@ -46,3 +46,8 @@ atsushimatsumura の 3 つは、説明文によれば jinghengwu の「バイト
 - Model `andy2709/kimi-k3-int3-t4` (8 instances, p7 at version 2): licence "Other (specified in description)"; the
   description reproduces the Kimi K3 License (permissive, MIT-style grant) and ships it as `LICENSE` in every instance. OK.
 - The GLM-5.3 int4 store (rameshln) and `siddhantrajhans/name-that-llm-pipeline-code` (Apache-2.0) were already inputs.
+
+## robust-v27 (kirilltym V27 via evgendvorkin V44, 35 inputs; 2026-12-14)
+- Same three unlicensed `jinghengwu/*iq3xxs-segs*` inputs as before -> swapped for the byte-identical atsushimatsumura copies (`kaggle_push.py --swap`).
+- New vs robust-0737: `harshitakumari256/ntl-atlas-bundle` (CC-BY-SA-4.0), `siddhantrajhans/name-that-llm-pipeline-weights` (Apache-2.0),
+  `andy2709/kimi-k3-int3-t4` (Kimi K3 License). All OK. `nuridudak/ntl-q14-lora-v4` (empty description) remains the one open risk.
