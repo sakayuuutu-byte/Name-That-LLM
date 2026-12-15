@@ -24,6 +24,11 @@ ABD_ALL = 'source_dataset == "abdullah1afify/ntl-generations"'
 GEM37 = ('model == "gemini-3.7-flash" and not (gen_route.fillna("").str.contains("vertex") '
          'or source_dataset == "davidpiln/ntl-vertex-gemini-gen")')
 OR = lambda *e: " or ".join(f"({x})" for x in e)
+import os
+BAD = pd.read_csv(os.environ["EXP23_BAD"]) if os.environ.get("EXP23_BAD") else None
+def bad_expr(df):
+    keys = set(zip(df.model, df.subset))
+    return keys
 VARIANTS = {
     "base": "",
     "kimi_high": KIMI_HIGH,
@@ -34,6 +39,11 @@ VARIANTS = {
     "all3 (kimi_high+abd_fable+gem37)": OR(KIMI_HIGH, ABD_FABLE, GEM37),
     "all3b (kimi_high+abd_all+gem37)": OR(KIMI_HIGH, ABD_ALL, GEM37),
 }
+if os.environ.get("ONLY"):
+    VARIANTS = {k: v for k, v in VARIANTS.items() if k in os.environ["ONLY"].split(",")}
+if BAD is not None:
+    VARIANTS["drop_bad_sources (exp23)"] = "__BAD__"
+    VARIANTS["kimi_high+drop_bad_sources"] = "__BAD__KIMI"
 WATCH = ["kimi-k3", "claude-fable-5", "glm-5.3", "glm-5.3-flash", "gemini-3.7-flash", "gemini-3.8-flash"]
 
 train = pd.read_csv(TRAIN)
@@ -50,7 +60,14 @@ print(f"pool after stage-0 filters: {len(pool)} rows; per_class {PER}; seeds {SE
 
 rows = []
 for name, ex in VARIANTS.items():
-    d = pool[~pool.eval(ex, engine="python")] if ex else pool
+    if ex.startswith("__BAD__"):
+        sub = pool.source_dataset.fillna("?") + " | " + pool.gen_reasoning.fillna("").replace("", "?")
+        drop = pd.Series([(m, s_) in bad_expr(BAD) for m, s_ in zip(pool.model, sub)], index=pool.index)
+        if ex.endswith("KIMI"):
+            drop |= pool.eval(KIMI_HIGH, engine="python")
+        d = pool[~drop]
+    else:
+        d = pool[~pool.eval(ex, engine="python")] if ex else pool
     avail = d.model.value_counts()
     for seed in range(SEEDS):
         rng = np.random.default_rng(seed)

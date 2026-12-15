@@ -619,3 +619,14 @@ Without prefix/suffix the reader is unchanged (passage mean without the first to
   (nested 0.7962, robust -0.002 to -0.008); on our stack+GLM (0.726) nested 0.7236 (no gain). Argmax agreement with tbn 0.60.
 - Reading: one epoch of the public recipe gives a reader that is weaker than the public ones and adds nothing. Next levers:
   2 epochs (fits the 8 h budget), and the stage-1 data / plans A-B, each judged by exp22 rather than by BA alone.
+
+## exp23 — provenance audit: which pool subsets match the host's writing, all 18 classes (cv/exp23_provenance_audit.py)
+H6 generalised. Current Open Pool (478k rows; 438k after the reader's filters). Per class and per subset (source x gen_reasoning,
+>= 300 rows): 600 positives vs a fixed negative sample, char TF-IDF LR, AUC on host train. Full table cv/exp23_subsets.csv,
+summary cv/exp23_output.txt.
+- Only Kimi has a strong setting effect: mixed 0.722, reasoning-high subset 0.802, reasoning-off / "other" 0.53-0.59.
+- For every other class the mixed pool is as good as or better than its best single subset (diversity wins).
+- Clear outliers: kilupy/ntl-claude-family-passages for all 5 Claude classes (AUC 0.54-0.74, 0.07-0.20 below the class
+  median: these Claude labels hardly separate), kirderf/ntl-stage1-proxy (GPT/Gemini), elliotthankinson/ntl-tells-v4.
+- exp21 re-run on the current pool (cv/exp21b_output.txt): kimi_high +0.010 (sd 0.002; Kimi recall 0.24 -> 0.42) holds;
+  dropping the 20 outlier subsets +0.002 (sd 0.008) = noise; kimi_high + drop +0.011 (sd 0.012). Only the Kimi rule is real.

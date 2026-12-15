@@ -1,0 +1,19 @@
+per class: mixed baseline, best and worst subset
+claude-fable-5           mixed 0.763 | best 0.752 markbarney/ntl-matched-passages-five-models-1k | comman | worst 0.593 kilupy/ntl-claude-family-passages | unknown
+claude-opus-4-6          mixed 0.850 | best 0.838 markbarney/ntl-matched-passages-five-models-1k | comman | worst 0.653 kilupy/ntl-claude-family-passages | unknown
+claude-opus-4-8          mixed 0.778 | best 0.764 adisak/name-that-llm-generated-passages-18-models | pro | worst 0.541 kilupy/ntl-claude-family-passages | unknown
+claude-opus-5            mixed 0.925 | best 0.925 markbarney/ntl-matched-passages-five-models-1k | comman | worst 0.737 kilupy/ntl-claude-family-passages | unknown
+claude-sonnet-5          mixed 0.835 | best 0.836 ystsuji/ntl-stage1-pool-union-meta | default            | worst 0.624 kilupy/ntl-claude-family-passages | unknown
+gemini-3.1-pro-preview   mixed 0.962 | best 0.956 lucasboesen/ntl-free-proxy-generations | low            | worst 0.893 coiland1/ntl-newauth-cg | default
+gemini-3.6-flash         mixed 0.930 | best 0.929 trnhip/ntl-api-gen | unknown                            | worst 0.881 harshitkmr/ntl-google-gen-v1 | unknown
+gemini-3.7-flash         mixed 0.921 | best 0.921 c0nn1e/ntl-gemini-37-38-flash-matched-pairs | default   | worst 0.880 adisak/name-that-llm-generated-passages-18-mo
+gemini-3.8-flash         mixed 0.908 | best 0.915 arxitekton/ntl-claude-gen-v1 | medium                   | worst 0.757 kirderf/ntl-stage1-proxy | unknown
+glm-5.3                  mixed 0.790 | best 0.785 elliotthankinson/ntl-exact-gens-v3 | default            | worst 0.692 elliotthankinson/ntl-tells-v4 | default
+glm-5.3-flash            mixed 0.776 | best 0.773 abdullah1afify/ntl-generations | unknown                | worst 0.690 elliotthankinson/ntl-tells-v4 | default
+gpt-5.5                  mixed 0.865 | best 0.846 adisak/name-that-llm-generated-passages-18-models | pro | worst 0.748 kirderf/ntl-stage1-proxy | unknown
+gpt-5.6-luna             mixed 0.851 | best 0.846 adisak/name-that-llm-generated-passages-18-models | pro | worst 0.714 elliotthankinson/ntl-tells-v4 | default
+gpt-5.6-sol              mixed 0.816 | best 0.814 adisak/name-that-llm-generated-passages-18-models | pro | worst 0.748 dedruck/ntl-proxy-gen | low
+gpt-5.6-terra            mixed 0.836 | best 0.837 adisak/name-that-llm-generated-passages-18-models | pro | worst 0.726 kirderf/ntl-stage1-proxy | unknown
+gpt-6-astra              mixed 0.904 | best 0.890 lucasboesen/ntl-free-proxy-generations | low            | worst 0.786 kirderf/ntl-stage1-proxy | unknown
+kimi-k3                  mixed 0.722 | best 0.802 arxitekton/ntl-claude-gen-v1 | high                     | worst 0.530 willrice/name-that-llm-openrouter-harvest | o
+qwen3.8-max              mixed 0.795 | best 0.779 markbarney/ntl-matched-passages-five-models-1k | provid | worst 0.731 kenandemirci/ntl-glm-gemini-generations | unk

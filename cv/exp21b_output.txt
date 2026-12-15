@@ -1,0 +1,17 @@
+pool after stage-0 filters: 438095 rows; per_class 2000; seeds 2
+base                               seed 0  BA 0.3990  kimimi-k3 0.187  clauble-5 0.208  glmm-5.3 0.147  glmflash 0.127  gemiflash 0.467  gemiflash 0.400  (91s)
+base                               seed 1  BA 0.3926  kimimi-k3 0.300  clauble-5 0.134  glmm-5.3 0.107  glmflash 0.140  gemiflash 0.540  gemiflash 0.433  (92s)
+kimi_high                          seed 0  BA 0.4071  kimimi-k3 0.433  clauble-5 0.208  glmm-5.3 0.167  glmflash 0.140  gemiflash 0.467  gemiflash 0.407  (84s)
+kimi_high                          seed 1  BA 0.4049  kimimi-k3 0.413  clauble-5 0.188  glmm-5.3 0.113  glmflash 0.187  gemiflash 0.547  gemiflash 0.420  (95s)
+drop_bad_sources (exp23)           seed 0  BA 0.3927  kimimi-k3 0.287  clauble-5 0.161  glmm-5.3 0.153  glmflash 0.140  gemiflash 0.493  gemiflash 0.380  (82s)
+drop_bad_sources (exp23)           seed 1  BA 0.4034  kimimi-k3 0.313  clauble-5 0.248  glmm-5.3 0.140  glmflash 0.127  gemiflash 0.500  gemiflash 0.387  (94s)
+kimi_high+drop_bad_sources         seed 0  BA 0.3986  kimimi-k3 0.387  clauble-5 0.181  glmm-5.3 0.160  glmflash 0.147  gemiflash 0.480  gemiflash 0.373  (91s)
+kimi_high+drop_bad_sources         seed 1  BA 0.4157  kimimi-k3 0.420  clauble-5 0.255  glmm-5.3 0.133  glmflash 0.120  gemiflash 0.507  gemiflash 0.380  (93s)
+
+mean over seeds (recall columns are per-class recall on host train)
+                                ba    d_ba   ba_sd  kimi-k3  claude-fable-5  glm-5.3  glm-5.3-flash  gemini-3.7-flash  gemini-3.8-flash  n_kimi  n_fable  n_gem37
+variant                                                                                                                                                          
+base                        0.3958  0.0000  0.0045   0.2433          0.1711   0.1267         0.1333            0.5033            0.4167    2000     2000     2000
+kimi_high                   0.4060  0.0102  0.0016   0.4233          0.1980   0.1400         0.1633            0.5067            0.4133    2000     2000     2000
+drop_bad_sources (exp23)    0.3980  0.0022  0.0076   0.3000          0.2047   0.1467         0.1333            0.4967            0.3833    2000     2000     2000
+kimi_high+drop_bad_sources  0.4071  0.0113  0.0121   0.4033          0.2181   0.1467         0.1333            0.4933            0.3767    2000     2000     2000
