@@ -646,3 +646,10 @@ tau w   rounds   even     a5       a1      share pseudo-labelled
 ```
 Gains of +0.001-0.002 on even mixes, losses on very uneven ones (the loop leans to the classes it already predicts).
 Stopped before tau 0.9 (fewer pseudo labels -> closer to 0). Not robust, not adopted at this level.
+
+## Own reader stage 1 (Kimi reasoning-high only; sakayuya/ntl-reader-stage1-kimihigh) and exp22
+- Same recipe as stage 0, 1 epoch, 3.6 h. BA on host train 0.5402 (stage 0: 0.5401). Kimi recall 0.447 -> **0.587**;
+  fable 0.369 -> 0.456; others move both ways within noise (gpt-5.5 0.533 -> 0.400, gemini-3.6 0.573 -> 0.493).
+- exp22 (cv/exp22_stage1_output.txt): on tbn's stack nested 0.7980 vs 0.7969 (+0.0011, w 0.05 picked on all 5 folds;
+  stage 0 was -0.0007), robust conditions at w 0.1 still -0.001 to -0.004. On our stack+GLM nested +0.0007.
+- The Kimi rule carries over to the 8B reader, but one epoch of this reader is still too weak to help a strong stack.
