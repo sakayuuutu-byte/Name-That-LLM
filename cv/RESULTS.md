@@ -688,3 +688,9 @@ random                       0                        | random                  
 - cv/reader_half_ba.py added: BA on all / half A / half B for the readers (half B = the half stage 2's selection never saw).
   stage0 half B 0.5393, stage1 0.5370, planA 0.5400.
 - Stage 2 (host-like pool) pushed at 15:31 UTC on the slot plan A freed.
+
+## Plan B reader (question suffix + last-token state, on stage-1 data; sakayuya/ntl-reader-stage1-planb)
+- BA all **0.5550** (stage 1 0.5402, +0.015); half A 0.5604 (+0.017), half B 0.5496 (+0.013): consistent on both halves.
+- exp22 (cv/exp22_planB_output.txt): on our stack+GLM nested 0.7295 vs 0.7258 (+0.0037), robust +0.001 to +0.008 at w 0.1-0.2
+  (first reader of ours that adds there); on tbn's stack still nothing (nested picks w 0 on all folds).
+- So plan B makes the reader itself better; carry the suffix into the next runs (stage 2 + suffix, 2 epochs).
