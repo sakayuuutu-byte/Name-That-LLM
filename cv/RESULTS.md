@@ -681,3 +681,10 @@ random                       0                        | random                  
   labels; Kimi 97% and Qwen 63% because their pools are small).
 - Private dataset sakayuya/ntl-hostlike-pool (CC-BY-SA-4.0, derived from crtproduction's Open Pool; README credits it).
 - Notebook reader/ntl-reader-stage2-hostlike.ipynb (same recipe, 1 epoch). Judge on HALF B only, against stage 1 on HALF B.
+
+## Plan A reader (instruction prefix, on stage-1 data; sakayuya/ntl-reader-stage1-plana)
+- BA all 0.5431 (stage 1 0.5402, +0.003 ~ noise); half B 0.5400 vs 0.5370. Kimi recall 0.58 (stage 1 0.587). 3.7 h.
+- exp22 (cv/exp22_planA_output.txt): tbn stack nested 0.7951 vs 0.7969 (-0.0018); our stack nested -0.0011. No gain.
+- cv/reader_half_ba.py added: BA on all / half A / half B for the readers (half B = the half stage 2's selection never saw).
+  stage0 half B 0.5393, stage1 0.5370, planA 0.5400.
+- Stage 2 (host-like pool) pushed at 15:31 UTC on the slot plan A freed.
