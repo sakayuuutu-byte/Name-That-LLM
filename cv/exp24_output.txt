@@ -1,0 +1,10 @@
+50 simulated train/test splits; labelled ~1080, test ~1619 (even)
+base BA  even:0.7088  a5:0.7091  a1:0.7147
+tau 0.5 w 0.3 rounds 1: even:+0.0024  a5:+0.0018  a1:-0.0024   (pseudo-labelled share 0.87)
+tau 0.5 w 0.3 rounds 2: even:+0.0024  a5:+0.0018  a1:-0.0028   (pseudo-labelled share 0.88)
+tau 0.5 w 1.0 rounds 1: even:+0.0012  a5:+0.0010  a1:-0.0050   (pseudo-labelled share 0.90)
+tau 0.5 w 1.0 rounds 2: even:+0.0015  a5:+0.0009  a1:-0.0067   (pseudo-labelled share 0.92)
+tau 0.7 w 0.3 rounds 1: even:+0.0007  a5:+0.0012  a1:-0.0010   (pseudo-labelled share 0.62)
+tau 0.7 w 0.3 rounds 2: even:+0.0007  a5:+0.0016  a1:-0.0012   (pseudo-labelled share 0.62)
+tau 0.7 w 1.0 rounds 1: even:-0.0007  a5:+0.0004  a1:-0.0052   (pseudo-labelled share 0.66)
+(stopped after the tau 0.7 settings; trend already clear)

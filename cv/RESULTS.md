@@ -630,3 +630,19 @@ summary cv/exp23_output.txt.
   median: these Claude labels hardly separate), kirderf/ntl-stage1-proxy (GPT/Gemini), elliotthankinson/ntl-tells-v4.
 - exp21 re-run on the current pool (cv/exp21b_output.txt): kimi_high +0.010 (sd 0.002; Kimi recall 0.24 -> 0.42) holds;
   dropping the 20 outlier subsets +0.002 (sd 0.008) = noise; kimi_high + drop +0.011 (sd 0.012). Only the Kimi rule is real.
+
+## exp24 (idea 1) — pseudo-labelling the test side at the stacking level (cv/exp24_pseudo_label.py) → No
+Host train split by prompt: 2 folds labelled (~1,080), 3 folds "test" (~1,620), 10 combinations; "test" also redrawn
+with Dirichlet class mixes (alpha 5, 1). Stacker: LR on 5 public readers + PB-115 GLM features (base BA ~0.709-0.715).
+```
+tau w   rounds   even     a5       a1      share pseudo-labelled
+0.5 0.3 1      +0.0024  +0.0018  -0.0024   0.87
+0.5 0.3 2      +0.0024  +0.0018  -0.0028
+0.5 1.0 1      +0.0012  +0.0010  -0.0050
+0.5 1.0 2      +0.0015  +0.0009  -0.0067
+0.7 0.3 1      +0.0007  +0.0012  -0.0010   0.62
+0.7 0.3 2      +0.0007  +0.0016  -0.0012
+0.7 1.0 1      -0.0007  +0.0004  -0.0052
+```
+Gains of +0.001-0.002 on even mixes, losses on very uneven ones (the loop leans to the classes it already predicts).
+Stopped before tau 0.9 (fewer pseudo labels -> closer to 0). Not robust, not adopted at this level.
