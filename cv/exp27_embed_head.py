@@ -7,7 +7,7 @@ from oofkit import load, BA, log_softmax
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 tr, labels, y, lps, pb = load()
-E = np.load(sys.argv[1]); z = np.load(sys.argv[2]); fold = z['folds']; out = sys.argv[3]; os.makedirs(out, exist_ok=True)
+E = np.load(sys.argv[1], allow_pickle=True); z = np.load(sys.argv[2]); fold = z['folds']; out = sys.argv[3]; os.makedirs(out, exist_ok=True)
 assert list(E['ids']) == list(tr.id)
 keys = [k for k in E.files if k != 'ids']
 sets = {k: [k] for k in keys}
