@@ -553,3 +553,10 @@ Cross-version: 3.7~3.8 +0.293, 3.6~3.8 +0.282, 3.6~3.7 +0.238, 3.1pro~3.8 +0.253
 - **Result (2026-12-14): robust-kimi-0737 public 0.720** vs robust-0737 v2 0.724 (same base without Kimi, GSQ on) and V31 copy 0.728.
   Save run: assets ok, 3 rows verified. Whether the Kimi stage ran is unknown (no diag run). −0.004 is within run-to-run noise;
   no sign of a gain. Superseded: the real 0.737 (kirilltym V27) already contains a Kimi stage sharing the V1 GLM pass, plus ATLAS 4B.
+
+## exp18 — blend check with tbn12321's stack OOF (cv/exp18_tbn_blend.py; dataset v2, CC0: OOF 0.797, their public LB 0.758)
+- Ours = local reconstruction of our lineage (5-reader stacker + GLM features + 0.2 late 27B), not the exact V27 notebook.
+- tbn alone 0.7969, ours alone 0.7399; in-sample best w=0.2 (our share) 0.7988 (+0.002); **nested 0.7936 (−0.0033)**.
+- Robust conditions at w 0.2: −0.0004…+0.0048 (mostly ±0.002). Rows where the two disagree (17.7 %): tbn right 56 %, ours 24 %.
+- Verdict: no reliable gain — our lineage adds nothing to their stack (their readers' train predictions are partly in-sample,
+  which also flatters them). As a merge offer we would bring little; their stack alone is ~+0.02 over public notebooks.
