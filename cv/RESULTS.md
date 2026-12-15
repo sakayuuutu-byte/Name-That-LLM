@@ -560,3 +560,19 @@ Cross-version: 3.7~3.8 +0.293, 3.6~3.8 +0.282, 3.6~3.7 +0.238, 3.1pro~3.8 +0.253
 - Robust conditions at w 0.2: −0.0004…+0.0048 (mostly ±0.002). Rows where the two disagree (17.7 %): tbn right 56 %, ours 24 %.
 - Verdict: no reliable gain — our lineage adds nothing to their stack (their readers' train predictions are partly in-sample,
   which also flatters them). As a merge offer we would bring little; their stack alone is ~+0.02 over public notebooks.
+
+## exp19 — kozykappa "Matched Family Calibration" (public 0.741) replayed off the board (cv/exp19_family_calibration.py)
+The two uploaded notebooks (banany338 "0.741 small experiments explained" V5, "ntl-lb-0-741-dual-family-prompt-matching") have
+identical code: V27 + MIX_FROM 10 -> 6 (the 0.738 step) + sibling_variant.py in the final ATLAS vote (Claude votes x0.20 on close
+same-family pairs; Gemini prompt-paired shrunk-LDA contrast; accepted only if <= 1 % of rows change). Sinkhorn stays 0.30.
+Replay on train with ATLAS OOF likelihoods (harshitakumari256/ntl-atlas-bundle), calibration cross-fitted by prompt fold:
+
+| base | base | + ATLAS duel (V27) | + family calibration |
+|---|---|---|---|
+| tbn12321 stack OOF | 0.7969 | 0.7988 | 0.7969 (cap 1 %) / 0.7980 (no cap) |
+| our local stack | 0.7399 | 0.7439 | 0.7421 / 0.7406 |
+
+- ATLAS duel: +0.001…+0.004 in every robust condition on both bases (matches kirilltym's +6 answers on the tbn stack). Keep.
+- Family calibration: −0.002…−0.006 in nearly every condition, Gemini recall down on both bases. Its +0.003 on the board (≈ a few
+  rows out of ≤ 40 changed) is most likely luck / selection among kozykappa's 5 post-processing experiments. Do not adopt.
+- MIX_FROM 6 (0.737 -> 0.738) is within the ±0.002 rerun noise; not tested here.
