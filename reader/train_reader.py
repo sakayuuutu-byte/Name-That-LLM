@@ -208,7 +208,9 @@ scaler = torch.amp.GradScaler("cuda", enabled=not a.cpu_test)
 
 # ---------------- training ----------------
 all_b = batches(ids_all, a.bs, True, a.seed)
-all_b = all_b[: int(len(all_b) * a.epochs)] if a.epochs <= 1 else all_b * math.ceil(a.epochs)
+if a.epochs > 1:  # each extra pass reshuffles the batches; a fractional last pass is cut
+    all_b = sum((batches(ids_all, a.bs, True, a.seed + e) for e in range(math.ceil(a.epochs))), [])
+all_b = all_b[: int(len(batches(ids_all, a.bs, False, 0)) * a.epochs)]
 my_b = all_b[RANK::WORLD]
 planned = len(my_b) // a.accum
 TOTAL = planned
