@@ -694,3 +694,18 @@ random                       0                        | random                  
 - exp22 (cv/exp22_planB_output.txt): on our stack+GLM nested 0.7295 vs 0.7258 (+0.0037), robust +0.001 to +0.008 at w 0.1-0.2
   (first reader of ours that adds there); on tbn's stack still nothing (nested picks w 0 on all folds).
 - So plan B makes the reader itself better; carry the suffix into the next runs (stage 2 + suffix, 2 epochs).
+
+## Stage 2 reader: host-like pool (idea 2 on the 8B reader; sakayuya/ntl-reader-stage2-hostlike) → not adopted
+```
+reader   all     half A  half B (clean)  kimi recall B
+stage0   0.5401  0.5410  0.5393          0.427
+stage1   0.5402  0.5433  0.5370          0.600
+planA    0.5431  0.5463  0.5400          0.587
+planB    0.5550  0.5604  0.5496          0.587
+stage2   0.5535  0.5625  0.5444          0.480
+```
+- Half A (used to pick the rows) +0.019 over stage 1, the clean half B only +0.007 (within noise): part of the TF-IDF gain
+  was the selection fitting half A. Recall shifts: gemini-3.7 0.52 -> 0.32, kimi 0.59 -> 0.45 (Kimi data nearly unchanged,
+  so partly run noise), gpt-5.6-luna 0.30 -> 0.46, glm-flash 0.27 -> 0.41.
+- exp22 (cv/exp22_stage2_output.txt): no gain on either stack (tbn nested picks w 0; ours -0.003).
+- Best so far: plan B (question suffix + last token) on stage-1 data. Next proposed run: plan B + stage-1 data, 2 epochs.
