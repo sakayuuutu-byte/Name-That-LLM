@@ -12,10 +12,10 @@ The run stops by a time budget: after 20 steps it measures the speed and sizes t
     torchrun --nproc_per_node 2 train_reader.py --model_dir DIR --pool PARQUET --train_csv CSV --out DIR
     python train_reader.py ... --cpu_test        (tiny local check)
 """
-import argparse, json, math, os, random, time
+import argparse, gc, json, math, os, random, time
 import numpy as np, pandas as pd, torch, torch.nn as nn, torch.nn.functional as Fn
 import torch.distributed as dist
-from transformers import AutoModel, AutoTokenizer
+from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model_dir", required=True)
@@ -79,8 +79,10 @@ for l in LABELS:
     d = pool[pool.model == l]
     parts.append(d.iloc[rng.permutation(len(d))[: a.per_class]])
 data = pd.concat(parts).reset_index(drop=True)
-log(f"pool {n0} rows -> {len(pool)} after filters -> {len(data)} sampled; per class min {data.model.value_counts().min()} max {data.model.value_counts().max()}")
+n_kept = len(pool)
+log(f"pool {n0} rows -> {n_kept} after filters -> {len(data)} sampled; per class min {data.model.value_counts().min()} max {data.model.value_counts().max()}")
 
+del pool, parts; gc.collect()
 tok = AutoTokenizer.from_pretrained(a.model_dir)
 
 
@@ -130,9 +132,16 @@ class LoRA(nn.Module):
 class Reader(nn.Module):
     def __init__(self):
         super().__init__()
-        bb = AutoModel.from_pretrained(a.model_dir, torch_dtype=DT)
-        bb.layers = bb.layers[: a.keep]
-        bb.config.num_hidden_layers = a.keep
+        # Build only the first `keep` layers and put the weights straight on this GPU:
+        # loading the full 8B model in host RAM twice (one copy per DDP rank) got the run killed.
+        cfg = AutoConfig.from_pretrained(a.model_dir)
+        cfg.num_hidden_layers = a.keep
+        if hasattr(cfg, "layer_types") and cfg.layer_types:
+            cfg.layer_types = cfg.layer_types[: a.keep]
+        kw = dict(config=cfg, torch_dtype=DT, low_cpu_mem_usage=True)
+        if DEV.type == "cuda":
+            kw["device_map"] = {"": DEV.index}
+        bb = AutoModel.from_pretrained(a.model_dir, **kw)
         for p in bb.parameters():
             p.requires_grad_(False)
         for layer in bb.layers:
@@ -159,7 +168,12 @@ class Reader(nn.Module):
         return self.head(self.drop(z))
 
 
-model = Reader()
+for r in range(WORLD):  # ranks load one after the other to keep host RAM low
+    if r == RANK:
+        model = Reader()
+        gc.collect()
+    if DDP:
+        dist.barrier()
 for n, p in model.named_parameters():  # trainable parts stay fp32
     if p.requires_grad:
         p.data = p.data.float()
