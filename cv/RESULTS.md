@@ -667,3 +667,10 @@ random                       0                        | random                  
 - The discriminator is meaningful (least host-like rows are far worse). Taking the most host-like rows per class:
   +0.017 (4 se), larger than the Kimi rule alone in this frame. Combined with the Kimi rule: +0.006 to +0.015, noisy.
 - Next: a reader trained on host-like-selected rows, selected with half A only and judged on half B (clean gate).
+
+## exp26 (idea 3) — tokenizer fingerprint (cv/exp26_tokenizer_fingerprint.py, output cv/exp26_output.txt) → No
+- Under the Qwen3 tokenizer, qwen3.8-max is NOT the most compact answer to its prompt (mean within-prompt rank 0.55, middle
+  of the 18). Compactness tracks vocabulary plainness instead: gpt-6-astra 0.23, gemini-3.1 0.35 ... glm/kimi/claude 0.65-0.69.
+- Token statistics (chars/token, tokens/word, length-adjusted residual) added to the local stacker: -0.0011 / -0.0004 / +0.0007
+  over 3 fold seeds; alone BA 0.115. The readers already carry this. GPT's o200k tokenizer could not be fetched here
+  (download blocked), but the own-tokenizer hypothesis already fails for the one family we could test. Stopped.
