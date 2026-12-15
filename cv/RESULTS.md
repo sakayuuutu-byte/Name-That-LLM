@@ -582,3 +582,23 @@ Replay on train with ATLAS OOF likelihoods (harshitakumari256/ntl-atlas-bundle),
 - On tbn12321's strong stack (LB 0.758, already holds its own 27B): every w loses (w 0.1 −0.001…−0.004, w 0.2 −0.003…−0.005), nested 0.7940 vs 0.7969.
 - siddhantrajhans saw only +0.002 on the board. V27 already has a trained 27B (GSQ, 3.25 %). The gain does not survive a strong base,
   so it fails the "verified locally" bar for V27. No V27 component has train OOF here, so no swap can be verified on a V27-strength base.
+
+## exp21 — stage-1 data selection, TF-IDF proxy (cv/exp21_pool_selection.py, output cv/exp21_output.txt)
+Same pool filters and balanced sampling as reader/train_reader.py (2,000 per class, 2 seeds); char+word TF-IDF LinearSVC trained
+on the pool sample, scored on the 2,699 host train rows. d_ba vs base; recall per class on host train.
+```
+variant                    BA      d_ba    kimi   fable  glm    glm-fl gem37  gem38
+base                       0.3838  0       0.183  0.242  0.127  0.140  0.400  0.447
+kimi_high                  0.3986 +0.0148  0.383  0.238  0.130  0.147  0.397  0.447
+kimi_high_default          0.3858 +0.0020  0.270  0.228  0.127  0.137  0.397  0.423
+drop_abd_fable             0.3812 -0.0026  0.233  0.201  0.157  0.107  0.360  0.460
+drop_abd_all               0.3862 +0.0024  0.227  0.188  0.147  0.140  0.387  0.487
+gem37_vertex               0.3847 +0.0009  0.197  0.205  0.153  0.157  0.390  0.450
+all3 (kimi_high+abd_fable+gem37)  0.3860 +0.0022  0.390  0.181 ...
+all3b (kimi_high+abd_all+gem37)   0.3917 +0.0079  0.400  0.168 ...
+```
+- Kimi reasoning-high rows only: Kimi recall doubles (0.18 → 0.38), other classes unchanged, BA +0.015 (seed sd 0.005). Adopt.
+- Dropping abdullah1afify's fable-5 rows (#767222) LOWERS fable recall here (0.24 → 0.20): not confirmed on this pool. Do not adopt.
+- Gemini 3.7 vertex-only: no effect (the pool already moved unverified 3.7 rows out; only ~600 non-vertex rows were left).
+- Combining the three is worse than Kimi alone. Stage 1 = Kimi-high only: reader/ntl-reader-stage1-kimihigh.ipynb
+  (--exclude 'model == "kimi-k3" and gen_reasoning != "high"'; Kimi then has 2,616 rows vs 3,500 for the others).

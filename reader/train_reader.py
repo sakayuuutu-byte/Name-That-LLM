@@ -72,7 +72,7 @@ if "max_cos_train" in pool:
 keep &= ~pool.text.isin(set(train.text))
 pool = pool[keep]
 if a.exclude:
-    pool = pool[~pool.eval(a.exclude)]
+    pool = pool[~pool.eval(a.exclude, engine="python")]
 rng = np.random.default_rng(a.seed)
 parts = []
 for l in LABELS:

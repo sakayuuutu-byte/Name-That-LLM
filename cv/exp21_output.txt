@@ -1,0 +1,29 @@
+pool after stage-0 filters: 307714 rows; per_class 2000; seeds 2
+base                               seed 0  BA 0.3871  kimimi-k3 0.187  clauble-5 0.262  glmm-5.3 0.140  glmflash 0.147  gemiflash 0.407  gemiflash 0.427  (92s)
+base                               seed 1  BA 0.3805  kimimi-k3 0.180  clauble-5 0.221  glmm-5.3 0.113  glmflash 0.133  gemiflash 0.393  gemiflash 0.467  (93s)
+kimi_high                          seed 0  BA 0.4019  kimimi-k3 0.367  clauble-5 0.255  glmm-5.3 0.133  glmflash 0.147  gemiflash 0.413  gemiflash 0.413  (88s)
+kimi_high                          seed 1  BA 0.3953  kimimi-k3 0.400  clauble-5 0.221  glmm-5.3 0.127  glmflash 0.147  gemiflash 0.380  gemiflash 0.480  (98s)
+kimi_high_default                  seed 0  BA 0.3875  kimimi-k3 0.260  clauble-5 0.242  glmm-5.3 0.127  glmflash 0.127  gemiflash 0.407  gemiflash 0.387  (98s)
+kimi_high_default                  seed 1  BA 0.3842  kimimi-k3 0.280  clauble-5 0.215  glmm-5.3 0.127  glmflash 0.147  gemiflash 0.387  gemiflash 0.460  (94s)
+drop_abd_fable                     seed 0  BA 0.3808  kimimi-k3 0.200  clauble-5 0.208  glmm-5.3 0.160  glmflash 0.107  gemiflash 0.373  gemiflash 0.453  (87s)
+drop_abd_fable                     seed 1  BA 0.3816  kimimi-k3 0.267  clauble-5 0.195  glmm-5.3 0.153  glmflash 0.107  gemiflash 0.347  gemiflash 0.467  (97s)
+drop_abd_all                       seed 0  BA 0.3864  kimimi-k3 0.220  clauble-5 0.188  glmm-5.3 0.127  glmflash 0.140  gemiflash 0.407  gemiflash 0.473  (95s)
+drop_abd_all                       seed 1  BA 0.3860  kimimi-k3 0.233  clauble-5 0.188  glmm-5.3 0.167  glmflash 0.140  gemiflash 0.367  gemiflash 0.500  (97s)
+gem37_vertex                       seed 0  BA 0.3830  kimimi-k3 0.220  clauble-5 0.208  glmm-5.3 0.160  glmflash 0.153  gemiflash 0.360  gemiflash 0.447  (87s)
+gem37_vertex                       seed 1  BA 0.3864  kimimi-k3 0.173  clauble-5 0.201  glmm-5.3 0.147  glmflash 0.160  gemiflash 0.420  gemiflash 0.453  (85s)
+all3 (kimi_high+abd_fable+gem37)   seed 0  BA 0.3890  kimimi-k3 0.347  clauble-5 0.174  glmm-5.3 0.127  glmflash 0.140  gemiflash 0.353  gemiflash 0.453  (93s)
+all3 (kimi_high+abd_fable+gem37)   seed 1  BA 0.3830  kimimi-k3 0.433  clauble-5 0.188  glmm-5.3 0.153  glmflash 0.147  gemiflash 0.340  gemiflash 0.427  (88s)
+all3b (kimi_high+abd_all+gem37)    seed 0  BA 0.3919  kimimi-k3 0.393  clauble-5 0.188  glmm-5.3 0.107  glmflash 0.133  gemiflash 0.407  gemiflash 0.400  (88s)
+all3b (kimi_high+abd_all+gem37)    seed 1  BA 0.3915  kimimi-k3 0.407  clauble-5 0.148  glmm-5.3 0.180  glmflash 0.153  gemiflash 0.420  gemiflash 0.427  (94s)
+
+mean over seeds (recall columns are per-class recall on host train)
+                                      ba    d_ba   ba_sd  kimi-k3  claude-fable-5  glm-5.3  glm-5.3-flash  gemini-3.7-flash  gemini-3.8-flash  n_kimi  n_fable  n_gem37
+variant                                                                                                                                                                
+base                              0.3838  0.0000  0.0047   0.1833          0.2416   0.1267         0.1400            0.4000            0.4467    2000     2000     2000
+kimi_high                         0.3986  0.0148  0.0047   0.3833          0.2383   0.1300         0.1467            0.3967            0.4467    2000     2000     2000
+kimi_high_default                 0.3858  0.0020  0.0024   0.2700          0.2282   0.1267         0.1367            0.3967            0.4233    2000     2000     2000
+drop_abd_fable                    0.3812 -0.0026  0.0005   0.2333          0.2013   0.1567         0.1067            0.3600            0.4600    2000     2000     2000
+drop_abd_all                      0.3862  0.0024  0.0003   0.2267          0.1879   0.1467         0.1400            0.3867            0.4867    2000     2000     2000
+gem37_vertex                      0.3847  0.0009  0.0024   0.1967          0.2047   0.1533         0.1567            0.3900            0.4500    2000     2000     2000
+all3 (kimi_high+abd_fable+gem37)  0.3860  0.0022  0.0042   0.3900          0.1812   0.1400         0.1433            0.3467            0.4400    2000     2000     2000
+all3b (kimi_high+abd_all+gem37)   0.3917  0.0079  0.0003   0.4000          0.1678   0.1433         0.1433            0.4133            0.4133    2000     2000     2000
