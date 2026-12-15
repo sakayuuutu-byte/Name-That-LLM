@@ -1,0 +1,567 @@
+{
+ "time": "2026-12-15T10:52+00:00",
+ "top": [
+  {
+   "ref": "lightningv08/0-743-qwen3-8-27b-kimi-paired-atlas",
+   "title": "0.743 | Qwen3.8-27B + Kimi + Paired ATLAS",
+   "votes": 138,
+   "last_run": "2026-12-15T00:03",
+   "title_score": 0.743
+  },
+  {
+   "ref": "kozykappa/ntl-lb-0-741-dual-family-prompt-matching",
+   "title": "NTL | LB[0.741] | Dual-Family Prompt Matching",
+   "votes": 203,
+   "last_run": "2026-12-14T13:27",
+   "title_score": 0.741
+  },
+  {
+   "ref": "areebbb/0-741-every-model-leaves-a-fingerprint",
+   "title": "0.741 | Every Model Leaves a Fingerprint",
+   "votes": 152,
+   "last_run": "2026-12-15T10:00",
+   "title_score": 0.741
+  },
+  {
+   "ref": "banany338/name-that-llm-0-738-small-experiments-explained",
+   "title": "Name That LLM 0.738: small experiments explained",
+   "votes": 58,
+   "last_run": "2026-12-15T08:58",
+   "title_score": 0.738
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-deep-forensic-eda-with-analogie",
+   "title": "🧠 Name That LLM | Deep Forensic EDA with Analogie",
+   "votes": 243,
+   "last_run": "2026-12-15T09:50",
+   "title_score": null
+  },
+  {
+   "ref": "kirilltym/glm-kimi-atlas-which-vote-changed-the-score",
+   "title": "GLM, Kimi & ATLAS | Which Vote Changed the Score?",
+   "votes": 123,
+   "last_run": "2026-12-15T10:33",
+   "title_score": null
+  },
+  {
+   "ref": "mizeroluckygall/ntl-prompt-paired-sibling-duels-gemini-claude",
+   "title": "NTL | Prompt-Paired Sibling Duels: Gemini & Claude",
+   "votes": 76,
+   "last_run": "2026-12-15T09:52",
+   "title_score": null
+  },
+  {
+   "ref": "dennis6886/name-that-llm-glm-review-and-sibling-odds",
+   "title": "Name That LLM - GLM Review and Sibling Odds",
+   "votes": 25,
+   "last_run": "2026-12-15T08:35",
+   "title_score": null
+  },
+  {
+   "ref": "aikhmelnytskyy/0-738-glm-kimi-atlas-tiebreak-lora24-cl5",
+   "title": "0-738-glm-kimi-atlas-tiebreak-lora24-cl5",
+   "votes": 94,
+   "last_run": "2026-12-15T06:19",
+   "title_score": 0.738
+  },
+  {
+   "ref": "banany338/name-that-llm-0-738-explained-readers-glm-kimi",
+   "title": "Name That LLM 0.738 explained: readers, GLM, Kimi",
+   "votes": 116,
+   "last_run": "2026-12-14T09:20",
+   "title_score": 0.738
+  },
+  {
+   "ref": "kalidenaiarys/dual-family-prompt-matching-kimi-atlas",
+   "title": "Dual-Family Prompt Matching | Kimi + ATLAS",
+   "votes": 69,
+   "last_run": "2026-12-15T03:48",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-737-areebbb-fingerprint-fork",
+   "title": "ntl 737 areebbb fingerprint fork",
+   "votes": 0,
+   "last_run": "2026-12-14T14:01",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-737-mizero-exactmatch-fork",
+   "title": "ntl 737 mizero exactmatch fork",
+   "votes": 0,
+   "last_run": "2026-12-14T14:08",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0738-fork",
+   "title": "ntl 0738 fork",
+   "votes": 1,
+   "last_run": "2026-12-14T16:05",
+   "title_score": 0.738
+  },
+  {
+   "ref": "coltondowning/ntl-v38-aik737",
+   "title": "ntl-v38-aik737",
+   "votes": 0,
+   "last_run": "2026-12-14T21:17",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-champ738",
+   "title": "ntl fork champ738",
+   "votes": 0,
+   "last_run": "2026-12-14T21:38",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-champ741",
+   "title": "ntl fork champ741",
+   "votes": 0,
+   "last_run": "2026-12-15T00:43",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0741-fork",
+   "title": "ntl 0741 fork",
+   "votes": 0,
+   "last_run": "2026-12-15T02:55",
+   "title_score": 0.741
+  },
+  {
+   "ref": "joey1d/ntl-auto-fork-0-741-dual-family",
+   "title": "NTL auto fork 0-741 dual family",
+   "votes": 0,
+   "last_run": "2026-12-15T02:58",
+   "title_score": 0.741
+  },
+  {
+   "ref": "leoprovorov/he-who-must-not-be-named",
+   "title": "🐍 He-Who-Must-Not-Be-Named",
+   "votes": 16,
+   "last_run": "2026-12-14T19:54",
+   "title_score": null
+  },
+  {
+   "ref": "kirilltym/lora-glm-exact-prompt-matching-in-2-18-sets",
+   "title": "LoRA + GLM | Exact Prompt Matching in 2^18 Sets",
+   "votes": 222,
+   "last_run": "2026-12-12T23:21",
+   "title_score": null
+  },
+  {
+   "ref": "leoprovorov/the-usual-suspects",
+   "title": "🕵️ The Usual Suspects",
+   "votes": 8,
+   "last_run": "2026-12-14T19:54",
+   "title_score": null
+  },
+  {
+   "ref": "flexonafft/ntl-when-the-ensemble-disagrees",
+   "title": "NTL | When the Ensemble Disagrees",
+   "votes": 95,
+   "last_run": "2026-12-15T10:23",
+   "title_score": null
+  },
+  {
+   "ref": "proamari/ntl-the-line-up-who-is-mistaken-for-whom",
+   "title": "NTL · The Line-up: Who Is Mistaken for Whom?",
+   "votes": 20,
+   "last_run": "2026-12-14T20:13",
+   "title_score": null
+  },
+  {
+   "ref": "sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm",
+   "title": "🏆 0.734 | GLM Ramp + Class-Tagged GPT Sibling LM",
+   "votes": 100,
+   "last_run": "2026-12-14T23:38",
+   "title_score": 0.734
+  },
+  {
+   "ref": "kalidenaiarys/0-737-glm-vs-flash-gpt-consensus-v6",
+   "title": "0.737 | GLM vs Flash | GPT Consensus V6",
+   "votes": 16,
+   "last_run": "2026-12-14T17:28",
+   "title_score": 0.737
+  },
+  {
+   "ref": "alaricer/ntl-fork-0737x",
+   "title": "ntl fork 0737x",
+   "votes": 0,
+   "last_run": "2026-12-14T05:54",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-ntl-fork-k07",
+   "title": "ntl fork ntl-fork-k07",
+   "votes": 0,
+   "last_run": "2026-12-14T06:05",
+   "title_score": null
+  },
+  {
+   "ref": "omralinovtllama/name-that-llm-when-does-prompt-matching-fail",
+   "title": "Name That LLM | When Does Prompt Matching Fail?",
+   "votes": 2,
+   "last_run": "2026-12-14T12:26",
+   "title_score": null
+  },
+  {
+   "ref": "changhaofan/ntl-ember-atlas",
+   "title": "ntl-ember-atlas",
+   "votes": 0,
+   "last_run": "2026-12-15T01:47",
+   "title_score": null
+  },
+  {
+   "ref": "alexchilton/name-that-llm-0-738-what-moved-the-board",
+   "title": "Name That LLM 0.738 | What Moved the Board",
+   "votes": 70,
+   "last_run": "2026-12-15T00:33",
+   "title_score": 0.738
+  },
+  {
+   "ref": "areebbb/0-735-the-model-lineup",
+   "title": "0.735 | The Model Lineup",
+   "votes": 266,
+   "last_run": "2026-12-12T20:55",
+   "title_score": 0.735
+  },
+  {
+   "ref": "mzishran/name-that-llm-gemini-close-calls",
+   "title": "Name That LLM | Gemini Close Calls",
+   "votes": 1,
+   "last_run": "2026-12-15T04:18",
+   "title_score": null
+  },
+  {
+   "ref": "romanrozen/icefire-v4-ember-glm-0-55-class-lm-0-6",
+   "title": "IceFire v4 Ember | GLM 0.55 + Class-LM 0.6",
+   "votes": 111,
+   "last_run": "2026-12-11T21:22",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork-ember",
+   "title": "fork-ember",
+   "votes": 8,
+   "last_run": "2026-12-13T02:30",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/knob-v1time66",
+   "title": "knob_v1time66",
+   "votes": 0,
+   "last_run": "2026-12-13T03:32",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-735-ember-tiebreak-verbatim",
+   "title": "ntl-735-ember-tiebreak-verbatim",
+   "votes": 2,
+   "last_run": "2026-12-13T08:09",
+   "title_score": null
+  },
+  {
+   "ref": "kalidenaiarys/atlas-pair-calibration-v2-0-735",
+   "title": "ATLAS Pair Calibration | V2 0.735",
+   "votes": 2,
+   "last_run": "2026-12-13T21:34",
+   "title_score": 0.735
+  },
+  {
+   "ref": "baonguyenduyquoc/knob-ember-a60",
+   "title": "knob_ember_a60",
+   "votes": 0,
+   "last_run": "2026-12-13T23:52",
+   "title_score": null
+  },
+  {
+   "ref": "prvsiyan/beauty-in-residual-voices",
+   "title": "Beauty in Residual Voices",
+   "votes": 115,
+   "last_run": "2026-12-14T22:15",
+   "title_score": null
+  }
+ ],
+ "newest": [
+  {
+   "ref": "huanansu/ntl-exact9",
+   "title": "ntl exact9",
+   "votes": 0,
+   "last_run": "2026-12-15T10:39",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-h1h3",
+   "title": "ntl fork h1h3",
+   "votes": 0,
+   "last_run": "2026-12-15T10:36",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-h2",
+   "title": "ntl fork h2",
+   "votes": 0,
+   "last_run": "2026-12-15T10:32",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-v65damp",
+   "title": "ntl fork v65damp",
+   "votes": 0,
+   "last_run": "2026-12-15T10:27",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-v65h3",
+   "title": "ntl fork v65h3",
+   "votes": 0,
+   "last_run": "2026-12-15T10:23",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-h3",
+   "title": "ntl fork h3",
+   "votes": 0,
+   "last_run": "2026-12-15T10:19",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-champ743",
+   "title": "ntl fork champ743",
+   "votes": 0,
+   "last_run": "2026-12-15T10:05",
+   "title_score": null
+  },
+  {
+   "ref": "cosmorin/how-to-reach-0-738-in-name-that-llm-calibration",
+   "title": "How to Reach 0.738 in Name That LLM: Calibration",
+   "votes": 0,
+   "last_run": "2026-12-15T09:31",
+   "title_score": 0.738
+  },
+  {
+   "ref": "aevionlabs/ntl-lb-0-741-dual-family-prompt-matching-aevion",
+   "title": "NTL LB 0.741 Dual Family Prompt Matching Aevion",
+   "votes": 0,
+   "last_run": "2026-12-15T09:36",
+   "title_score": 0.741
+  },
+  {
+   "ref": "aevionlabs/ntl-tiny-probe-aevion",
+   "title": "NTL Tiny Probe Aevion",
+   "votes": 0,
+   "last_run": "2026-12-15T09:29",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0743-fork",
+   "title": "ntl 0743 fork",
+   "votes": 0,
+   "last_run": "2026-12-15T08:56",
+   "title_score": 0.743
+  },
+  {
+   "ref": "piloli/name-that-llm-synth-credited-fork",
+   "title": "Name That LLM Synth Credited Fork",
+   "votes": 0,
+   "last_run": "2026-12-15T08:34",
+   "title_score": null
+  },
+  {
+   "ref": "piloli/name-that-llm-postproc-credited-fork",
+   "title": "Name That LLM Postproc Credited Fork",
+   "votes": 0,
+   "last_run": "2026-12-15T08:32",
+   "title_score": null
+  },
+  {
+   "ref": "dushiqi2026/ntl-0-741-claude-damp-fork",
+   "title": "NTL 0.741 Claude-Damp Fork",
+   "votes": 0,
+   "last_run": "2026-12-15T07:40",
+   "title_score": 0.741
+  },
+  {
+   "ref": "dushiqi2026/ntl-0-741-fork-gpt-sibling-calibration",
+   "title": "NTL 0.741 fork + GPT sibling calibration",
+   "votes": 0,
+   "last_run": "2026-12-15T06:08",
+   "title_score": 0.741
+  },
+  {
+   "ref": "alaricer/ntl-fork-h1",
+   "title": "ntl fork h1",
+   "votes": 0,
+   "last_run": "2026-12-15T05:58",
+   "title_score": null
+  },
+  {
+   "ref": "ye070301/ntl-w20-kozy741",
+   "title": "NTL W20 Kozy741",
+   "votes": 0,
+   "last_run": "2026-12-15T05:42",
+   "title_score": null
+  },
+  {
+   "ref": "ye070301/ntl-w19-glmkimi-v31",
+   "title": "NTL W19 GLMKimi V31",
+   "votes": 0,
+   "last_run": "2026-12-15T05:38",
+   "title_score": null
+  },
+  {
+   "ref": "ye070301/ntl-w18-kimiatlas",
+   "title": "NTL W18 KimiAtlas",
+   "votes": 0,
+   "last_run": "2026-12-15T05:37",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-joey741",
+   "title": "ntl joey741",
+   "votes": 0,
+   "last_run": "2026-12-15T05:35",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-ban738",
+   "title": "ntl ban738",
+   "votes": 0,
+   "last_run": "2026-12-15T05:25",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-741-kozy-dualfamily-fork",
+   "title": "ntl 741 kozy dualfamily fork",
+   "votes": 0,
+   "last_run": "2026-12-15T04:42",
+   "title_score": null
+  },
+  {
+   "ref": "kuzija/name-that-llm-confusion-topology",
+   "title": "Name That LLM | Confusion Topology",
+   "votes": 0,
+   "last_run": "2026-12-15T04:51",
+   "title_score": null
+  },
+  {
+   "ref": "ctogaurav/ntl-kozy741-exact9",
+   "title": "ntl kozy741 exact9",
+   "votes": 1,
+   "last_run": "2026-12-15T03:58",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork737-enc2u",
+   "title": "fork737-enc2u",
+   "votes": 0,
+   "last_run": "2026-12-15T03:47",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork737-enc2t",
+   "title": "fork737-enc2t",
+   "votes": 0,
+   "last_run": "2026-12-15T03:31",
+   "title_score": null
+  },
+  {
+   "ref": "joey1d/ntl-auto-fork-0-741-dual-family",
+   "title": "NTL auto fork 0-741 dual family",
+   "votes": 0,
+   "last_run": "2026-12-15T02:58",
+   "title_score": 0.741
+  },
+  {
+   "ref": "bigbag1983/ntl-0741-fork",
+   "title": "ntl 0741 fork",
+   "votes": 0,
+   "last_run": "2026-12-15T02:55",
+   "title_score": 0.741
+  },
+  {
+   "ref": "alaricer/ntl-fork-champ741",
+   "title": "ntl fork champ741",
+   "votes": 0,
+   "last_run": "2026-12-15T00:43",
+   "title_score": null
+  },
+  {
+   "ref": "changhaofan/ntl-ember-atlas",
+   "title": "ntl-ember-atlas",
+   "votes": 0,
+   "last_run": "2026-12-15T01:47",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork737-enc2s",
+   "title": "fork737-enc2s",
+   "votes": 0,
+   "last_run": "2026-12-14T22:52",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork737-enc2m",
+   "title": "fork737-enc2m",
+   "votes": 0,
+   "last_run": "2026-12-14T22:46",
+   "title_score": null
+  },
+  {
+   "ref": "shumpeiyamada/ntl-groupkfold-starter-diagnostics",
+   "title": "NTL GroupKFold Starter Diagnostics",
+   "votes": 0,
+   "last_run": "2026-12-14T22:04",
+   "title_score": null
+  },
+  {
+   "ref": "baonguyenduyquoc/fork737-enc2",
+   "title": "fork737-enc2",
+   "votes": 0,
+   "last_run": "2026-12-14T22:31",
+   "title_score": null
+  },
+  {
+   "ref": "coltondowning/ntl-v38-banany738",
+   "title": "ntl-v38-banany738",
+   "votes": 0,
+   "last_run": "2026-12-14T22:11",
+   "title_score": null
+  },
+  {
+   "ref": "ctogaurav/ntl-v31-mix6",
+   "title": "ntl v31 mix6",
+   "votes": 0,
+   "last_run": "2026-12-14T22:01",
+   "title_score": null
+  },
+  {
+   "ref": "alaricer/ntl-fork-champ738",
+   "title": "ntl fork champ738",
+   "votes": 0,
+   "last_run": "2026-12-14T21:38",
+   "title_score": null
+  },
+  {
+   "ref": "coltondowning/ntl-v38-aik737",
+   "title": "ntl-v38-aik737",
+   "votes": 0,
+   "last_run": "2026-12-14T21:17",
+   "title_score": null
+  },
+  {
+   "ref": "jessiemccree/ntl724a-abl5-luna",
+   "title": "ntl724a-abl5-luna",
+   "votes": 0,
+   "last_run": "2026-12-14T21:17",
+   "title_score": null
+  },
+  {
+   "ref": "jessiemccree/ntl724a-abl5-gem31pro",
+   "title": "ntl724a-abl5-gem31pro",
+   "votes": 0,
+   "last_run": "2026-12-14T21:17",
+   "title_score": null
+  }
+ ]
+}
