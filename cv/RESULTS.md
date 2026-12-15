@@ -674,3 +674,10 @@ random                       0                        | random                  
 - Token statistics (chars/token, tokens/word, length-adjusted residual) added to the local stacker: -0.0011 / -0.0004 / +0.0007
   over 3 fold seeds; alone BA 0.115. The readers already carry this. GPT's o200k tokenizer could not be fetched here
   (download blocked), but the own-tokenizer hypothesis already fails for the one family we could test. Stopped.
+
+## Stage 2 reader: host-like pool (idea 2 on the 8B reader) — prepared 2026-12-15
+- reader/select_hostlike.py: reader filters + Kimi reasoning-high rule (421k rows), discriminator trained on host train
+  HALF A only (host_halves.csv, split by prompt, seed 0), out-of-fold scores, top 3,500 per label (kept share 10-20% for most
+  labels; Kimi 97% and Qwen 63% because their pools are small).
+- Private dataset sakayuya/ntl-hostlike-pool (CC-BY-SA-4.0, derived from crtproduction's Open Pool; README credits it).
+- Notebook reader/ntl-reader-stage2-hostlike.ipynb (same recipe, 1 epoch). Judge on HALF B only, against stage 1 on HALF B.
