@@ -1,0 +1,28 @@
+last14   C=0.003: BA 0.2722
+last14   C=0.01: BA 0.2763
+last14   C=0.03: BA 0.2660
+-> last14 best C 0.01 BA 0.2763  (C picked on full OOF: slightly optimistic)
+last21   C=0.003: BA 0.2382
+last21   C=0.01: BA 0.2441
+last21   C=0.03: BA 0.2386
+-> last21 best C 0.01 BA 0.2441  (C picked on full OOF: slightly optimistic)
+last28   C=0.003: BA 0.1697
+last28   C=0.01: BA 0.1678
+last28   C=0.03: BA 0.1597
+-> last28 best C 0.003 BA 0.1697  (C picked on full OOF: slightly optimistic)
+mean14   C=0.003: BA 0.3426
+mean14   C=0.01: BA 0.3389
+mean14   C=0.03: BA 0.3345
+-> mean14 best C 0.003 BA 0.3426  (C picked on full OOF: slightly optimistic)
+mean21   C=0.003: BA 0.2978
+mean21   C=0.01: BA 0.2978
+mean21   C=0.03: BA 0.2878
+-> mean21 best C 0.003 BA 0.2978  (C picked on full OOF: slightly optimistic)
+mean28   C=0.003: BA 0.2141
+mean28   C=0.01: BA 0.2248
+mean28   C=0.03: BA 0.2174
+-> mean28 best C 0.01 BA 0.2248  (C picked on full OOF: slightly optimistic)
+all      C=0.003: BA 0.3163
+all      C=0.01: BA 0.3075
+all      C=0.03: BA 0.3041
+-> all best C 0.003 BA 0.3163  (C picked on full OOF: slightly optimistic)

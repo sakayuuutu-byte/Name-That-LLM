@@ -28,5 +28,5 @@ for name, ks in sets.items():
         P = oof(X, C); s = BA(y, P.argmax(1))
         print(f'{name:8s} C={C}: BA {s:.4f}', flush=True)
         if best is None or s > best[0]: best = (s, C, P)
-    np.savez(os.path.join(out, f'{name}_train_lp.npz'), ids=tr.id.values, lp=best[2], labels=np.array(labels))
+    np.savez(os.path.join(out, f'{name}_train_lp.npz'), ids=tr.id.values.astype(str), lp=best[2], labels=np.array(labels, dtype=str))
     print(f'-> {name} best C {best[1]} BA {best[0]:.4f}  (C picked on full OOF: slightly optimistic)')

@@ -724,3 +724,11 @@ Same 35 inputs as V27. Differences from our robust-v27 (V27 at evgendvorkin V44,
 4. Sinkhorn 0.30 (we use 0.0; exp2/exp12).
 Public path: 0.737 (V27) -> 0.738 (MIX_FROM 6) -> 0.741 (V51 family review) -> 0.743 (Kimi margin), each step 0.001-0.003,
 inside the +-0.006 run-to-run spread we measured. Verdict: no component with off-board support; keep robust-v27.
+
+## exp27 — frozen Qwen3-Embedding-0.6B (CPU) + linear head on host train only (cv/embed_cpu.py, cv/exp27_embed_head.py) → No
+- Embedding was computed on CPU (4 cores, 16 min for 2,699 rows; no Kaggle GPU). Last-token and mean pooling from layers 14/21/28; LR head cross-fitted on tbn's prompt folds.
+- Head alone: best is mean pooling at layer 14, BA 0.343; all layers 0.316; the final layer is weakest (0.17–0.22). The 8B readers score about 0.55.
+- Blend (exp22 frame, cv/exp27_blend_output.txt):
+  - tbn stack 0.7969: nested 0.7962 / 0.7969, i.e. no gain.
+  - Our stack 0.7258: nested 0.7243 for both heads, i.e. slightly worse. Fixed weights look +0.002 to +0.003 but do not survive nesting. The robust deltas swing from −0.015 to +0.010.
+- Reading: a small frozen embedding with only 2,699 host rows is too weak to add anything. The useful embedding heads in public work use the 8B model.
