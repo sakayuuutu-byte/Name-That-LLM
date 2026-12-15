@@ -576,3 +576,9 @@ Replay on train with ATLAS OOF likelihoods (harshitakumari256/ntl-atlas-bundle),
 - Family calibration: −0.002…−0.006 in nearly every condition, Gemini recall down on both bases. Its +0.003 on the board (≈ a few
   rows out of ≤ 40 changed) is most likely luck / selection among kozykappa's 5 post-processing experiments. Do not adopt.
 - MIX_FROM 6 (0.737 -> 0.738) is within the ±0.002 rerun noise; not tested here.
+
+## exp20 — late Qwen3.8-27B reader (q38r4) as a replacement for V27's GSQ 27B? (cv/exp20_late27b_on_strong.py)
+- On our local stack+GLM: +0.009…+0.017 at w 0.1-0.2 in every condition (nested picks w 0.4).
+- On tbn12321's strong stack (LB 0.758, already holds its own 27B): every w loses (w 0.1 −0.001…−0.004, w 0.2 −0.003…−0.005), nested 0.7940 vs 0.7969.
+- siddhantrajhans saw only +0.002 on the board. V27 already has a trained 27B (GSQ, 3.25 %). The gain does not survive a strong base,
+  so it fails the "verified locally" bar for V27. No V27 component has train OOF here, so no swap can be verified on a V27-strength base.
