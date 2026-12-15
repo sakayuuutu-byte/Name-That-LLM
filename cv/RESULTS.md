@@ -709,3 +709,18 @@ stage2   0.5535  0.5625  0.5444          0.480
   so partly run noise), gpt-5.6-luna 0.30 -> 0.46, glm-flash 0.27 -> 0.41.
 - exp22 (cv/exp22_stage2_output.txt): no gain on either stack (tbn nested picks w 0; ours -0.003).
 - Best so far: plan B (question suffix + last token) on stage-1 data. Next proposed run: plan B + stage-1 data, 2 epochs.
+
+## Desk review: lightningv08 "0.743 | Qwen3.8-27B + Kimi + Paired ATLAS" (version 65) vs our robust-v27 (2026-12-15)
+Same 35 inputs as V27. Differences from our robust-v27 (V27 at evgendvorkin V44, Sinkhorn 0):
+1. MIX_FROM 10 -> 6 (banany338 V4, public 0.738). In group_logpost, groups of n >= MIX_FROM add the EXACT distinct-author
+   posterior to the EM approximation (n <= 5 exact only). 6 means groups of 6-9 now lean on "each author once per prompt"
+   too: more reliance on complete groups, which the diag notebooks found only partly true. Not CV-tested here (needs the
+   gauss/qwen_groups embedding model); by mechanism the less robust direction.
+2. sibling_variant.py (kozykappa V51, dual-family paired review, Claude/Gemini, window 0.35): exp19 = -0.002 to -0.006
+   off the board (Gemini recall down). The 0.743 author's own replay: +0.0010 on one Qwen OOF, -0.0011 on a six-reader pool.
+3. Kimi margin handoff into the ATLAS vote (kalidenaiarys V3): the Kimi probe's updated top-2 margin is carried into the
+   final pair decision; GPT/GLM/Kimi pairs excluded, so it can only move Claude/Gemini rows the Kimi probe touched. The
+   author calls it "a separate hypothesis that needs a full ensemble run": no off-board evidence. Tiny row count by design.
+4. Sinkhorn 0.30 (we use 0.0; exp2/exp12).
+Public path: 0.737 (V27) -> 0.738 (MIX_FROM 6) -> 0.741 (V51 family review) -> 0.743 (Kimi margin), each step 0.001-0.003,
+inside the +-0.006 run-to-run spread we measured. Verdict: no component with off-board support; keep robust-v27.
