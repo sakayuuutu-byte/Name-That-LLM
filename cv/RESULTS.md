@@ -602,3 +602,10 @@ all3b (kimi_high+abd_all+gem37)   0.3917 +0.0079  0.400  0.168 ...
 - Gemini 3.7 vertex-only: no effect (the pool already moved unverified 3.7 rows out; only ~600 non-vertex rows were left).
 - Combining the three is worse than Kimi alone. Stage 1 = Kimi-high only: reader/ntl-reader-stage1-kimihigh.ipynb
   (--exclude 'model == "kimi-k3" and gen_reasoning != "high"'; Kimi then has 2,616 rows vs 3,500 for the others).
+
+## Reader input framing, plans A and B (prepared 2026-12-15, not yet run)
+reader/train_reader.py gained --prefix (plan A: an instruction before the passage, kept out of the pooled mean, as Qwen3-Embedding
+uses instructions) and --suffix (plan B: a question after the passage; the state at its last token, from the same pooled layers,
+is concatenated to the mean for the head). Both on top of the stage-1 Kimi-high data, so each compares with
+ntl-reader-stage1-kimihigh: reader/ntl-reader-stage1-planA.ipynb, reader/ntl-reader-stage1-planB.ipynb.
+Without prefix/suffix the reader is unchanged (passage mean without the first token).

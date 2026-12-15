@@ -32,6 +32,8 @@ ap.add_argument("--epochs", type=float, default=1.0)
 ap.add_argument("--budget_h", type=float, default=8.0)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--exclude", default="", help="extra pool filter, a pandas query string evaluated on the pool (rows matching are dropped)")
+ap.add_argument("--prefix", default="", help="plan A: instruction put before every passage (left out of the pooled mean)")
+ap.add_argument("--suffix", default="", help="plan B: question put after every passage; adds the last token's state to the head")
 ap.add_argument("--cpu_test", action="store_true")
 a = ap.parse_args()
 
@@ -86,8 +88,13 @@ del pool, parts; gc.collect()
 tok = AutoTokenizer.from_pretrained(a.model_dir)
 
 
+PRE = tok(a.prefix, add_special_tokens=False)["input_ids"] if a.prefix else []
+SUF = tok(a.suffix, add_special_tokens=False)["input_ids"] if a.suffix else []
+
+
 def encode(texts):
-    return [ids[: a.max_len] for ids in tok(list(texts), add_special_tokens=False)["input_ids"]]
+    """[prefix] + passage (cut to max_len) + [suffix]; the pooled mean only covers the passage."""
+    return [PRE + ids[: a.max_len] + SUF for ids in tok(list(texts), add_special_tokens=False)["input_ids"]]
 
 
 ids_all = encode(data.text)
@@ -110,9 +117,12 @@ def collate(ids, idx):
     m = max(len(ids[i]) for i in idx)
     x = torch.full((len(idx), m), tok.pad_token_id or 0, dtype=torch.long)
     att = torch.zeros((len(idx), m), dtype=torch.long)
+    pm = torch.zeros((len(idx), m), dtype=torch.long)  # passage tokens only
     for r, i in enumerate(idx):
-        x[r, : len(ids[i])] = torch.tensor(ids[i]); att[r, : len(ids[i])] = 1
-    return x, att
+        n = len(ids[i])
+        x[r, :n] = torch.tensor(ids[i]); att[r, :n] = 1
+        pm[r, max(len(PRE), 1): n - len(SUF)] = 1  # without a prefix, the first token is left out as before
+    return x, att, pm
 
 
 # ---------------- model ----------------
@@ -157,14 +167,21 @@ class Reader(nn.Module):
         self.norms = nn.ModuleList(nn.LayerNorm(H) for _ in self.pick)
         self.mix = nn.Parameter(torch.zeros(len(self.pick)))
         self.drop = nn.Dropout(0.1)
-        self.head = nn.Linear(H, len(LABELS))
+        if SUF:  # plan B: the state at the answer position, from the same layers
+            self.norms_last = nn.ModuleList(nn.LayerNorm(H) for _ in self.pick)
+            self.mix_last = nn.Parameter(torch.zeros(len(self.pick)))
+        self.head = nn.Linear(H * (2 if SUF else 1), len(LABELS))
 
-    def forward(self, x, att):
+    def forward(self, x, att, pm):
         hs = self.bb(input_ids=x, attention_mask=att, output_hidden_states=True).hidden_states
-        m = att.clone(); m[:, 0] = 0
-        m = m.unsqueeze(-1).float()
+        m = pm.unsqueeze(-1).float()
         pooled = [(hs[k].float() * m).sum(1) / m.sum(1).clamp(min=1) for k in self.pick]
         z = sum(w * ln(p) for w, ln, p in zip(torch.softmax(self.mix, 0), self.norms, pooled))
+        if SUF:
+            last = att.sum(1) - 1  # right padding: last real token = end of the question
+            rows = torch.arange(x.shape[0], device=x.device)
+            zl = sum(w * ln(hs[k][rows, last].float()) for w, ln, k in zip(torch.softmax(self.mix_last, 0), self.norms_last, self.pick))
+            z = torch.cat([z, zl], -1)
         return self.head(self.drop(z))
 
 
@@ -181,7 +198,7 @@ model.to(DEV)
 trainable = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
 log(f"backbone cut to {a.keep} layers, pooled layers {model.pick}, trainable {sum(p.numel() for _, p in trainable) / 1e6:.1f} M")
 net = torch.nn.parallel.DistributedDataParallel(model, device_ids=[DEV.index]) if DDP else model
-head_names = ("norms", "mix", "head")
+head_names = ("norms", "mix", "head", "norms_last", "mix_last")
 opt = torch.optim.AdamW([
     {"params": [p for n, p in trainable if not n.startswith(head_names)], "lr": a.lr},
     {"params": [p for n, p in trainable if n.startswith(head_names)], "lr": a.lr * 10},
@@ -211,12 +228,12 @@ while step < TOTAL:
         g["lr"] = b0 * lr_at(step)
     for k in range(a.accum):
         idx = next(it)
-        x, att = collate(ids_all, idx)
+        x, att, pm = collate(ids_all, idx)
         yy = torch.tensor(y_all[idx], device=DEV)
         sync = (k == a.accum - 1) or not DDP
         ctx = net.no_sync() if (DDP and not sync) else torch.enable_grad()
         with ctx, torch.autocast(DEV.type, dtype=torch.float16, enabled=not a.cpu_test):
-            loss = Fn.cross_entropy(net(x.to(DEV), att.to(DEV)).float(), yy, label_smoothing=0.05) / a.accum
+            loss = Fn.cross_entropy(net(x.to(DEV), att.to(DEV), pm.to(DEV)).float(), yy, label_smoothing=0.05) / a.accum
             scaler.scale(loss).backward()
         losses.append(loss.item() * a.accum)
     scaler.unscale_(opt)
@@ -246,8 +263,8 @@ if RANK == 0:
     lp = np.zeros((len(train), len(LABELS)), dtype=np.float32)
     with torch.no_grad(), torch.autocast(DEV.type, dtype=torch.float16, enabled=not a.cpu_test):
         for idx in batches(ids_tr, 16, False, 0):
-            x, att = collate(ids_tr, idx)
-            lp[idx] = torch.log_softmax(model(x.to(DEV), att.to(DEV)).float(), -1).cpu().numpy()
+            x, att, pm = collate(ids_tr, idx)
+            lp[idx] = torch.log_softmax(model(x.to(DEV), att.to(DEV), pm.to(DEV)).float(), -1).cpu().numpy()
     from sklearn.metrics import balanced_accuracy_score
     yt = train.model.map(L2I).to_numpy()
     ba = balanced_accuracy_score(yt, lp.argmax(1))

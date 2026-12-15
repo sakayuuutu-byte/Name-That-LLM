@@ -1,10 +1,11 @@
 """Wrap reader/train_reader.py into a Kaggle notebook (2xT4, internet on, saved-version run = the training run).
-    python reader/make_train_nb.py [--per_class N] [--budget_h H] [--exclude QUERY] [--tag NAME]
+    python reader/make_train_nb.py [--per_class N] [--budget_h H] [--exclude QUERY] [--prefix TEXT] [--suffix TEXT] [--tag NAME]
 """
 import argparse, json
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("--per_class", type=int, default=3500); ap.add_argument("--budget_h", type=float, default=8.0)
 ap.add_argument("--exclude", default=""); ap.add_argument("--tag", default="stage0"); ap.add_argument("--keep", type=int, default=24)
+ap.add_argument("--prefix", default=""); ap.add_argument("--suffix", default="")
 a = ap.parse_args()
 R = Path(__file__).resolve().parent
 src = (R / "train_reader.py").read_text()
@@ -19,9 +20,9 @@ tr = glob.glob("/kaggle/input/**/name-that-llm/train.csv", recursive=True)
 print(cfg, pool, tr)
 import os
 args = ["--model_dir", os.path.dirname(cfg[0]), "--pool", pool[0], "--train_csv", tr[0], "--out", "/kaggle/working/reader",
-        "--keep", "%d", "--per_class", "%d", "--budget_h", "%s"] + (["--exclude", %r] if %r else [])
+        "--keep", "%d", "--per_class", "%d", "--budget_h", "%s"] + (["--exclude", %r] if %r else []) + (["--prefix", %r] if %r else []) + (["--suffix", %r] if %r else [])
 r = subprocess.run(["torchrun", "--nproc_per_node", "2", "train_reader.py"] + args)
-print("exit", r.returncode)''' % (a.keep, a.per_class, a.budget_h, a.exclude, a.exclude)
+print("exit", r.returncode)''' % (a.keep, a.per_class, a.budget_h, a.exclude, a.exclude, a.prefix, a.prefix, a.suffix, a.suffix)
 cells = [{"cell_type": "markdown", "metadata": {}, "source": md.splitlines(True)},
          {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": ("%%writefile train_reader.py\n" + src).splitlines(True)},
          {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": find.splitlines(True)}]
