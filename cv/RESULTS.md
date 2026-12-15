@@ -609,3 +609,13 @@ uses instructions) and --suffix (plan B: a question after the passage; the state
 is concatenated to the mean for the head). Both on top of the stage-1 Kimi-high data, so each compares with
 ntl-reader-stage1-kimihigh: reader/ntl-reader-stage1-planA.ipynb, reader/ntl-reader-stage1-planB.ipynb.
 Without prefix/suffix the reader is unchanged (passage mean without the first token).
+
+## Own reader stage 0 result (sakayuya/ntl-reader-stage0 v2) and exp22 blend check
+- Kaggle pool now 478,404 rows (newer Open Pool than the local copy) -> 438,095 after filters -> 63,000 sampled (3,500 x 18).
+- 6.6 s/step (bs 4 x accum 4 x 2 GPUs): one epoch = 1,968 steps = 3.6 h, so the 8 h budget was not binding. Total 3.7 h.
+- BA on the 2,699 host train rows: **0.540** (gate ~0.58; public readers 0.59-0.65). Weak: glm-5.3 0.127, glm-flash 0.247,
+  gpt-5.6-luna 0.273, fable 0.369. Strong: opus-5 0.82, opus-4-6 0.77.
+- exp22 (cv/exp22_own_reader_blend.py, output cv/exp22_stage0_output.txt): on tbn's stack (0.797) every weight loses
+  (nested 0.7962, robust -0.002 to -0.008); on our stack+GLM (0.726) nested 0.7236 (no gain). Argmax agreement with tbn 0.60.
+- Reading: one epoch of the public recipe gives a reader that is weaker than the public ones and adds nothing. Next levers:
+  2 epochs (fits the 8 h budget), and the stage-1 data / plans A-B, each judged by exp22 rather than by BA alone.
