@@ -653,3 +653,17 @@ Stopped before tau 0.9 (fewer pseudo labels -> closer to 0). Not robust, not ado
 - exp22 (cv/exp22_stage1_output.txt): on tbn's stack nested 0.7980 vs 0.7969 (+0.0011, w 0.05 picked on all 5 folds;
   stage 0 was -0.0007), robust conditions at w 0.1 still -0.001 to -0.004. On our stack+GLM nested +0.0007.
 - The Kimi rule carries over to the 8B reader, but one epoch of this reader is still too weak to help a strong stack.
+
+## exp25 (idea 2) — row-level host-likeness selection of pool rows (cv/exp25_host_likeness.py) → promising
+Cross-fitted: discriminator (char TF-IDF LR, host half A vs pool, out-of-fold on the pool) picks rows; 18-class TF-IDF
+proxy trained on 1,500 rows/class from <= 8,000 candidates/class; BA on host half B. 4 seeds x 2 halves = 8 estimates.
+```
+selection (no Kimi rule)     d_BA vs random   se      | with Kimi reasoning-high rule   d_BA     se
+most host-like              +0.0172          0.0039   | most host-like                  +0.0059  0.0053
+least host-like             -0.0593          0.0062   | least host-like                 -0.1801  0.0048
+drop 30% least, random      -0.0002          0.0034   | drop 30% least, random          +0.0145  0.0053
+random                       0                        | random                          +0.0036  0.0063
+```
+- The discriminator is meaningful (least host-like rows are far worse). Taking the most host-like rows per class:
+  +0.017 (4 se), larger than the Kimi rule alone in this frame. Combined with the Kimi rule: +0.006 to +0.015, noisy.
+- Next: a reader trained on host-like-selected rows, selected with half A only and judged on half B (clean gate).

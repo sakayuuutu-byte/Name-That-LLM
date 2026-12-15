@@ -1,0 +1,32 @@
+candidate pool 141538 rows
+  prompts = train.prompt_id.unique(); rng.shuffle(prompts)
+side 0: discriminator done (27s)
+side 0 kimi_rule False random                   BA 0.4030  kimi 0.267
+side 0 kimi_rule False most host-like           BA 0.4089  kimi 0.320
+side 0 kimi_rule False least host-like          BA 0.3400  kimi 0.213
+side 0 kimi_rule False drop 30% least, random   BA 0.3926  kimi 0.213
+side 0 kimi_rule True  random                   BA 0.3970  kimi 0.240
+side 0 kimi_rule True  most host-like           BA 0.4030  kimi 0.400
+side 0 kimi_rule True  least host-like          BA 0.2059  kimi 0.907
+side 0 kimi_rule True  drop 30% least, random   BA 0.4074  kimi 0.280
+side 1: discriminator done (16s)
+side 1 kimi_rule False random                   BA 0.3653  kimi 0.347
+side 1 kimi_rule False most host-like           BA 0.3831  kimi 0.173
+side 1 kimi_rule False least host-like          BA 0.3246  kimi 0.293
+side 1 kimi_rule False drop 30% least, random   BA 0.3712  kimi 0.200
+side 1 kimi_rule True  random                   BA 0.3742  kimi 0.347
+side 1 kimi_rule True  most host-like           BA 0.3668  kimi 0.413
+side 1 kimi_rule True  least host-like          BA 0.1926  kimi 0.840
+side 1 kimi_rule True  drop 30% least, random   BA 0.3831  kimi 0.307
+
+mean over the two halves
+                                      ba    kimi  d_ba_vs_random_no_rule
+kimi_rule selection                                                     
+False     random                  0.3841  0.3067                  0.0000
+          most host-like          0.3960  0.2467                  0.0119
+          least host-like         0.3323  0.2533                 -0.0518
+          drop 30% least, random  0.3819  0.2067                 -0.0022
+True      random                  0.3856  0.2933                  0.0015
+          most host-like          0.3849  0.4067                  0.0007
+          least host-like         0.1993  0.8733                 -0.1849
+          drop 30% least, random  0.3953  0.2933                  0.0111
