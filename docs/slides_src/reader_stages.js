@@ -109,43 +109,32 @@ const out = process.argv[2];
   s = pres.addSlide({ masterName: "TITLE_ONLY", sectionTitle: "段階 1" });
   s.addText("段階 1：私たちの発見で、教材を選び直す", { placeholder: "title" });
   sub("作り方は段階 0 と同じ。変えるのは「何を読ませるか」だけ。ここが他の参加者との違いになる");
-  const s1 = [
-    { who: "Kimi", t: "「考えてから答える」設定の文だけ", why: "H6（設定が一致）", aim: "苦手な Kimi を当てる" },
-    { who: "Fable 5", t: "怪しいデータ源を外す", why: "Discussion の報告", aim: "GLM との取り違えを減らす" },
-    { who: "Gemini 3.7", t: "本物と確認できた文だけ", why: "exp13（中身が 3.8 の文あり）", aim: "3.8 との混同を減らす" },
+  const hdr = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.dark }, fontSize: 15, align: "center", valign: "middle" } });
+  const row = (who, chg, why, aim) => [
+    { text: [{ text: who, options: { bold: true, color: HEX.teal, fontSize: 13, breakLine: true } }, { text: chg, options: { bold: true, fontSize: 14 } }], options: { fill: { color: "E6F2F0" }, valign: "middle" } },
+    { text: why, options: { fontSize: 12, valign: "middle", color: "1F2A2E" } },
+    { text: aim, options: { fontSize: 14, bold: true, color: HEX.red, valign: "middle" } },
   ];
-  s1.forEach((g, i) => {
-    const y = 1.75 + i * 1.12;
-    card(`s1-card-${i}`, 0.5, y, 7.3, 0.95, "FFFFFF", HEX.teal);
-    pill(`s1-who-${i}`, g.who, 0.7, y + 0.28, 1.45, HEX.teal, 0.38, 12);
-    text([
-      { text: g.t, options: { bold: true, breakLine: true } },
-      { text: "根拠 " + g.why + " ／ 狙い " + g.aim, options: { fontSize: 11, color: C.accent6 } },
-    ], { x: 2.35, y: y + 0.1, w: 5.3, h: 0.78, valign: "middle", fontSize: 14 });
-  });
-  arrow("s1-arrow-run", 7.9, 3.4, 8.45, 3.4, HEX.amber);
-  card("s1-run", 8.5, 1.75, 4.3, 3.2, "0F3D3E");
-  text([
-    { text: "2 本を同時に学習", options: { bold: true, fontSize: 18, color: "F2A541", breakLine: true } },
-    { text: "GPU の枠は同時に 2 つまで", options: { breakLine: true } },
-    { text: "1 本あたり約 8.5 時間", options: { breakLine: true } },
-    { text: "2 本の分け方は段階 0 の結果を見て決める", options: { fontSize: 12, color: HEX.mint, breakLine: true } },
-    { text: " ", options: { breakLine: true } },
-    { text: "教材を変えて同じ修行。師匠は同じ、読む本が違う。", options: { fontSize: 13, italic: true, color: "F2A541" } },
-  ], { x: 8.8, y: 1.95, w: 3.8, h: 2.8, color: C.background1, paraSpaceAfter: 6 });
-  // two rulers
-  card("s1-ruler-a", 0.5, 5.2, 6.0, 1.5, "F3F5F8", HEX.slate);
+  s.addTable([
+    [hdr("変更（教材の選び直し）"), hdr("根拠（私たちの発見）"), hdr("狙い")],
+    row("Kimi", "「考えてから答える」設定で書かれた文だけにする", "H6 で、大会の Kimi の文はこの設定と一致すると分かった", "苦手な Kimi の正解率を上げる"),
+    row("Fable 5", "怪しいデータ源（abdullah1afify の Fable 5）を外す", "Discussion で、ラベルが不正確だと報告されている", "Fable と GLM の取り違えを減らす"),
+    row("Gemini 3.7", "本物と確認できた Vertex 経由の文だけにする", "exp13 で、AI Studio 経由の「3.7」は中身が 3.8 だと分かった", "3.7 と 3.8 の混同を減らす"),
+  ], { objectName: "s1-table", x: 0.5, y: 1.65, w: 12.3, colW: [5.4, 3.9, 3.0], rowH: [0.45, 0.8, 0.8, 0.8],
+       border: { type: "solid", pt: 1, color: HEX.teal }, color: "1F2A2E", margin: [0.06, 0.15, 0.06, 0.15] });
+  pill("s1-run", "これを 2 本同時に学習（GPU の枠は 2 つまで、1 本あたり約 8.5 時間）→ 2 つの物差しで判定", 0.5, 4.85, 12.3, HEX.amber, 0.4, 13);
+  card("s1-ruler-a", 0.5, 5.45, 6.0, 1.3, "F3F5F8", HEX.slate);
   text([
     { text: "物差し①：単体で比べる", options: { bold: true, fontSize: 16, color: C.accent2, breakLine: true } },
     { text: "段階 0 より上がったか。差が 0.015 未満は偶然とみなす", options: { breakLine: true } },
     { text: "（試験は 1 つの AI あたり約 150 文しかないため）", options: { fontSize: 11, color: C.accent6 } },
-  ], { x: 0.8, y: 5.32, w: 5.5, h: 1.3, valign: "middle" });
-  card("s1-ruler-b", 6.8, 5.2, 6.0, 1.5, "FFF4E0", HEX.amber);
+  ], { x: 0.8, y: 5.5, w: 5.5, h: 1.2, valign: "middle" });
+  card("s1-ruler-b", 6.8, 5.45, 6.0, 1.3, "FFF4E0", HEX.amber);
   text([
     { text: "物差し②：混ぜて比べる（こちらが本番）", options: { bold: true, fontSize: 16, color: C.accent4, breakLine: true } },
     { text: "強い仕組みに足して点が上がるか。上がらなければ不採用", options: { breakLine: true } },
     { text: "（exp20：弱い土台で効いた部品が、強い土台では効かなかった）", options: { fontSize: 11, color: C.accent6 } },
-  ], { x: 7.1, y: 5.32, w: 5.5, h: 1.3, valign: "middle" });
+  ], { x: 7.1, y: 5.5, w: 5.5, h: 1.2, valign: "middle" });
   foot("単体で優秀でも、チームで打順が渋滞するなら補欠。見たいのはチームの得点。");
 
   // ================= slide 4: stage 2 =================
