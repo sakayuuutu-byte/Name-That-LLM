@@ -802,3 +802,16 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - Nested w on both stacks, plus the robust check.
   - Code check with a fake reader at 4-class BA 0.55 (signal independent of the stack): tbn +0.012..+0.017 robust at w 0.3–0.5. This is an upper bound; the real reader will overlap with the stack.
 - Adoption gate: a gain on the **tbn (strong) stack**, nested and robust; then judged on the LB.
+- **Result (PC run, 47 min): not adopted.** Output in `cv/exp31_output.txt`.
+  - Reader alone: pool held-out BA 0.449; train Gemini rows 0.502 (4 classes). The tbn stack's own within-Gemini BA is 0.723.
+  - tbn stack: nested 0.7958 (base 0.7969). Robust −0.003..+0.001.
+  - Our stack: w 0.3 gives +0.002..+0.004, the same "weak base only" pattern as before.
+  - Pairwise AUC, stack vs reader:
+    - 3.7 vs 3.8: 0.713 vs 0.626
+    - 3.6 vs 3.7: 0.938 vs 0.771
+    - 3.6 vs 3.8: 0.975 vs 0.852
+  - On 3.7/3.8 rows, the 3.7-vs-3.8 margins of the reader and the stack correlate at 0.64. The reader is weaker on every pair and mostly the same signal.
+  - Side finding: the reader calls most host 3.6 (93/150) and 3.8 (102/150) passages "3.7".
+    - So pool-labelled 3.7 text looks like host 3.6/3.8; the pool's 3.7 may not match the host's 3.7.
+    - This may be part of why 3.7 is the hardest class for every public pipeline.
+  - The 8B version is not worth running.
