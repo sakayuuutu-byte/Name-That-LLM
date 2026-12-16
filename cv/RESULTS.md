@@ -771,3 +771,15 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
     - Gemma 0.613, Qwen 0.590, difference 0.523 (near chance).
   - Offset fusion on both stacks: every lam is below the base. The nested pick is "none" in all folds. Robust deltas are −0.001 to −0.013, worse than the noise-feature control.
   - Reading: a same-company open model does not "recognise" its closed sibling's writing here. gpt-oss for the GPT family is not worth paid compute on this evidence.
+
+## exp30: Mistral-7B plan-B reader (Colab A100), alone and together with the Qwen plan-B reader
+
+- Training stopped at the 3 h budget: 810 of 1968 steps (41% of an epoch, 25,920 passages, 185 min). Train BA 0.5472. Argmax agreement with the Qwen plan-B reader: 0.671.
+- Mistral alone (`cv/exp30_mistral_blend.txt`):
+  - tbn stack: nested 0.7936, below the base of 0.7969.
+  - Our stack+GLM: nested 0.7280 (+0.0022). Robust +0.003 to +0.008 at w 0.2.
+- Both readers together, B + w1·planB + w2·Mistral (`cv/exp30_two_readers.py`, output in `cv/exp30_two_readers_output.txt`):
+  - tbn stack: no gain anywhere. Nested 0.7958.
+  - Our stack+GLM: best fixed weight (0.1, 0.1) gives +0.0041, against +0.0030 for planB alone and +0.0022 for Mistral alone. Robust +0.0025 to +0.0073. Nested 0.7254 (−0.0004) because the fold picks scatter.
+- Reading: the two readers add only partly, and the gain is within about 2× the noise floor. It appears only on the weaker base.
+- Decision: do not spend more Colab CU on Mistral. Revisit only if the planB submission gains on the board.
