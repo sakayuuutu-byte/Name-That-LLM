@@ -1,5 +1,9 @@
 """Build robust-v27 + our plan-B reader (notebooks/robust-v27-planb.ipynb).
 
+SUPERSEDED by notebooks/make_allin.py (2026-12-16). Do not push this one: the infer_reader.py in the dataset
+sakayuya/ntl-reader-planb saves the ids as an object array, which the loader here opens with allow_pickle=False,
+so the reader would be skipped silently. make_allin.py writes a fixed reader script from the notebook itself.
+
 Our own reader (reader/train_reader.py, plan B: question suffix + last-token state; Kaggle run sakayuya/ntl-reader-stage1-planb,
 alone on train 0.555, never saw train.csv) scores the test rows before the base ensemble, on both T4s (~10 min).
 Its log-probs are added to the base blend's mean log-prob with weight PLANB_W:

@@ -38,6 +38,8 @@ def main():
                     help="replace a dataset input of the base by another (repeatable)")
     ap.add_argument("--add-dataset", action="append", default=[], metavar="OWNER/SLUG",
                     help="attach one more dataset input (repeatable), e.g. our plan-B reader")
+    ap.add_argument("--add-model", action="append", default=[], metavar="OWNER/MODEL/FRAMEWORK/VARIATION/VERSION",
+                    help="attach one more model input (repeatable), e.g. qwen-lm/qwen-3/transformers/1.7b-base/1")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -64,6 +66,9 @@ def main():
         stale = [i for i, c in enumerate(nbj["cells"]) if c["cell_type"] == "code" and f'"{old}"' in "".join(c["source"])]
         assert not stale, f"code cells {stale} still name {old}: the scoring run's input check would fail; rename it there too"
     ds = ds + [s for s in a.add_dataset if s not in ds]
+    md = md + [s for s in a.add_model if s.lower() not in {x.lower() for x in md}]
+    if a.dry_run:
+        print("models:", md)
     comp = m.get("competitionDataSources") or ["name-that-llm"]
     n = len(ds) + len(kn) + len(md) + len(comp)
     print(f"inputs: {len(ds)} datasets, {len(kn)} notebook outputs, {len(md)} models, {len(comp)} competition = {n}")

@@ -815,3 +815,29 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
     - So pool-labelled 3.7 text looks like host 3.6/3.8; the pool's 3.7 may not match the host's 3.7.
     - This may be part of why 3.7 is the hardest class for every public pipeline.
   - The 8B version is not worth running.
+
+## All-in LB test notebook (robust-v27 + all our own readers), prepared 2026-12-16
+
+- Builder: `notebooks/make_allin.py` → `notebooks/robust-v27-allin.ipynb`.
+  - Readers: plan-B Qwen3-8B (w 0.10), Mistral-7B plan-B (w 0.10), Gemini-only Qwen3-1.7B (w 0.30).
+  - The Gemini reader only re-splits the Gemini mass among the four Gemini classes.
+- **Bug found and fixed:** `reader/infer_reader.py` saved the ids as an object array. The notebook loader uses `allow_pickle=False`, so the plan-B reader in `robust-v27-planb.ipynb` would have been skipped silently.
+  - The reader script now saves unicode ids.
+  - The all-in notebook writes the fixed script itself. The copy in the dataset is not used.
+  - `make_planb.py` is marked superseded.
+- Local checks:
+  - Gemini reader: `infer_reader.py` matches `pc_gemini_reader.py` (max |Δlp| 7e-07).
+  - Tiny Mistral: matches `train_reader.py` exactly.
+  - Blend snippet: non-Gemini columns unchanged, Gemini mass kept, within-Gemini split exact.
+  - Bad or missing files are skipped with a log line. The reader cell is wrapped so it cannot stop the base pipeline.
+- Readers run before the base ensemble with hard limits (20 / 20 / 10 min). Expected about 25–35 min in total.
+  - The later stages keep their own deadlines, so a late stage could be cut. This confounds the test a little.
+- Inputs: + datasets sakayuya/ntl-reader-planb and sakayuya/ntl-reader-extra (to be created by the user, holding `mistral_reader.safetensors` and `gemini_reader.safetensors`).
+  - + models qwen-lm/qwen-3/Transformers/1.7b-base/1 and mistral-ai/mistral/PyTorch/7b-v0.1-hf/1.
+  - 39 inputs in total.
+- Push command (only with the user's go-ahead):
+  `python3 notebooks/kaggle_push.py --base sakayuya/ntl-robust-v27 --notebook notebooks/robust-v27-allin.ipynb --slug sakayuya/ntl-robust-v27-allin --title "NTL robust v27 allin" --add-dataset sakayuya/ntl-reader-planb --add-dataset sakayuya/ntl-reader-extra --add-model qwen-lm/qwen-3/Transformers/1.7b-base/1 --add-model mistral-ai/mistral/PyTorch/7b-v0.1-hf/1`
+- Decision rule against robust-v27's 0.733:
+  - ≥ +0.005: our readers help; take them apart.
+  - Within ±0.004: noise; close the direction.
+  - ≤ −0.005: close the direction.

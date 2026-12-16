@@ -5,7 +5,9 @@ the last-token state after the question suffix. fp16 on GPU. With two GPUs, two 
 
     python infer_reader.py --model_dir DIR --weights reader_trainable.safetensors --csv test.csv --labels_from train.csv --out lp.npz
     (--gpus 2 splits the rows over cuda:0 and cuda:1; --cpu --dtype bf16 --limit 4 is a slow local check)
-Writes ids, lp (log-softmax, 18 columns), labels (sorted train labels, the training order).
+Writes ids, lp (log-softmax), labels (sorted train labels, the training order; or --labels for a family reader).
+Also used for the Mistral plan-B reader (same recipe) and the Gemini-only reader (pc_gemini_reader.py: --keep 36 is cut to
+the model's 28 layers, --labels the four Gemini names; the number of classes is read from the weights).
 """
 import argparse, json, math, os, subprocess, sys, time
 import numpy as np, pandas as pd
@@ -25,6 +27,7 @@ ap.add_argument("--shard", type=int, default=-1, help="internal: which half this
 ap.add_argument("--cpu", action="store_true")
 ap.add_argument("--dtype", default="fp16", choices=["fp16", "bf16", "fp32"])
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--labels", default="", help="comma list of class names in head order (family readers)")
 a = ap.parse_args()
 T0 = time.time()
 
@@ -40,11 +43,11 @@ if a.gpus > 1 and a.shard < 0:  # parent: start one worker per GPU, then merge
     df = pd.read_csv(a.csv, dtype={"id": str})
     if a.limit:
         df = df.iloc[: a.limit]
-    lp = np.full((len(df), 18), np.nan, dtype=np.float32)
+    lp = np.full((len(df), parts[0]["lp"].shape[1]), np.nan, dtype=np.float32)
     for z in parts:
         lp[z["rows"]] = z["lp"]
     assert np.isfinite(lp).all(), "some rows were not scored"
-    np.savez(a.out, ids=df.id.astype(str).values, lp=lp, labels=parts[0]["labels"])
+    np.savez(a.out, ids=df.id.astype(str).to_numpy().astype("U"), lp=lp, labels=parts[0]["labels"])
     for g in range(a.gpus):
         os.remove(f"{a.out}.part{g}.npz")
     print(f"[reader] {len(df)} rows scored on {a.gpus} GPUs in {time.time() - T0:.0f}s -> {a.out}", flush=True)
@@ -56,8 +59,10 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer
 
 DEV = torch.device("cpu" if a.cpu else "cuda:0")
 DT = {"fp16": torch.float16, "bf16": torch.bfloat16, "fp32": torch.float32}[a.dtype]
-LABELS = sorted(pd.read_csv(a.labels_from, usecols=["model"]).model.unique())
-assert len(LABELS) == 18
+LABELS = a.labels.split(",") if a.labels else sorted(pd.read_csv(a.labels_from, usecols=["model"]).model.unique())
+SD = load_file(a.weights)
+NC = SD["head.weight"].shape[0]
+assert NC == len(LABELS), f"head has {NC} classes, labels {len(LABELS)}"
 df = pd.read_csv(a.csv, dtype={"id": str})
 df["text"] = df.text.fillna("")
 if a.limit:
@@ -87,6 +92,7 @@ class Reader(nn.Module):
     def __init__(self):
         super().__init__()
         cfg = AutoConfig.from_pretrained(a.model_dir)
+        a.keep = min(a.keep, cfg.num_hidden_layers)
         cfg.num_hidden_layers = a.keep
         if getattr(cfg, "layer_types", None):
             cfg.layer_types = cfg.layer_types[: a.keep]
@@ -106,7 +112,7 @@ class Reader(nn.Module):
         self.mix = nn.Parameter(torch.zeros(len(self.pick)))
         self.norms_last = nn.ModuleList(nn.LayerNorm(H) for _ in self.pick)
         self.mix_last = nn.Parameter(torch.zeros(len(self.pick)))
-        self.head = nn.Linear(H * 2, 18)
+        self.head = nn.Linear(H * 2, NC)
 
     def forward(self, x, att, pm):
         hs = self.bb(input_ids=x, attention_mask=att, output_hidden_states=True).hidden_states
@@ -120,7 +126,7 @@ class Reader(nn.Module):
 
 
 model = Reader()
-sd = load_file(a.weights)
+sd = SD
 own = {n for n, p in model.named_parameters() if n.startswith(("bb.layers",)) and n.endswith((".A", ".B"))} | \
       {n for n, _ in model.named_parameters() if not n.startswith("bb.")}
 assert set(sd) == own, f"weights do not match the reader: {sorted(set(sd) ^ own)[:6]}"
@@ -131,7 +137,7 @@ model.to(DEV).eval()
 print(f"[reader shard {a.shard}] model ready in {time.time() - T0:.0f}s, {len(rows)} rows", flush=True)
 
 order = sorted(rows, key=lambda r: len(ids[r]))
-lp = np.zeros((len(rows), 18), dtype=np.float32)
+lp = np.zeros((len(rows), NC), dtype=np.float32)
 pos = {r: k for k, r in enumerate(rows)}
 with torch.no_grad(), torch.autocast(DEV.type, dtype=DT, enabled=DEV.type == "cuda"):
     for s in range(0, len(order), a.bs):
@@ -148,5 +154,5 @@ with torch.no_grad(), torch.autocast(DEV.type, dtype=DT, enabled=DEV.type == "cu
 if a.shard >= 0:
     np.savez(f"{a.out}.part{a.shard}.npz", rows=rows, lp=lp, labels=np.array(LABELS))
 else:
-    np.savez(a.out, ids=df.id.astype(str).values, lp=lp, labels=np.array(LABELS))
+    np.savez(a.out, ids=df.id.astype(str).to_numpy().astype("U"), lp=lp, labels=np.array(LABELS))
 print(f"[reader shard {a.shard}] done in {time.time() - T0:.0f}s", flush=True)
