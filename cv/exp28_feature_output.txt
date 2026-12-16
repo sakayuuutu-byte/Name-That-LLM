@@ -1,0 +1,5 @@
+our stack+GLM base 0.7258
+out_ft/ft_train_lp.npz: stack with reader as input 0.7250 (-0.0007)
+   robust m18/aNone:-0.0007  m18/a5:+0.0009  m18/a1:-0.0019  m3/aNone:-0.0013  m3/a5:+0.0016  m3/a1:-0.0046
+/tmp/claude-0/s/482304567542/scratchpad/planB/reader/train_lp.npz: stack with reader as input 0.7265 (+0.0007)
+   robust m18/aNone:+0.0007  m18/a5:+0.0015  m18/a1:+0.0007  m3/aNone:+0.0019  m3/a5:+0.0028  m3/a1:+0.0004

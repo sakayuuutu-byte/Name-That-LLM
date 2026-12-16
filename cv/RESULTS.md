@@ -732,3 +732,17 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - tbn stack 0.7969: nested 0.7962 / 0.7969, i.e. no gain.
   - Our stack 0.7258: nested 0.7243 for both heads, i.e. slightly worse. Fixed weights look +0.002 to +0.003 but do not survive nesting. The robust deltas swing from −0.015 to +0.010.
 - Reading: a small frozen embedding with only 2,699 host rows is too weak to add anything. The useful embedding heads in public work use the 8B model.
+
+## exp28 — plan-B reader finished on host train, on the user's PC (reader/pc_finetune.py; RTX 4060 Laptop, 4-bit backbone, 95 min)
+- Setup: start from the Kaggle plan-B adapter; 5 prompt folds (reader/folds_prompt5.csv); 1 epoch on 4 folds, predict the 5th; lr 5e-5 (head ×10).
+- Reader alone (BA on all 2,699 rows; per-fold BA in out_ft/log.txt):
+  - Kaggle fp16, not finished: 0.5550 (nll 1.203)
+  - PC 4-bit, not finished: 0.5405 (nll 1.231). The 4-bit backbone alone costs 0.015.
+  - **PC 4-bit, finished: 0.5805 (nll 1.156)**: +0.040 over its 4-bit start (prompt-bootstrap se 0.008), +0.026 over the Kaggle fp16 reader (se 0.008).
+- In the blends (cv/exp28_pc_finetune_blend.txt, cv/exp28_feature_output.txt) the gain does not carry over:
+  - tbn stack: w 0 is picked in every fold; the robust deltas are negative, as with the plain plan-B reader.
+  - Our stack, added log-prob: nested +0.0011 (plan-B not finished: +0.0037); robust +0.004..+0.007, about the same as plan-B.
+  - Our stack, reader as an extra stacker input: −0.0007 (plan-B: +0.0007).
+- Reading: finishing on host train teaches the reader what the stackers already learn from the same 2,699 rows (host style, class balance). So it improves the reader alone but adds no new information to a stack trained on host train.
+  - What a reader adds to a stack is its difference from the other members, and finishing does not increase that.
+  - Not worth a paid fp16 rerun for blending purposes.
