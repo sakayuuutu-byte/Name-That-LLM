@@ -10,7 +10,8 @@ Examples (Windows PowerShell or any shell):
     python pc_speedtest.py --model C:\\models\\Qwen3-8B-Base          # a local folder also works
 Options: --keep 24 --max_len 384 --bs 4 --steps 15 --no4bit --cpu (CPU only for a code check)
 """
-import argparse, gc, math, time, sys
+import argparse, gc, math, os, time, sys
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
 import torch, torch.nn as nn, torch.nn.functional as Fn
 from transformers import AutoConfig, AutoModel
 
@@ -63,7 +64,10 @@ if cuda:
                                                        bnb_4bit_compute_dtype=DT, bnb_4bit_use_double_quant=True)
 t0 = time.time()
 print(f"loading {a.model} (first {a.keep} layers, {'4-bit' if cuda and not a.no4bit else ('fp16' if cuda else 'fp32 on CPU')}) ... the first run downloads it")
-bb = AutoModel.from_pretrained(a.model, **kw)
+try:  # newer transformers may swap in downloaded "hub kernels" that need triton (missing on Windows): keep plain PyTorch
+    bb = AutoModel.from_pretrained(a.model, use_kernels=False, **kw)
+except TypeError:
+    bb = AutoModel.from_pretrained(a.model, **kw)
 print(f"loaded in {time.time() - t0:.0f}s")
 for q in bb.parameters():
     q.requires_grad_(False)
