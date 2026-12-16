@@ -21,7 +21,7 @@ ap.add_argument("--csv", required=True)
 ap.add_argument("--out", default="family_lm")
 ap.add_argument("--models", nargs="+", default=["gemma3_4b=google/gemma-3-4b-pt", "qwen3_17b=Qwen/Qwen3-1.7B-Base"],
                 help="name=hf_id_or_folder pairs; the first Qwen one is used as the neutral reference")
-ap.add_argument("--bs", type=int, default=2)
+ap.add_argument("--bs", type=int, default=1)
 ap.add_argument("--max_len", type=int, default=384)
 ap.add_argument("--no4bit", action="store_true")
 ap.add_argument("--cpu", action="store_true")
@@ -94,14 +94,20 @@ for spec in a.models:
             logits = model(input_ids=x.to(DEV), attention_mask=att.to(DEV)).logits
             for r, i in enumerate(b):
                 n = len(enc[i])
-                z = logits[r, : n - 1].float()  # predicts tokens 1..n-1
-                lsm = torch.log_softmax(z, -1)
-                tgt = x[r, 1:n].to(DEV)
-                lp = lsm.gather(1, tgt[:, None])[:, 0]
-                ent = -(lsm.exp() * lsm).sum(-1)
-                rank = (lsm > lp[:, None]).sum(-1)
-                rows[i] = feats(lp.cpu().numpy(), ent.cpu().numpy(), rank.cpu().numpy(), len(df.text.iloc[i]))
+                lps, ents, ranks = [], [], []
+                for c in range(0, n - 1, 64):  # in slices of 64 positions: a big vocabulary (Gemma: 262k) does not fit at once
+                    z = logits[r, c: min(c + 64, n - 1)].float()  # predicts tokens c+1 ..
+                    lsm = torch.log_softmax(z, -1)
+                    tgt = x[r, c + 1: c + 1 + len(z)].to(DEV)
+                    lp = lsm.gather(1, tgt[:, None])[:, 0]
+                    ents.append((-(lsm.exp() * lsm).sum(-1)).cpu())
+                    ranks.append((lsm > lp[:, None]).sum(-1).cpu())
+                    lps.append(lp.cpu())
+                    del z, lsm
+                rows[i] = feats(torch.cat(lps).numpy(), torch.cat(ents).numpy(), torch.cat(ranks).numpy(), len(df.text.iloc[i]))
             del logits
+            if cuda:
+                torch.cuda.empty_cache()
             if (s // a.bs) % 200 == 0:
                 done = s + len(b)
                 el = time.time() - t0
