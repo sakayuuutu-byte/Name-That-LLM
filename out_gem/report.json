@@ -1,0 +1,21 @@
+{
+ "ba_pool_heldout": 0.4491,
+ "ba_train_gemini": 0.5017,
+ "args": {
+  "model": "Qwen/Qwen3-1.7B-Base",
+  "pool": "gemini_pool.parquet",
+  "train_csv": "train.csv",
+  "out": "out_gem",
+  "keep": 36,
+  "max_len": 384,
+  "suffix": "\nQuestion: Which AI language model wrote this passage?\nAnswer:",
+  "bs": 4,
+  "accum": 4,
+  "lr": 0.0001,
+  "epochs": 1.0,
+  "seed": 0,
+  "cpu": false,
+  "limit": 0
+ },
+ "minutes_this_run": 47.2
+}
