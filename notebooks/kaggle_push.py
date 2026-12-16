@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--variant", choices=["none", "kimi", "kimi0737"], default="none")
     ap.add_argument("--swap", action="append", default=[], metavar="OLD=NEW",
                     help="replace a dataset input of the base by another (repeatable)")
+    ap.add_argument("--add-dataset", action="append", default=[], metavar="OWNER/SLUG",
+                    help="attach one more dataset input (repeatable), e.g. our plan-B reader")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -61,6 +63,7 @@ def main():
         nbj = json.loads(Path(a.notebook).read_text())
         stale = [i for i, c in enumerate(nbj["cells"]) if c["cell_type"] == "code" and f'"{old}"' in "".join(c["source"])]
         assert not stale, f"code cells {stale} still name {old}: the scoring run's input check would fail; rename it there too"
+    ds = ds + [s for s in a.add_dataset if s not in ds]
     comp = m.get("competitionDataSources") or ["name-that-llm"]
     n = len(ds) + len(kn) + len(md) + len(comp)
     print(f"inputs: {len(ds)} datasets, {len(kn)} notebook outputs, {len(md)} models, {len(comp)} competition = {n}")
