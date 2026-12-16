@@ -1,0 +1,24 @@
+{
+ "ba_finished_oof": 0.5805,
+ "args": {
+  "model": "Qwen/Qwen3-8B-Base",
+  "init": "reader_trainable.safetensors",
+  "train_csv": "train.csv",
+  "folds": "folds_prompt5.csv",
+  "out": "out_ft",
+  "keep": 24,
+  "max_len": 384,
+  "suffix": "\nQuestion: Which AI language model wrote this passage?\nAnswer:",
+  "bs": 4,
+  "accum": 4,
+  "lr": 5e-05,
+  "epochs": 1.0,
+  "seed": 0,
+  "only_folds": "",
+  "skip_base": false,
+  "cpu": false,
+  "limit": 0
+ },
+ "minutes_this_run": 94.9,
+ "ba_start_4bit": 0.5405
+}

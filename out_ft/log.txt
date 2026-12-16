@@ -1,0 +1,83 @@
+[   0.0 min] train rows 2699, folds [540, 540, 540, 540, 539], device cuda:0
+[   0.1 min] loading Qwen/Qwen3-8B-Base (first 24 layers, 4-bit)
+[   0.0 min] train rows 2699, folds [540, 540, 540, 540, 539], device cuda:0
+[   0.0 min] loading Qwen/Qwen3-8B-Base (first 24 layers, 4-bit)
+[   0.4 min] loaded; trainable 29.3 M; pooled layers [6, 10, 13, 17, 20, 24]
+[   6.0 min] starting point, 4-bit backbone: BA 0.5405 on 2699 rows (5.6 min)
+[   7.3 min] fold 0: step 10/135 loss 1.4614 eta 15 min
+[   8.4 min] fold 0: step 20/135 loss 1.4606 eta 13 min
+[   9.6 min] fold 0: step 30/135 loss 1.4701 eta 13 min
+[  10.8 min] fold 0: step 40/135 loss 1.3834 eta 11 min
+[  12.0 min] fold 0: step 50/135 loss 1.3920 eta 10 min
+[  13.1 min] fold 0: step 60/135 loss 1.5992 eta 9 min
+[  14.3 min] fold 0: step 70/135 loss 1.3795 eta 8 min
+[  15.4 min] fold 0: step 80/135 loss 1.4135 eta 6 min
+[  16.7 min] fold 0: step 90/135 loss 1.4331 eta 5 min
+[  17.8 min] fold 0: step 100/135 loss 1.4291 eta 4 min
+[  18.9 min] fold 0: step 110/135 loss 1.5542 eta 3 min
+[  20.1 min] fold 0: step 120/135 loss 1.3349 eta 2 min
+[  21.3 min] fold 0: step 130/135 loss 1.3345 eta 1 min
+[  21.9 min] fold 0: step 135/135 loss 1.3954 eta 0 min
+[  23.1 min] fold 0: finished in 17.0 min; held-out BA 0.5500 on 540 rows
+[  24.3 min] fold 1: step 10/135 loss 1.4799 eta 15 min
+[  25.5 min] fold 1: step 20/135 loss 1.4707 eta 14 min
+[  26.6 min] fold 1: step 30/135 loss 1.5764 eta 12 min
+[  27.8 min] fold 1: step 40/135 loss 1.4038 eta 11 min
+[  29.0 min] fold 1: step 50/135 loss 1.4538 eta 10 min
+[  30.1 min] fold 1: step 60/135 loss 1.4592 eta 9 min
+[  31.3 min] fold 1: step 70/135 loss 1.5794 eta 8 min
+[  32.4 min] fold 1: step 80/135 loss 1.5235 eta 6 min
+[  33.6 min] fold 1: step 90/135 loss 1.3545 eta 5 min
+[  34.8 min] fold 1: step 100/135 loss 1.4380 eta 4 min
+[  36.0 min] fold 1: step 110/135 loss 1.4698 eta 3 min
+[  37.2 min] fold 1: step 120/135 loss 1.4572 eta 2 min
+[  38.4 min] fold 1: step 130/135 loss 1.3291 eta 1 min
+[  39.0 min] fold 1: step 135/135 loss 1.3446 eta 0 min
+[  40.2 min] fold 1: finished in 17.1 min; held-out BA 0.5648 on 540 rows
+[  41.7 min] fold 2: step 10/135 loss 1.4265 eta 19 min
+[  43.0 min] fold 2: step 20/135 loss 1.5924 eta 16 min
+[  44.4 min] fold 2: step 30/135 loss 1.4279 eta 15 min
+[  45.7 min] fold 2: step 40/135 loss 1.5754 eta 13 min
+[  47.2 min] fold 2: step 50/135 loss 1.3861 eta 12 min
+[  48.6 min] fold 2: step 60/135 loss 1.4106 eta 11 min
+[  50.1 min] fold 2: step 70/135 loss 1.2781 eta 9 min
+[  51.4 min] fold 2: step 80/135 loss 1.3895 eta 8 min
+[  52.7 min] fold 2: step 90/135 loss 1.5119 eta 6 min
+[  54.1 min] fold 2: step 100/135 loss 1.4779 eta 5 min
+[  55.4 min] fold 2: step 110/135 loss 1.4688 eta 3 min
+[  56.9 min] fold 2: step 120/135 loss 1.3668 eta 2 min
+[  58.1 min] fold 2: step 130/135 loss 1.4529 eta 1 min
+[  58.7 min] fold 2: step 135/135 loss 1.3532 eta 0 min
+[  59.9 min] fold 2: finished in 19.7 min; held-out BA 0.6148 on 540 rows
+[  61.3 min] fold 3: step 10/135 loss 1.4915 eta 17 min
+[  62.7 min] fold 3: step 20/135 loss 1.5468 eta 16 min
+[  63.9 min] fold 3: step 30/135 loss 1.5063 eta 14 min
+[  65.3 min] fold 3: step 40/135 loss 1.5205 eta 13 min
+[  66.4 min] fold 3: step 50/135 loss 1.5076 eta 11 min
+[  67.6 min] fold 3: step 60/135 loss 1.5596 eta 10 min
+[  68.8 min] fold 3: step 70/135 loss 1.4042 eta 8 min
+[  69.9 min] fold 3: step 80/135 loss 1.4413 eta 7 min
+[  71.2 min] fold 3: step 90/135 loss 1.3460 eta 6 min
+[  72.5 min] fold 3: step 100/135 loss 1.3483 eta 4 min
+[  73.6 min] fold 3: step 110/135 loss 1.5655 eta 3 min
+[  74.8 min] fold 3: step 120/135 loss 1.3623 eta 2 min
+[  76.0 min] fold 3: step 130/135 loss 1.2861 eta 1 min
+[  76.5 min] fold 3: step 135/135 loss 1.4178 eta 0 min
+[  77.7 min] fold 3: finished in 17.8 min; held-out BA 0.6037 on 540 rows
+[  78.8 min] fold 4: step 10/135 loss 1.5811 eta 14 min
+[  80.0 min] fold 4: step 20/135 loss 1.5647 eta 14 min
+[  81.2 min] fold 4: step 30/135 loss 1.5094 eta 12 min
+[  82.3 min] fold 4: step 40/135 loss 1.5661 eta 11 min
+[  83.4 min] fold 4: step 50/135 loss 1.5036 eta 10 min
+[  84.7 min] fold 4: step 60/135 loss 1.5256 eta 9 min
+[  86.0 min] fold 4: step 70/135 loss 1.3510 eta 8 min
+[  87.3 min] fold 4: step 80/135 loss 1.3919 eta 7 min
+[  88.5 min] fold 4: step 90/135 loss 1.3608 eta 5 min
+[  89.6 min] fold 4: step 100/135 loss 1.4605 eta 4 min
+[  90.7 min] fold 4: step 110/135 loss 1.5307 eta 3 min
+[  92.0 min] fold 4: step 120/135 loss 1.2686 eta 2 min
+[  93.2 min] fold 4: step 130/135 loss 1.3481 eta 1 min
+[  93.8 min] fold 4: step 135/135 loss 1.4689 eta 0 min
+[  94.9 min] fold 4: finished in 17.3 min; held-out BA 0.5694 on 539 rows
+[  94.9 min] ALL DONE: {"ba_finished_oof": 0.5805, "minutes_this_run": 94.9, "ba_start_4bit": 0.5405}
+[  94.9 min] send these files: out_ft/ft_train_lp.npz, out_ft/base_train_lp.npz, out_ft/report.json, out_ft/log.txt
