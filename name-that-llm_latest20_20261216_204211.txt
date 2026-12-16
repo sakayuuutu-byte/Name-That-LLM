@@ -1,0 +1,821 @@
+Competition: name-that-llm
+Fetched: 2026-12-16 20:43
+Latest 20 topics by posted, newest first
+Topics: 20
+
+================================================================================
+Topic #768650: Solo player looking for 1–2 teammates — NLP classification / LoRA fine-tuning / validation
+Author: rittleai   Posted: 2026-12-16 08:47
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/768650
+================================================================================
+
+[(unknown)] 2026-12-16 08:47  (+0)
+  Hi everyone, I'm Jingjing (Kaggle: Rittle), competing solo in Name That LLM and looking for 1–2 teammates. I haven't submitted yet — I'm starting from the public baselines and want to build this properly rather than copy-paste a leaderboard notebook. About me: I'm an AI developer — I build RAG pipelines and AI automation tools, and I worked on RAG question-answering in the GenAI for Good challenge. I just submitted a proposal for a RAG chatbot build on Upwork. Looking for: someone strong in NLP classification or LoRA fine-tuning of encoder models, and/or someone who cares about data provenance and prompt-grouped validation (the hidden test uses unseen prompts, so honest CV matters more than a lucky public score). What I bring: RAG and LLM evaluation experience, error analysis, and steady hours through the final deadline. My team "Rittle" can take up to 4 more members, and any prize is split equally. Team merger deadline is Jan 6, so let's talk soon — reply here or send a team invite. — Jingjing
+
+================================================================================
+Topic #768602: How We Reached 0.743 in Name That LLM
+Author: cosmorin   Posted: 2026-12-16 06:36
+Votes: -1   Comments: 0
+URL: /competitions/name-that-llm/discussion/768602
+================================================================================
+
+[(unknown)] 2026-12-16 06:36  (+-1)
+  Update to our 0.738 post: we have a new team best of **0.743** in Name That LLM, again from a faithful reproduction of a public notebook — no private data, no unpublished tricks. As of the latest leaderboard check we sit at **613th of 9,816 teams** (bronze zone; the silver line is around 490th, so we are still chasing it). What makes this one worth posting: our pre-submission forecast was **0.743 (band 0.738–0.743)**, and the submission landed at exactly **0.743**.
+  
+  **Code (0.743):** https://www.kaggle.com/code/cosmorin/how-to-reach-0-743-in-name-that-llm-kimi-atlas
+  **Code (0.738):** https://www.kaggle.com/code/cosmorin/how-to-reach-0-738-in-name-that-llm-calibration
+  **Code (0.725):** https://www.kaggle.com/code/cosmorin/how-to-reach-0-725-in-name-that-llm-lora-glm
+  
+  **Credits.** The 0.743 notebook reproduces **lightningv08's** public work (LB-verified at 0.743 before we ran it). The 0.738 pipeline — matched family calibration — is **kozykappa's** work via **banany338's** reproduction, and the 0.725 notebook reproduces **kirilltym's** LoRA + GLM exact-prompt-matching approach. Full credit to all of them; we contributed verification and honest measurement, not the methods.
+  
+  **Results**
+  
+  | Reproduction | Author's verified LB | Our submission | Our Public LB |
+  |---|---|---|---|
+  | lightningv08 | 0.743 | ref 59938586 | **0.743** |
+  | kozykappa calibration (via banany338) | 0.741 | ref 59896470 | 0.738 |
+  | kirilltym LoRA + GLM matching | 0.737 | ref 59896417 | 0.725 |
+  
+  **How we got here — verify first, then reproduce:**
+  
+  Our standing rule is that a notebook title is not a score. Before reproducing anything, we check two things against the official leaderboard export: (1) the author's own team actually holds the claimed LB score, and (2) the kernel's last run and the author's submission line up in time (a run-to-submit link). Only then do we reproduce, with the forecast set to the author's verified LB.
+  
+  This time the copy landed exactly on the author's number. The two earlier reproductions show the usual pattern — at or slightly below the author's LB (−0.003 and −0.012) — and we publish all three directions because the gap itself is useful information when you are deciding what to run next.
+  
+  **Reproduce it yourself:**
+  
+  1. Open the 0.743 Code link above and copy the notebook.
+  2. Run it as-is (competition data and the listed public datasets/models attached — they are already set on the notebook).
+  3. Submit the output file it produces. You should land at or near 0.743.
+  
+  If you are below this line, the shortest honest path remains: pick a public notebook whose author's LB you can verify, reproduce it exactly, and only then start changing one thing at a time. Happy to compare notes in the replies.
+  
+  — cosmorin
+
+================================================================================
+Topic #768555: Stylometry on train.csv: punctuation separates families, three sibling groups have almost no style signal
+Author: yoshihikoozaki   Posted: 2026-12-16 04:33
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/768555
+================================================================================
+
+[(unknown)] 2026-12-16 04:33  (+0)
+  I ran a plain stylometry analysis on train.csv (2,699 texts, 150 prompts, 18 models) to see where hand-made style features help and where they cannot. Sharing the numbers in case they save someone time, and I'd like to hear what others found for the hard sibling groups.
+  
+  **Setup**
+  - About 30 features per text: punctuation rates per 100 words (em dash, semicolon, colon, comma, curly and straight quotes, contractions), sentence and word length, type-token ratio, Oxford comma.
+  - Logistic regression, 5-fold GroupKFold by prompt_id, balanced accuracy.
+  
+  **1. Family is mostly a punctuation question**
+  
+  Mean rate per 100 words (range over the models in each family):
+  
+  | Family | em dash | curly ’ | curly ” | contractions |
+  |---|---|---|---|---|
+  | Claude (5) | 0.87–1.39 | 0.00 | 0.00 | 0.88–1.50 |
+  | GLM (2) | 1.41–1.55 | 0.00 | 0.00 | 1.02–1.07 |
+  | Kimi | 0.91 | 0.46 | 0.21 | 0.41 |
+  | GPT (5) | 0.14–0.50 | 0.68–0.82 | 0.15–0.36 | 0.00–0.15 |
+  | Gemini (4) | 0.00–0.01 | 0.05–0.36 | 0.00–0.05 | 0.12–0.24 |
+  | Qwen | 0.05 | 0.52 | 0.02 | 0.16 |
+  
+  Claude and GLM look almost identical on these four columns (many em dashes, straight quotes, frequent contractions). That may be part of why claude-fable-5 keeps landing on GLM: in my CV, claude-fable-5 → glm-5.3-flash was one of the most common errors (24 texts), and claude-fable-5 had the lowest recall of all classes (0.09).
+  
+  **2. How far style alone goes**
+  - Hand-made features only: balanced accuracy 0.282, family accuracy 0.622
+  - Plus char TF-IDF: 0.342, family accuracy 0.680 (in line with the public TF-IDF baselines)
+  
+  **3. Sibling pairs: where style helps and where it doesn't** (Cohen's d, largest features)
+  
+  Readable pairs:
+  - claude-opus-5 vs claude-opus-4-6: shorter words (d = 1.00), more semicolons (0.86)
+  - claude-sonnet-5 vs other Claude: more contractions and straight apostrophes (0.36–0.48)
+  - gpt-6-astra vs other GPT: fewer commas (0.75–1.08), fewer Oxford commas (0.71–0.74), shorter sentences (0.50–0.75)
+  - gpt-5.5 vs gpt-5.6-*: shorter words (0.53–0.72), more contractions (0.27–0.44)
+  
+  Nearly invisible (largest |d| over all features):
+  - gpt-5.6 luna / sol / terra: ≤ 0.29
+  - glm-5.3 vs glm-5.3-flash: ≤ 0.24
+  - gemini-3.6 / 3.7 / 3.8-flash: ≤ 0.46
+  
+  The confusion matrix matches this: gemini-3.8-flash → 3.7-flash 47, 3.7 → 3.8 37, glm-5.3 ↔ glm-5.3-flash 30 each way. This fits the char n-gram "coin flip" pairs reported in another thread.
+  
+  **4. A style re-ranking on top of a strong stack is within noise**
+  
+  Several top public notebooks already re-rank inside each family with style features (the 0.743 notebook does this at strength 0.10). I replayed the same idea on the public OOF predictions in Siddhant Rajhans's pipeline dataset (7 OOF files, mean balanced accuracy):
+  
+  | Strength | 0 | 0.10 | 0.20 | 0.30 | 0.50 |
+  |---|---|---|---|---|---|
+  | OOF | 0.6750 | 0.6779 | 0.6790 | 0.6794 | 0.6776 |
+  
+  The best setting I found (0.6805) is only +0.0026 over 0.10, about 7 texts, and individual members moved in both directions. About 60% of the stack's remaining errors are between siblings of the same family, so most of what is left is exactly where style has no signal. Given the recent reports of OOF gains not transferring to the LB, I would not spend submissions on tuning this.
+  
+  **Questions**
+  - For gpt-5.6 luna/sol/terra and the two GLM models, has anyone found a signal that is not likelihood-based (formatting, length distribution, topic choice per prompt)?
+  - Has anyone measured whether the Claude/GLM punctuation overlap is what drives claude-fable-5 → GLM in likelihood-based stacks too?
+
+================================================================================
+Topic #768501: How We Reached 0.738 in Name That LLM: Matched Family Calibration
+Author: cosmorin   Posted: 2026-12-16 02:26
+Votes: -3   Comments: 0
+URL: /competitions/name-that-llm/discussion/768501
+================================================================================
+
+[(unknown)] 2026-12-16 02:26  (+-3)
+  Update to our earlier 0.733 post: we have a new team best of **0.738** in Name That LLM, again from a faithful reproduction of a public notebook — no private data, no unpublished tricks. As of the latest leaderboard check we sit at **843rd of 9,788 teams, inside the bronze zone**. The exact code behind both of our recent submissions is public and copy-paste reproducible:
+  
+  **Code (0.738):** https://www.kaggle.com/code/cosmorin/how-to-reach-0-738-in-name-that-llm-calibration
+  **Code (0.725):** https://www.kaggle.com/code/cosmorin/how-to-reach-0-725-in-name-that-llm-lora-glm
+  
+  **Credits.** The 0.738 pipeline — matched family calibration — is **kozykappa's** work; our copy follows **banany338's** reproduction of it, and the notebook itself is kozykappa's original cells with one added markdown cell carrying our results table. The 0.725 notebook reproduces **kirilltym's** LoRA + GLM exact-prompt-matching approach. Full credit to all three; we contributed verification and honest measurement, not the methods.
+  
+  **Results**
+  
+  | Reproduction | Author's verified LB | Our submission | Our Public LB |
+  |---|---|---|---|
+  | kozykappa calibration (via banany338) | 0.741 | ref 59896470 | **0.738** |
+  | kirilltym LoRA + GLM matching | 0.737 | ref 59896417 | 0.725 |
+  
+  **How we got here — verify first, then reproduce:**
+  
+  Our standing rule is that a notebook title is not a score. Before reproducing anything, we check two things against the official leaderboard export: (1) the author's own team actually holds the claimed LB score, and (2) the kernel's last run and the author's submission line up in time (a run-to-submit link). Only then do we reproduce, with the forecast set to the author's verified LB.
+  
+  For the calibration notebook both checks passed, and the copy landed at 0.738 against the author's 0.741 — a small −0.003 gap. The kirilltym reproduction is the honest counterpoint: same verification, same faithful copy, and it landed at 0.725 against the author's 0.737 (−0.012). Reproductions usually land at or slightly below the author's number, and we publish both directions because the gap itself is useful information when you are deciding what to run next.
+  
+  **Reproduce it yourself:**
+  
+  1. Open the 0.738 Code link above and copy the notebook.
+  2. Run it as-is (GPU T4, competition data and the listed public datasets/models attached — they are already set on the notebook).
+  3. Submit the output file it produces. You should land at or near 0.738.
+  
+  If you are below this line, the shortest honest path remains: pick a public notebook whose author's LB you can verify, reproduce it exactly, and only then start changing one thing at a time. Happy to compare notes in the replies.
+  
+  — cosmorin
+
+================================================================================
+Topic #768488: How much did the GLM likelihood features  contribute to your socers 
+Author: yujiujiang   Posted: 2026-12-16 02:03
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/768488
+================================================================================
+
+[(unknown)] 2026-12-16 02:03  (+0)
+  I'm curious how much the GLM likelihood features contributed to your final score. Did they provide a significant improvement? If possible, could you share an ablation result comparing the score with and without GLM likelihood features?
+
+================================================================================
+Topic #768433: Own LoRA members that helped in OOF but hurt on the LB (17 submissions on a 0.683 base)
+Author: mizuno0522   Posted: 2026-12-15 22:52
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/768433
+================================================================================
+
+[(unknown)] 2026-12-15 22:52  (+0)
+  I tried to add my own fine-tuned members to a 0.683 public-based notebook. I am sharing the measurements because none of them transferred to the LB.
+  
+  **Setup**
+  - **Base:** a fork of the public 0.683 notebook (LB 0.683).
+  - **Local evaluator:** I rebuilt out-of-fold (OOF) predictions for the base's three LoRA members (q14v5, q8v5, ll8v5) from their public fold adapters. Their single-model OOF matched the authors' reported values (0.6146 vs 0.614, 0.5964 vs 0.597). I stacked them the way the notebook does and scored with small prompt groups (m=2).
+  
+  **Adding my own members**
+  
+  | Own member added | Single OOF | Evaluator Δ (m=2) | LB | LB Δ |
+  |---|---|---|---|---|
+  | Mistral-7B, weight 1.0 | 0.578 | +0.009 | 0.679 | −0.004 |
+  | Mistral-7B, weight 0.5 | 0.578 | +0.007 | 0.679 | −0.004 |
+  | OLMo-2-7B | 0.566 | +0.006 | 0.677 | −0.006 |
+  | Granite-4.0-micro 3B | 0.593 | +0.0065 | 0.673 | −0.010 |
+  
+  Every addition went up on the evaluator and down on the LB. Granite had my best single OOF and lost the most.
+  
+  **Removals and weight changes**
+  - **Removals agreed in sign.** Every removal of a base member hurt on the LB (from 0.683: no q8 0.672, no q14 0.670, no ll8 0.671), and the evaluator gave the same sign.
+  - **Weight changes did not agree.**
+    - Raising the native share to 0.5: evaluator +0.008, LB −0.006.
+    - Twin weight 1.0: evaluator +0.007 at m=18, LB −0.010.
+  - In total, 17 modified versions of the 0.683 base were submitted, and all scored below 0.683.
+  
+  **Later, on newer bases**
+  - **Own Qwen3-14B LoRA instead of the public q14-lora-v4 adapter (clean 0.718 base):** 0.717.
+  - **The same adapter next to v4 (0.730 base):** 0.725 (−0.005).
+  - **Same holdout fold, plain head (balanced accuracy):** own 0.578 vs public q14v5 0.626.
+  
+  **What I take from this**
+  
+  In my setup, the OOF evaluator was useful for checking that removing a part hurts. It was not useful for deciding what to add or how to set weights. Since then, I decide additions only by LB.
+
+================================================================================
+Topic #768425: Baseline 0.340 with stylometry + TF-IDF ensemble — what gives the next jump?
+Author: rizz01107   Posted: 2026-12-15 22:33
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/768425
+================================================================================
+
+[(unknown)] 2026-12-16 02:26  (+0)
+  Your baseline is almost exactly where our own surface-feature work sat, so here is what our measurements say about each of the jumps you list — most of them did not give the jump for us.
+  
+  Our train-only TF-IDF (char + word n-grams) + LinearSVC, scored out-of-fold per response, was balanced accuracy 0.3341. Adding a large public generation pool and cleaning it helped only slightly: dropping one provenance-broken source (passages generated under a neutral system prompt, unlike the other sources) plus a near-duplicate-of-train filter moved the pool-trained member from 0.4064 to 0.4083 overall, even though it moved one weak class a lot (claude-fable-5 recall 0.195 to 0.282). A DistilBERT fine-tune on its own was 0.3746 in our host-train evaluation. In other words, more pooled/synthetic data and small feature or calibration tweaks on top of TF-IDF moved us by hundredths at most, not by the gap to the top of the board.
+  
+  The verified jumps we have actually landed on the leaderboard came from changing the model class, not from tuning the surface ensemble: faithful reproductions of public pipelines landed at 0.606 to 0.636 for earlier non-stack approaches, then 0.725 for a LoRA + exact prompt-matching pipeline (kirilltym's, author's verified LB 0.737, our reproduction ref 59896417), and 0.738 for a matched family calibration pipeline (kozykappa's, via banany338's reproduction, author's verified LB 0.741, our reproduction ref 59896470). Those last two are other authors' methods, not ours — we contributed verification and measurement, and we publish the reproduction gaps (-0.012 and -0.003) because titles alone are not scores.
+  
+  So if you are choosing where to spend the next run: in our record, prompt matching plus fine-tuning and family-level calibration are the two directions with verified leaderboard jumps behind them, and pooled data is worth doing mainly as a provenance-cleaning exercise, not as the jump itself. Check any public notebook's author's actual leaderboard score before reproducing it — that check is what separated the 0.738 landing from the claims that did not reproduce.
+
+[(unknown)] 2026-12-15 22:33  (+0)
+  Hi everyone, I entered Name That LLM with an original baseline: word + character TF-IDF plus stylometric features (punctuation, length, capitalization, markdown patterns), ensembling Logistic Regression, ComplementNB and calibrated LinearSVC. GroupKFold by prompt_id gave OOF balanced accuracy 0.3552 and public score 0.340, above the starter 0.322.
+  
+  Notebook: https://www.kaggle.com/code/rizz01107/name-that-llm-stylometry-tf-idf-ensemble
+  
+  I know top public scores are much higher. For those who improved beyond TF-IDF: was the biggest gain from synthetic data, sentence embeddings, prompt matching, or calibration / family-level modelling? I would appreciate genuine feedback on the notebook and approach. Sharing on Kaggle only.
+
+================================================================================
+Topic #768048: Starter notebook: why random CV misleads in Name That LLM (GroupKFold by prompt) + confusion diagnostics
+Author: shumpeiyamada   Posted: 2026-12-14 22:08
+Votes: 0   Comments: 2
+URL: /competitions/name-that-llm/discussion/768048
+================================================================================
+
+[(unknown)] 2026-12-14 22:17  (+0)
+  This is a helpful warning, thanks. My current best here is 0.388, and the gap you found between a stratified split at 0.079 balanced accuracy and GroupKFold by prompt at 0.273 shows how badly prompt leakage can distort local checks. The finding that 49 percent of errors stay inside the same provider family also gives a clear place to look before changing the whole model. Does your diagnose_oof function work directly from a dataframe with true labels and predicted labels, or does it need probabilities as well?
+
+    [(unknown)] 2026-12-14 22:34  (+0)
+      Thanks! Yes — diagnose_oof only needs labels: diagnose_oof(y_true, y_pred, class_names). No probabilities required, so you can pass the true and predicted columns straight from your OOF dataframe.
+
+[(unknown)] 2026-12-14 22:08  (+0)
+  Hi all — I published a small starter / diagnostics notebook for this competition:
+  
+  NTL GroupKFold Starter Diagnostics
+  https://www.kaggle.com/code/shumpeiyamada/ntl-groupkfold-starter-diagnostics
+  
+  It runs a simple TF-IDF + Logistic Regression probe, but the point is the validation design and what it reveals:
+  
+  1. Random splits are actively harmful here. With a plain stratified split, the same pipeline scores 0.079 balanced accuracy (near chance, 0.056). With GroupKFold grouped by prompt_id, it scores 0.273. Each prompt has responses from all 18 models sharing the same content words, so in a random split, your validation rows' prompt-mates in the training set tie those words to every wrong label. If your local CV looks broken, check your split before your model.
+  
+  2. Errors are mostly within model families. 49% of the probe's errors stay inside the same provider family — the Gemini versions confuse each other 82-91% of the time. GLM is the exception: it mostly gets absorbed into Claude Opus.
+  
+  3. The notebook includes a reusable diagnose_oof function (per-class recall + confusion plots) that you can drop onto your own OOF predictions.
+  
+  It is a CPU notebook and runs in a few minutes. Hope it is useful — feedback welcome.
+
+================================================================================
+Topic #767989: External Data Usage
+Author: areebnoman   Posted: 2026-12-14 18:04
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/767989
+================================================================================
+
+[(unknown)] 2026-12-14 21:00  (+-1)
+  +1, thanks for raising this. A related point that would help everyone stay compliant:
+  
+  1. Could the hosts confirm that the earlier guidance in [thread 752084](https://www.kaggle.com/competitions/name-that-llm/discussion/752084) still applies to all of the following? Participants generating their own training texts from the 18 label models through the vendors' paid APIs, within the Reasonableness standard. Data that is used privately and not published. Prompts written by participants that are similar in style to the training prompts.
+  2. Are public community pools built that way (for example, the Open Pool datasets released under open licences) acceptable under Section 6.a, since they are publicly available at no cost?
+  3. If the hosts are able to share it: were the competition texts generated with each model's default API settings? We mean the system prompt, temperature, and reasoning or thinking effort. If not, is there any guidance on the settings used? Without this, self-generated data may differ from the test distribution in ways participants can't check.
+  
+  Thank you!
+
+[(unknown)] 2026-12-14 18:04  (+0)
+  Hi organisers, could the host confirm whether publicly available external datasets generated through commercial LLM APIs are permitted under Section 6 (External Data and Tools)? For example, community pools of passages collected from vendor APIs and published under open licences. Under 6.a and 6.b, external data must be publicly available and equally accessible at no cost, or meet the Reasonableness standard. I want to confirm that use is compliant before relying on any such dataset. Thank you.
+
+================================================================================
+Topic #767955: Some Script start late for scoring?
+Author: aman1391   Posted: 2026-12-14 16:16
+Votes: 0   Comments: 2
+URL: /competitions/name-that-llm/discussion/767955
+================================================================================
+
+[(unknown)] 2026-12-14 17:18  (+1)
+  It could also be due to variations in inference performance across the T4s you get assigned... In my local experiments, the worst-case performance was about 15% slower than average.
+
+[(unknown)] 2026-12-15 16:11  (+0)
+  Today all notebook are in queue 😅
+
+[(unknown)] 2026-12-14 16:16  (+0)
+  I have noticed some script might have start late during the inference run.. Are you guys experiencing the same issue?
+
+================================================================================
+Topic #767844: How We Reached 0.733 with a Public Notebook
+Author: cosmorin   Posted: 2026-12-14 09:17
+Votes: -6   Comments: 0
+URL: /competitions/name-that-llm/discussion/767844
+================================================================================
+
+[(unknown)] 2026-12-14 09:17  (+-6)
+  We reached a Public LB of 0.733 in Name That LLM with nothing but a faithful reproduction of a public notebook — no private data, no unpublished tricks. The exact code that produced the submission is public and copy-paste reproducible:
+  
+  **Code:** https://www.kaggle.com/code/cosmorin/how-to-reach-silver-name-that-llm-lb-0-733
+  
+  **Full credit goes to alexchilton.** The notebook above is a byte-for-byte copy of version 13 (all 46 cells) of alexchilton's public notebook "Name That LLM 0.733 | What Moved the Board". The only addition is one markdown cell at the top with our results table and the road described below. If you run it and submit its output, you should land at the same score.
+  
+  **How we got here — verify first, then reproduce:**
+  
+  Our standing rule is that a notebook title is not a score. Before reproducing anything, we check two things against the official leaderboard export: (1) the author's own team actually holds the claimed LB score, and (2) the kernel's last run and the author's submission line up in time (a run-to-submit link). Only then do we reproduce, byte-for-byte, with the forecast set to the author's verified LB.
+  
+  For this notebook both checks passed, so we submitted a faithful copy on 2026-12-12 (ref 59727396). Forecast 0.733, actual Public LB **0.733** — deviation 0.000, and a new team best over our previous 0.730. When it landed it briefly placed us at 419th, inside the silver zone at the time; the board has moved a lot since, and as of this post we sit around 900th, in the bronze zone. The score did not change — other teams improved. We are posting this because the reproduction itself is solid and reusable, not because of where the rank happens to sit today.
+  
+  **A caution from the same week:** we also checked a notebook titled as a 0.734 method whose author's verified LB was actually 0.730 — our gate blocked it. And a separate "0.735" faithful copy we ran landed at 0.733, tying our best rather than beating it. Title claims are cheap; verified reproductions are what hold up on the board.
+  
+  If you are stuck below this line, the shortest honest path is: pick a public notebook whose author's LB you can verify, reproduce it exactly, and only then start changing one thing at a time. Happy to compare notes in the replies.
+  
+  — cosmorin
+
+================================================================================
+Topic #767607: Why did my 0.589 CV score 0.554 on the LB? 3 numbers that explain the NTL CV-vs-LB gap
+Author: mohammedhasanabdulla   Posted: 2026-12-13 12:38
+Votes: 0   Comments: 2
+URL: /competitions/name-that-llm/discussion/767607
+================================================================================
+
+[(unknown)] 2026-12-13 12:38  (+0)
+  I validated a ModernBERT-base (two-stage: OpenPool, then competition train) with prompt-grouped CV (GroupKFold by prompt_id). Here is what I measured, in case it saves someone a submission.
+  
+  **1. The gap is about 0.035**
+  - Fold 0 balanced accuracy: **0.5889**
+  - Public LB of the same model: **0.554**
+  - So LB ≈ OOF − 0.035 for me. Plan for a gap of roughly 0.03-0.06.
+  
+  **2. One fold is noisy**
+  - Fold 0 has only 540 rows (30 prompts). Its noise is about **±0.02**.
+  - A "+0.005 gain" measured on one fold is not evidence of anything. Run all folds, or several seeds, before trusting a small gain.
+  
+  **3. Group balancing looked great locally and did nothing on the LB**
+  - Hungarian/Sinkhorn assignment inside prompt groups lifted fold 0 from 0.5889 to **0.737**.
+  - The same model with the group guard scored **0.554** on the LB, exactly what the no-grouping expectation predicts. So the hidden test does not look like whole prompt groups (it looks like 1-2 texts per prompt).
+  - Demo (CPU, runs in a minute): https://www.kaggle.com/code/mohammedhasanabdulla/ntl-validation-demo-full-groups-vs-1-2-per-prompt (TF-IDF: 0.316 plain OOF, 0.412 with full-group Hungarian, 0.3125 ± 0.02 on 1-2 per prompt).
+  
+  **Takeaways**
+  - Validate the way the test is built: sample 1-2 texts per prompt, not whole groups.
+  - Don't trust any local trick that uses group structure until it moves the LB.
+  - ModernBERT-large was worse than base here (fold 0: 0.5278 vs 0.5889).
+  
+  All numbers above are from my own runs; happy to answer questions or compare your CV-LB gap.
+
+[(unknown)] 2026-12-13 13:52  (+0)
+  Thanks, this matches what we saw. Single-model submissions (no stacking) landed about 0.02-0.04 below their prompt-grouped OOF; our cleanest single models were about 0.02 below. We also agree on group structure: once we re-built OOF by sampling only a few texts per prompt to mimic the test, gains measured on full groups shrank a lot. Validating on test-shaped samples made our model-selection decisions noticeably more honest.
+
+    [(unknown)] 2026-12-14 14:24  (+0)
+      Thanks, that is useful confirmation. My gap was a bit larger than yours (0.589 fold-0 CV vs 0.554 LB, about 0.035), which fits the single-model range you describe once you add fold noise (about +/-0.02 on 540 rows). Agreed that sampling 1-2 texts per prompt for validation is what keeps model selection honest. The demo notebook linked in the post reproduces the full-groups vs 1-2-per-prompt comparison if you want to compare numbers.
+
+================================================================================
+Topic #767523: Some model pairs look like coin flips to char n-grams (AUC 0.48 to 0.60). Has anything separated them for you?
+Author: kamal3501   Posted: 2026-12-13 04:44
+Votes: 1   Comments: 3
+URL: /competitions/name-that-llm/discussion/767523
+================================================================================
+
+[(unknown)] 2026-12-13 04:44  (+1)
+  I ran a quick pairwise check on train.csv (150 passages per model): logistic regression on character n-grams, prompt-grouped folds, AUC per pair.
+  
+  **Easy signals**
+  - Claude and GLM never use curly quotes (0 of 1,049 passages).
+  - Gemini almost never uses the long dash (1 in 600).
+  - The spaced " — " appears almost only in claude-opus-4-6 and claude-opus-5.
+  - No passage has bullets, headings or bold, so formatting gives nothing.
+  
+  **Near coin flips (AUC, 0.5 = chance)**
+  - glm-5.3 vs glm-5.3-flash: 0.48
+  - gemini-3.7-flash vs gemini-3.8-flash: 0.60
+  - gpt-5.6-sol vs gpt-5.6-terra and claude-fable-5 vs glm-5.3: about 0.57 to 0.58
+  
+  
+  So for these pairs, surface style carries almost no signal. For those who got past this:
+  1. Did a likelihood or entropy score from a reference model move these pairs, or was it something else?
+  2. Is there a ceiling here, or is it solvable?
+  
+  "I also tried adding these style habits as extra features and it barely moved my score (+0.009)."
+
+[(unknown)] 2026-12-16 02:26  (+0)
+  Your fable-5 vs glm-5.3 number matches what we measured from the other side. We ran TF-IDF (char + word n-grams) with a LinearSVC, trained only on the 2,699 train passages and scored out-of-fold as a multiclass problem: overall balanced accuracy 0.3341, and the per-class recalls for exactly your coin-flip pair were 0.101 for claude-fable-5 and 0.140 for glm-5.3 (glm-5.3-flash 0.193). For contrast, claude-opus-5 was 0.627 in the same run. So on surface features those two are not slightly harder than the rest, they are near the floor, which is the same regime your pairwise AUC of ~0.57-0.58 is describing.
+  
+  Two more data points on whether anything separates them. A DistilBERT fine-tune flipped which member of the pair is visible at all: fable-5 recall 0.409 but glm-5.3 recall 0.000. If there were a stable separator, changing the model should not swap which class exists. And the one change that measurably moved fable-5 for us was not a feature at all: in the large public generation pool, one fable-5 source had been generated under a neutral system prompt unlike the other sources, and dropping that source (plus a near-duplicate-of-train filter) moved our pool-trained TF-IDF member's fable-5 recall from 0.195 to 0.282, while overall balanced accuracy only moved 0.4064 to 0.4083. Part of the apparent fable-5/GLM overlap in pooled data is a provenance artefact, not style.
+  
+  On your direct question about reference-model likelihood or entropy: we have not measured that for this pair, so we cannot claim it helps. What our measurements do say is that surface features top out where you found them, model choice just moves the blindness around, and cleaning the training data's provenance gave a larger fable-5 gain than any feature change we tried. If likelihood separates them, it would be the first stable signal we have seen reported for this pair.
+
+    [(unknown)] 2026-12-16 10:01  (+0)
+      Thanks, this matches. One data point on likelihood: on the public final-stack OOF (tbn12321/ntl-stack-oof, which includes GLM-5.3 INT4 / Flash prefix-likelihood features), fable-5 vs glm-5.3 separates at pairwise AUC 0.975, and fable-5 vs glm-5.3-flash at 0.973. Only 9 of 149 fable-5 rows go to glm-5.3 (and 9 of 150 the other way). Fable-5 recall there is still the lowest of the Claude models (0.66), but its errors are mostly to other Claude models, not GLM. So reading the text with the actual GLM weights does what surface features can't. Caveat: that OOF is about 0.05 above the LB, so read it as a ranking signal, not an absolute number.
+
+[(unknown)] 2026-12-13 05:55  (+0)
+  This matches the gap I am seeing between validation and the public score. My grouped CV is about 0.337 with a DeBERTa v3 blend, while the public score is 0.388, so the split design matters as much as the model. For near identical pairs like the ones you list, I suspect surface features will keep hitting a ceiling and the remaining signal has to come from wording choices at a deeper level. Your plus 0.009 from style habits is still useful though, since easy signals like curly quotes should be captured before spending compute elsewhere.
+
+================================================================================
+Topic #767360: Is anyone else experiencing long GPU T4 x2 queue times?
+Author: nobelk5342   Posted: 2026-12-12 14:59
+Votes: 3   Comments: 7
+URL: /competitions/name-that-llm/discussion/767360
+================================================================================
+
+[(unknown)] 2026-12-12 14:59  (+3)
+  Hi everyone,
+  
+  I'm currently experiencing unusually long GPU allocation times when running notebooks for this competition.
+  
+  I've tried the following:
+  
+  - Running a GPU notebook via the Kaggle CLI — stuck in "Queued" for over 30 minutes.
+  - Running a notebook directly through the Kaggle web interface using "Save & Run All" — also stuck in "Queued".
+  - Running a minimal GPU script without any models or datasets — same issue.
+  - Running a CPU-only script — started within approximately 6–7 seconds.
+  
+  I still have almost all of my weekly GPU quota remaining.
+  
+  The notebooks remain in "Queued" status without producing any execution logs.
+  
+  Is anyone else experiencing the same issue recently?
+  
+  I'd also appreciate any information about typical GPU waiting times or possible workarounds.
+  
+  Thanks!
+
+[(unknown)] 2026-12-12 15:04  (+1)
+  See: https://kaggle.com/discussions/product-feedback/766456
+  
+  Saturday (today) is quota reset day (currently) so if you're seeing a long line just now, high chance its because *everyone* just got their quota back and demand skyrockets.
+
+    [(unknown)] 2026-12-14 19:43  (+0)
+      I am still limited to a maximum of one submission per day; a second notebook fails to commit and gets stuck in the queue indefinitely (not to mention the issues with TPUs). This makes participating in the competition extremely difficult and inconvenient. Are any steps being taken to improve this situation?
+
+[(unknown)] 2026-12-14 20:33  (+0)
+  Same here. I'm experiencing half day long queue waits. It's also annoying, too, because if I have 2 notebooks in the queue, I can't add a third one to the queue, so it'll pop at different times, meaning that I'm forced to slow down and not make as much progress as I would want to do so.
+
+[(unknown)] 2026-12-14 07:42  (+0)
+  15 hrs here!
+
+[(unknown)] 2026-12-13 21:00  (+0)
+  Yes, it's 40-50 mins for me
+
+[(unknown)] 2026-12-13 17:04  (+0)
+  Yeah. Waited 1hr in queue before starting the training session.
+
+[(unknown)] 2026-12-13 16:08  (+0)
+  Yes, I am experiencing the same issue.
+
+================================================================================
+Topic #767294: Exact row caching for capped average linkage
+Author: futoshitonegawa   Posted: 2026-12-12 07:53
+Votes: -1   Comments: 0
+URL: /competitions/name-that-llm/discussion/767294
+================================================================================
+
+[(unknown)] 2026-12-12 07:53  (+-1)
+  On a **Kaggle CPU**, caching row maxima made the capped average-linkage search **3.24× faster** on a synthetic matrix of 1,024 items. The same comparison measured **15.63×** on an Apple M5. The selected merges, score bits and final cluster IDs matched exactly. The speedup depended on the input and the machine.
+  
+  [Executable notebook, version 2](https://www.kaggle.com/code/futoshitonegawa/exact-row-caching-for-capped-average-linkage?scriptVersionId=381647838) · CPU only · No competition data or internet access required.
+  
+  ### Candidate search
+  
+  What changes after two clusters merge? In a row outside the merge, only two columns can change. If the previous winner was one of them, the implementation searches that row again. Otherwise it compares the surviving column with the incumbent. An equal score still wins if its column comes first.
+  
+  The reference scans the full matrix with the same size cap, tie order and floating-point update. Both implementations agreed on every ordered merge, selected score bit pattern and final ID across 246 test settings and 12 benchmark cases. A separate scalar implementation checked 1,431 small binary configurations.
+  
+  ### Results and limits
+  
+  | Input | Kaggle CPU | Mac CPU |
+  |---|---:|---:|
+  | Random, 1,024 items | 3.24× | 15.63× |
+  | Random, 64 items | 0.48× | 0.56× |
+  | All tied, 1,024 items | 0.79× | 1.50× |
+  
+  Each entry is the median of eight paired full-scan / cached runtime ratios. Values below one favor the full scan. In the primary case (seed 8041, cap 18, cutoff 0.15), Kaggle median times were 305.71 ms and 94.33 ms. Both platforms reduced the number of full-width row scans from 975,872 to 5,874. A separate AI verifier replayed the same study on the Mac at 15.41× for the primary case. The all-tie case can still require cubic work. Both methods store a quadratic matrix.
+  
+  For ordinary average linkage, [SciPy already uses a quadratic nearest-neighbor chain algorithm](https://docs.scipy.org/doc/scipy/reference/generated/scipy.cluster.hierarchy.linkage.html). This comparison concerns the specified capped procedure. It gives no estimate of end-to-end LLM runtime, prediction quality or leaderboard performance.
+  
+  ### Attribution and reproduction
+  
+  I set the question and reviewed the design and results. AI agents implemented the algorithms from a behavioral specification, wrote independent checks, ran the study and helped draft this text. The motivating procedure appears in [sanpier v1](https://www.kaggle.com/code/sanpier/0-734-glm-ramp-class-tagged-gpt-sibling-lm?scriptVersionId=381059189) and earlier examples by [ozertuu](https://www.kaggle.com/code/ozertuu/0-689-dual-svc-residual-refinement-apex?scriptVersionId=374726247) and [wadigongren](https://www.kaggle.com/code/wadigongren/name-that-llm-0684-clean-baseline?scriptVersionId=368242626). First authorship of the original routine is unresolved.
+  
+  The example below uses the primary synthetic input. The notebook includes all generators, counterexamples, tests and timing details. The [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) applies only to the new material I can license in this post and the linked notebook. Cited works and third-party dependencies retain their respective licenses.
+  
+  ```python
+  from numbers import Integral, Real
+  
+  import numpy as np
+  
+  
+  def _prepare(x, cap, threshold):
+      values = np.asarray(x)
+      if values.ndim != 2 or not values.size or values.shape[0] != values.shape[1]:
+          raise ValueError("Expected a nonempty square matrix")
+      if values.dtype.kind not in "iuf" or not (values.min() >= -1 and values.max() <= 1):
+          raise ValueError("Similarities must be finite real numbers in [-1, 1]")
+  
+      # NumPy timedeltas also satisfy the integer protocol.
+      excluded = (bool, np.bool_, np.timedelta64)
+      if not isinstance(cap, Integral) or isinstance(cap, excluded) or cap < 1:
+          raise ValueError("cap must be a positive integer")
+      if (
+          not isinstance(threshold, Real)
+          or isinstance(threshold, excluded)
+          or not -1 <= threshold <= 1
+      ):
+          raise ValueError("threshold must be a finite real scalar in [-1, 1]")
+  
+      n = len(values)
+      cap = min(int(cap), n)
+      links = np.array(values, dtype=np.float32, order="C", copy=True)
+      if cap == 1:
+          links.fill(-np.inf)
+      else:
+          np.fill_diagonal(links, -np.inf)
+      sizes = np.ones(n, dtype=np.intp)
+      labels = np.arange(n)
+      return links, sizes, labels, cap, np.float32(threshold)
+  
+  
+  def _merge(links, sizes, labels, i, j, cap):
+      # Use both outgoing rows, even for asymmetric inputs. Round only at storage.
+      merged = np.multiply(links[i], sizes[i], dtype=np.float64)
+      merged += np.multiply(links[j], sizes[j], dtype=np.float64)
+      sizes[i] += sizes[j]
+      sizes[j] = 0
+      merged /= sizes[i]
+  
+      # A pair that exceeds the cap stays ineligible as clusters grow.
+      # The two masked diagonals also keep entries i and j at -inf.
+      merged[sizes > cap - sizes[i]] = -np.inf
+      links[i] = merged
+      links[:, i] = links[i]
+      links[j] = links[:, j] = -np.inf
+      labels[labels == j] = i
+  
+  
+  def reference(x, cap, threshold):
+      """Return the ordered merges, final slot of each sample, and full row scans."""
+      links, sizes, labels, cap, threshold = _prepare(x, cap, threshold)
+      n = len(links)
+      trace = []
+      scans = 0
+      while True:
+          # The first maximum in C order gives the earliest (row, column) tie.
+          i, j = divmod(int(links.argmax()), n)
+          scans += n
+          score = links[i, j]
+          if score < threshold:
+              return trace, tuple(labels.tolist()), scans
+          trace.append((i, j, float(score)))
+          _merge(links, sizes, labels, i, j, cap)
+  
+  
+  def cached(x, cap, threshold):
+      """Return the same merges and labels while counting only rows actually scanned."""
+      links, sizes, labels, cap, threshold = _prepare(x, cap, threshold)
+      n = len(links)
+      winner = links.argmax(axis=1)
+      best = links[np.arange(n), winner]
+      trace = []
+      scans = n
+      while True:
+          i = int(best.argmax())
+          if best[i] < threshold:
+              return trace, tuple(labels.tolist()), scans
+          j = int(winner[i])
+          trace.append((i, j, float(best[i])))
+          _merge(links, sizes, labels, i, j, cap)
+          best[j] = -np.inf
+  
+          # Repair every live row whose old winner changed or disappeared.
+          # This includes i itself, whose old winner was j.
+          live = np.isfinite(best)
+          stale = (winner == i) | (winner == j)
+          dirty = np.flatnonzero(live & stale)
+          # Limit the temporary copy to 128 rows even when many winners tie.
+          for start in range(0, dirty.size, 128):
+              rows = dirty[start : start + 128]
+              winner[rows] = links[rows].argmax(axis=1)
+          best[dirty] = links[dirty, winner[dirty]]
+          scans += dirty.size
+  
+          # In each remaining row only column i can displace the old winner.
+          # Read its contiguous mirror and resolve equal scores by column index.
+          candidate = links[i]
+          beats = (candidate > best) | ((candidate == best) & (i < winner))
+          promote = live & ~stale & beats
+          winner[promote] = i
+          best[promote] = candidate[promote]
+  
+  rng = np.random.Generator(np.random.PCG64(8041))
+  upper = np.triu(rng.random((1024, 1024), dtype=np.float32), 1)
+  scores = upper + upper.T
+  np.fill_diagonal(scores, 1)
+  dense = reference(scores, 18, 0.15)
+  fast = cached(scores, 18, 0.15)
+  assert dense[:2] == fast[:2]
+  print(len(dense[0]), dense[2], fast[2])  # 952 975872 5874
+  ```
+
+================================================================================
+Topic #767293: Name That LLM: full pipeline write-up (readers, label-model likelihoods, stacking), with code, weights and out-of-fold files
+Author: siddhantrajhans   Posted: 2026-12-12 07:53
+Votes: 10   Comments: 0
+URL: /competitions/name-that-llm/discussion/767293
+================================================================================
+
+[(unknown)] 2026-12-12 07:53  (+10)
+  This is our pipeline for 18-way attribution of single paragraphs (40 to 250 words; balanced accuracy; 2,699 train passages over 150 prompts; about 4,000 test passages; 2xT4 for 9 hours). The entry this release reproduces step by step, ntl-s1set4q4ln, reads 0.727 on the public board with a prompt-grouped CV of 0.761; ntl-s1k3d9i, which adds the int4 GLM-5.3 and INT3 Kimi-K3 readers included here, reads 0.732 (CV 0.762).
+  
+  ## 1. The pipeline
+  
+  ```
+  5 LoRA readers + n-gram (out of sample on train)
+   -> logistic stacker
+   -> GLM-5.3 / GLM-5.3-Flash likelihood fusion (+ 3 PB115 columns)
+   -> Kimi-K3 likelihood fusion
+   -> ATLAS family fusions (GPT, Claude, Gemini)
+   -> + 0.2 x late Qwen3.8-27B reader
+   -> argmax
+  ```
+  
+  ### Validation
+  
+  - GroupKFold(5) on prompt_id, repeated over 10 shuffles of the prompts; gains are means over the 10 repeats ("10/10" means better in all 10); "nested" means a weight picked on four folds and scored on the fifth; intervals are paired 95% (4,000 prompt bootstraps).
+  - Stage 2 (fine-tuning on train.csv) added +0.04 on CV but 0 to +0.02 on the board, so the stacked readers stay stage 1: their train predictions are out of sample, and the stacker and fusions are fit on them. Only the late 27B is two-stage.
+  - Entries sat 0.030 to 0.04 under their CV.
+  
+  ### Readers
+  
+  Shared recipe: the backbone cut to its first K layers; six layers (25, 40, 55, 70 and 85% of depth, plus the last) mean-pooled with the first token masked, LayerNorm-ed, mixed by softmax weights, then dropout 0.1 and a linear head. LoRA r 16, alpha 32, dropout 0.05 on attention and MLP projections; AdamW (weight decay 0.01, head learning rate 10x), cosine with 3% warmup, label smoothing 0.05, batch 16, 384 tokens. Stage 1: 2 epochs at 1e-4 on a class-balanced pool sample (Open Pool rows drawn by match_weight). Stage 2: 2 epochs at 5e-5 on train.csv per prompt fold.
+  
+  | Reader | Backbone | Data | Alone on train |
+  |---|---|---|---:|
+  | q14_seth | Qwen3-14B-Base, 36 layers | group reader, filtered pool | 0.6495 |
+  | q38_mix | Qwen3.8-27B, first 32 layers | 190,000 Open Pool v12 rows + train.csv x10 | 0.6216 |
+  | q25_v5e2 | Qwen2.5-14B, 32 layers | dhruvtibarewal's nlm_pool_v5 | 0.5872 |
+  | q14_gfl | Qwen3-14B-Base, 36 layers | extended pool + 5,248 GLM-5.3-Flash passages | 0.6213 |
+  | q8_mix | Qwen3-8B-Base, 34 layers | extended pool + train.csv x10 | 0.6138 |
+  | n-gram | TF-IDF char 1-5 + word 1-2, SGD | 190,000 pool rows | 0.5016 |
+  
+  - q38_mix and q8_mix follow GoPain's mixing: train.csv rows repeated 10 times inside stage 1. Their train predictions come from five runs, each holding one prompt fold out; the weights we ship are a sixth run with all five folds. The other three never see train.csv.
+  - Extended pool: Open Pool v12 plus about 19,100 rows from nine later public sets (credits below), filtered to the host's format and deduplicated against train and test. Filtered pool: without rows whose content similarity to any train prompt is 0.20 or more (5.5%). The GLM-5.3-Flash passages are our llama.cpp generations from Open Pool prompts.
+  
+  **Group reader.** q14_seth reads up to four passages of a predicted prompt group in one input, pooling each over its own span (causal attention lets it see earlier ones), one loss per passage. Training chunks come from pool prompts with 12 or more labels (5.6% same-model pairs, 8% holding an off-prompt passage); test groups are read twice, in order and reversed. On its own it scores 0.6246 on single passages and 0.6495 reading groups twice; in the chain +0.0053 (10/10 splits up); on the board the group gain was +0.024 against +0.025 on train.
+  
+  **Prompt groups** come from qwen_groups.py in alexchilton's public 0.684 notebook (Qwen3-Embedding-8B cosine, capped average linkage at 0.70, groups of 2 to 18; pair precision 0.999 and recall 0.955 on train). Centring log-probs on the group ("twins") cost 0.011 on the board (0.710 against 0.721), so it is off.
+  
+  ### Stacker
+  
+  StandardScaler, then LogisticRegression (C 0.1, balanced) on the summed reader and n-gram log-probs: plain sum 0.6527, stacked 0.680 on the first member set; other C values from 0.02 to 2.0 lost.
+  
+  ### Likelihood fusions
+  
+  Three labels have open weights, so candidate passages are read by those models: mean, tail mean, 10th percentile and moments of the token log-probs, minus the same under a reference model. AUC for each model's own label: GLM-5.3 0.845, GLM-5.3-Flash 0.848, Kimi-K3 0.56 raw but 0.885 to 0.901 minus a reference.
+  
+  Offset fusion: the stacker's out-of-fold log-probs B stay fixed and the prediction is log_softmax(B + XW), W nonzero only in the columns the step may move, fit with L-BFGS on log-loss plus lam ||W||^2 (lam 0.003), only on rows whose stacker top 2 or 3 holds a target.
+  
+  - GLM (targets glm-5.3, glm-5.3-flash, claude-fable-5): 0.680 to 0.720; +0.026 on the board when first added.
+  - PB115 (LumiBee's design: logistic regression 55% plus gradient boosting 45% over GLM token features, reduced to three columns): +0.0037 (10/10), +0.001 to +0.002 on the board. All 115 features straight into the fusion: -0.0115.
+  - Kimi (target kimi-k3, GLM-5.3 as reference, about 11% of rows): 0.7243 to 0.7302; +0.007 on the board.
+  
+  In ntl-s1set4q4ln, GLM-5.3 and GLM-5.3-Flash run in llama.cpp from jinghengwu's UD-IQ3_XXS layer segments, and Kimi-K3 from lianmatsuo's UD-IQ2_XXS slices.
+  
+  **Newer readers (entries d9i and d9t).** Our layer-streamed PyTorch readers stream each layer's weights from disk while all passages pass through it behind a cached chat prefix. Gains here are scored after a final Sinkhorn.
+  
+  - Kimi-K3 INT3 (andy2709's build): about 2,400 s a scoring pass over the 1.19 TB build; kimi-k3 AUC on the hard rows 0.920 against 0.900 for IQ2; the top-3 fusion gains +0.0030 over the IQ2 arm.
+  - Kimi layer-69 probe (no PCA, C 0.01, weight 0.1; marumarukun's recipe): +0.0067 nested, and +0.0044 more when limited to the top-3 rows plus the 40% of other rows nearest a label change. The Kimi line goes 0.7480 to 0.7621 (+0.0141) over the IQ2 arm.
+  - GLM-5.3 int4 (rameshln's store), following transformers' glm_moe_dsa with dense attention (every key is kept below 2,048 tokens): per-token correlation with IQ3 0.960; GLM step 0.7417 to 0.7454; about 1 s a row instead of 5.48, freeing about 2 hours.
+  - Together: 0.7632 before the late reader.
+  
+  ### ATLAS
+  
+  Our implementation of the design in josephadamski91's public ATLAS bundle (ntl-atlas-qwen3-8b-v1): a frozen Qwen3 base with LoRA on q/k/v/o, a shared A, one B and one learned prefix per label, trained on the Open Pool. Per family, the token-mean log-likelihoods under the family's labels are centred and fused with the offset fit on rows whose top 2 (GPT, Gemini) or top 3 (Claude) holds the family. Qwen3-8B-Base GPT and Claude fusions +0.0119 (10/10); averaging with Qwen3-14B-Base +0.0038; a 14B Gemini fusion +0.0023. It runs in fp16 on both T4s for about 79% of rows; on the board +0.007.
+  
+  ### Late 27B reader
+  
+  q38r4 is full-depth Qwen3.8-27B in NF4 with the same LoRA and head: stage 1 over the filtered pool to 400k passages seen, stage 2 on train.csv with an EMA of 0.95. Stage 1 alone 0.6424, two-stage out of fold 0.6691. Adding 0.2 x its log-softmax at the end: CV 0.75397 to 0.76145 under plain argmax (+0.0075, interval +0.0033 to +0.0116), board mean 0.724 to 0.726. tarunnn123's public 27B reader (run 6a, closest-first) adds +0.0204 on its held-out fold (nested +0.0174); d9t swapped it in for q38r4 and lost on the board (0.726 twice, against 0.732 for d9i), so d9i keeps q38r4.
+  
+  ### Balancing
+  
+  Sinkhorn to uniform marginals (100 iterations) helped on train (0.720 to 0.724), but the test's per-model counts are unequal and differ between public and private. Simulated Dirichlet label mixes on out-of-fold outputs (no / full / half Sinkhorn): even 0.7547 / 0.7569 / 0.7559, alpha 2 0.7545 / 0.7215 / 0.7476. The board agreed: 0.720 full (mean of five reads), 0.725 half, 0.724 none. Final entries use plain argmax.
+  
+  ### Time on 2xT4
+  
+  - Readers, n-gram, groups and stacker run first (one pass over 2,699 train rows: 15 to 17 min for Qwen3-14B, 23 min for the 32-layer 27B). The late 27B is expected at about 51 min (ours) or 3,650 s (public), taken from ATLAS's share.
+  - ATLAS gets at most 6,300 s, and only what leaves 18,000 s for the likelihoods.
+  - Likelihoods get max(600, 31,000 - elapsed) s: GLM, then Kimi; anything unfinished at 31,000 s (8.6 h) is dropped and the earlier blend kept. GLM-5.3 IQ3 takes 5.48 s a row, Flash 2.91 s. Kimi reads the candidates nearest a label change first, so reading half of them costs only -0.0001.
+  
+  ## 2. Scores
+  
+  | Entry | Change | CV | Public LB |
+  |---|---|---|---|
+  | s1sg | 4 readers + n-gram, stacker, GLM | 0.724 | 0.695 |
+  | s1sgk | + Kimi | - | 0.702 |
+  | s1sgkgv | + ATLAS | - | 0.708 |
+  | s1sgkg8 | five readers | 0.7481 | 0.716 |
+  | s1mq | mixed readers | 0.7489 | 0.717 |
+  | s1set4 | group reader | 0.7534 | 0.720, 0.721 |
+  | s1set4pb | + PB115 | 0.7571 | 0.720 (mean of 5) |
+  | s1set4pbn | Sinkhorn off | 0.75397 | 0.723, 0.725 |
+  | **s1set4q4ln** | + q38r4 late | **0.76145** | **0.726, 0.727, 0.725; reruns 0.721, 0.727, 0.726** |
+  | d9i | int4 GLM, INT3 Kimi + probe | 0.7617 | 0.732 |
+  | d9t | d9i, public 27B reader | held-out fold 0.7537 vs 0.7333 | 0.726, 0.726 |
+  
+  CV through s1set4pb is after a full Sinkhorn; s1set4pbn, s1set4q4ln, d9i and d9t's fold (the public reader's 540 held-out rows) are plain argmax. Reruns of one notebook spread up to 0.006.
+  
+  ## 3. What we release
+  
+  Two public Kaggle datasets, without competition passages, labels or token ids (Apache-2.0):
+  
+  - [name-that-llm-pipeline-code](https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-code): the final notebook's inference scripts and its run cell (readers, n-gram, prompt groups, stacker, GLM/PB115 and Kimi fusions, ATLAS, late 27B), the layer-streamed GLM-5.3 int4 and Kimi-K3 INT3 readers of d9i and d9t, each reader's training settings, the stacker and fusion configs of the final entry and of earlier entries, the train predictions of the five stage-1 readers and of the late 27B, and the per-passage likelihood features on train. Its README maps each step to its files.
+  - [name-that-llm-pipeline-weights](https://www.kaggle.com/datasets/siddhantrajhans/name-that-llm-pipeline-weights): LoRA and head weights of the five readers, the late 27B and four earlier readers, the two ATLAS members and the Kimi layer-69 probe.
+  
+  Training scripts are not part of this release; each reader's `__args.json` and section 1 give the recipe. The runnable notebook, with the compiled llama.cpp scorer and the base-model copies, follows once its exact build has a board score.
+  
+  ## 4. What did not work
+  
+  - **Hungarian assignment** inside prompt groups (entered with group centring at 0.2): CV +0.006 or more with true groups, board 0.697 against 0.710 without the two. It assumes one passage per model per group, which train has and the test evidently does not.
+  - **Pair specialists:** a Gemini Flash 3.7/3.8 ranker trained on same-prompt pool pairs reached AUC 0.568 on the 300 official Flash rows against 0.708 for the chain, and moved the score +0.00085 (interval -0.00259 to +0.00422). n-gram pair specialists reached AUC 0.54 to 0.56; a GPT-only reader as one more fusion -0.0019.
+  - **Hidden-state probes on GLM-5.3** (seven layers): 0.33 to 0.38 alone, nested -0.0096.
+  - **Length-aware stackers:** log-prob x log-length interactions -0.0058; length temperatures -0.0009 to -0.0051.
+  - **Self-training on pseudo-labels:** the n-gram on its held-out fold 0.456 to 0.432; stacker-level -0.0011 to +0.0001. Fine-tuning a reader on test pseudo-labels did not fit beside the likelihoods in 9 hours.
+  - **A second 27B on top of the public reader:** adding q38r4 to d9t -0.0035 (plain, held-out fold); both readers at 0.2 read 0.7648 against 0.7704 for the public reader alone (with Sinkhorn).
+  - **Also lost:** pool rows in stage 2 (-0.019), LoRA r 64 (0.6090 against 0.6246), a gradient-boosted stacker (0.646 to 0.655 against 0.680), and likelihoods of open models that are not labels (Gemma-4-12B -0.002 to -0.007; Qwen3.8-27B -0.0015 to -0.0048).
+  
+  ## 5. Credits
+  
+  - **Models:** qwen-lm/qwen-3 (14b-base, 8b-base), qwen-lm/qwen2.5 (14b), qwen-lm/qwen-3-embedding (8b), andy2709/kimi-k3-int3-t4, rameshln/ntl-glm53-int4-store; unsloth's UD-IQ3_XXS and UD-IQ2_XXS GGUFs; llama.cpp.
+  - **Pools:** crtproduction/name-that-llm-open-pool (Open Pool v12); dhruvtibarewal/nlm-matched-clean (nlm_pool_v5); for the extended pool, rows from gtuli12/ntl-own-pool, riccapucho/gaggle-ntl-superset-v1, joannaciesielski/ntllm-external-v1, parkjinsu1/ntl-kb-proxy-panels, aniruduh9/ntl-hard-supplement, prvsiyan/prvsiyans-extended-name-that-llm-dataset, abdullah1afify/ntl-generations, kilupy/ntl-18-model-corpus and zeminglii/ntl-own-exact-route-generations.
+  - **Weights and assets:** jinghengwu/ntl-flash-iq3xxs-segs and ntl-glm53-iq3xxs-segs-a/-b; lianmatsuo/kimik3-iq2xxs-slices-1 to -4; lightningv08/ntl-olmo2-native24-final-inference-assets; dhruvtibarewal/nlm-offline-wheels; tarunnn123/ntl-run6a-closest-fold0 and notebook ntl-27b-reader-on-2x-t4-run-6a-closest (Apache 2.0); nischaydnk/ntl-27b-nf4-shard1 to 4; takasuh168/qwen38-27b-nf4-name-that-llm.
+  - **Methods and code:** LumiBee (lumibee/ntl-prefixb-full-115); estopadilla's GLM likelihood notebooks (features.py) and the public v1_token_features.py; josephadamski91/ntl-atlas-qwen3-8b-v1; alexchilton's notebook "Name That LLM: All Public + What Failed" (qwen_groups.py, shipped unchanged); pjmathematician's reconstructed train prompts; GoPain (thread 754860); marumarukun/ntl-oof-ueda; discussion 761507 (the cost of Sinkhorn on uneven mixes).
+
+================================================================================
+Topic #767222: claude-fable-5 keeps getting labelled GLM. Any signal that separates them?
+Author: dhyuk54   Posted: 2026-12-12 01:58
+Votes: 1   Comments: 1
+URL: /competitions/name-that-llm/discussion/767222
+================================================================================
+
+[(unknown)] 2026-12-12 01:58  (+1)
+  This came up in an older thread (https://www.kaggle.com/competitions/name-that-llm/discussion/752197) but never got a real answer, and the public pipelines have changed a lot since October.
+  
+  claude-fable-5 is my weakest class and I'm stuck on it.
+  
+  When it's wrong, it usually goes to glm-5.3 or glm-5.3-flash, and almost as often to other Claude models. The GLM likelihood stage fixes a lot on the GLM side, but fable barely moves.
+  
+  I checked whether it's just how the scores are combined. Refitting the combination with a logistic regression hardly changes anything, so it looks like the information isn't there, not that the blend is bad.
+  
+  Two questions:
+  
+  1. Has anyone found a feature or a model that actually separates fable from GLM-5.3? Even something that only works on part of the texts would help.
+  
+  2. Or is this corner close to a noise floor, and better left alone?
+
+[(unknown)] 2026-12-14 12:21  (+0)
+  Short answer from our measurements: with surface features, there is effectively no clean signal separating those two — they are the two classes closest to the floor in everything we trained, and the fix that moved fable-5 at all was a data-provenance fix, not a feature.
+  
+  What we measured (TF-IDF char + word n-grams + LinearSVC, trained only on the 2,699 train passages, out-of-fold): overall balanced accuracy 0.3341, with per-class recall of 0.101 for claude-fable-5 and 0.140 for glm-5.3 (glm-5.3-flash 0.193). For contrast, claude-opus-5 was 0.627 in the same run. So a per-response surface classifier is not slightly worse on fable-5 and GLM, it is near-invisible on both, which is exactly the regime where they get swapped for each other.
+  
+  The one thing that measurably helped fable-5 was cleaning its training data, not adding features. In the large public pool, one fable-5 source (abdullah1afify/ntl-generations, 989 rows in our clean pool) had Claude passages generated under a neutral system prompt, unlike the other sources. Dropping just that source (plus a near-duplicate-of-train filter) moved our pool-trained TF-IDF member's fable-5 recall from 0.195 to 0.282, while overall balanced accuracy only moved 0.4064 to 0.4083 — i.e. a chunk of what looks like "fable-5 style" in pooled data is a provenance artefact, and training on it blurs exactly the boundary you are asking about. A DistilBERT fine-tune showed the same instability from the other side: fable-5 recall 0.409 but glm-5.3 recall 0.000, so which of the pair a model can see at all flips with the model, another sign there is no stable surface separator.
+  
+  If you need the pair separated, our data says to spend the effort on provenance-checked fable-5 training data rather than on features or thresholds. The filter experiment, with code and the per-class numbers from its own run (fable-5 0.302 there), is here: https://www.kaggle.com/code/cosmorin/how-to-clean-the-name-that-llm-pool-two-filters
+
+================================================================================
+Topic #767213: Is it ok to use the whole test set at inference time?
+Author: pranavnarsipur   Posted: 2026-12-12 00:32
+Votes: 1   Comments: 3
+URL: /competitions/name-that-llm/discussion/767213
+================================================================================
+
+[(unknown)] 2026-12-12 00:32  (+1)
+  Does each test passage have to be predicted on its own, or can the notebook look at the test set as a whole while it runs? 
+  
+  A few cases I'm unsure about:
+  
+  - rebalancing the predicted label counts over the whole test set
+  - grouping test passages that look like they answer the same prompt
+  - pseudo-labelling test passages and fine-tuning on them during the run
+  - fitting a vocabulary or normaliser on the test text
+  
+  If some of these are fine and others aren't, it would help a lot to know which.
+
+[(unknown)] 2026-12-14 07:46  (+0)
+  Hello and yes, in fact different mechanisms depend on using the whole test set:
+  - Sinkhorn post-processing
+  - Prompt-centering
+
+[(unknown)] 2026-12-13 10:40  (+0)
+  you can do anything as long as it’s within 9 hours and internet off
+
+[(unknown)] 2026-12-12 23:04  (+0)
+  Looking at the whole set for predictions is allowed, yes.
+
+================================================================================
+Topic #767122: Licence status of public models under rule 2.5
+Author: silmoon18   Posted: 2026-12-11 18:45
+Votes: -1   Comments: 0
+URL: /competitions/name-that-llm/discussion/767122
+================================================================================
+
+[(unknown)] 2026-12-11 18:45  (+-1)
+  Do public Kaggle models or adapters with no stated licence count as pretrained models under rule 2.5?
+
+================================================================================
+Topic #767044: A negative result from Name That LLM that may save someone else the same detour
+Author: amanykaramabdelaziz   Posted: 2026-12-11 15:40
+Votes: 1   Comments: 0
+URL: /competitions/name-that-llm/discussion/767044
+================================================================================
+
+[(unknown)] 2026-12-11 15:40  (+1)
+  I blended a TF-IDF plus linear SVM model with a fine-tuned DeBERTa-v3. Validation was GroupKFold on prompt_id over the 2,699 official labelled passages (900/900/899), so no prompt appeared in both training and validation. The blend reached 0.5372 balanced accuracy in that grouped CV.
+  
+  On the public board it scored 0.499, which did not beat my earlier single-model best of 0.500.
+  
+  I do not have a proven explanation, but two possibilities seem worth testing. First, I appended open-pool rows to training, and those passages may not be distributed like the hidden test passages. Second, I chose the blend weight on the same out-of-fold predictions I then reported, which can make a CV look better than the model is.
+  
+  The check I would run next is a fresh prompt-disjoint holdout that is never used for weight selection, to see whether the blend gain survives there. Until that exists I would treat a gain of this size as unconfirmed.
