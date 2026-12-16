@@ -746,3 +746,11 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
 - Reading: finishing on host train teaches the reader what the stackers already learn from the same 2,699 rows (host style, class balance). So it improves the reader alone but adds no new information to a stack trained on host train.
   - What a reader adds to a stack is its difference from the other members, and finishing does not increase that.
   - Not worth a paid fp16 rerun for blending purposes.
+
+## robust-v27 + plan-B reader (notebooks/make_planb.py → notebooks/robust-v27-planb.ipynb), prepared 2026-12-16
+- The plan-B reader scores the test rows before the base ensemble, using reader/infer_reader.py on both T4s.
+- Its log-probs join V27's base blend after the member average: lpn + 0.15 · lp_planB. Every later stage is unchanged. If the reader fails, the run falls back to plain robust-v27.
+- Weight 0.15 is the lower end of exp22's nested picks on our local stack. V27's own members have no train OOF here, so the weight cannot be tuned on V27 itself.
+- Check: the live sakayuya/ntl-robust-v27 source is identical to notebooks/robust-v27-evgen.ipynb (89 cells).
+- Check: reader/infer_reader.py on CPU (bf16, Kaggle's qwen-3 8b-base weights) reproduces the Kaggle run's train predictions. The first 6 rows have the same argmax, with max |Δp| ≤ 0.004.
+- Inputs: the base's 35 plus the dataset sakayuya/ntl-reader-planb (reader_trainable.safetensors, infer_reader.py).
