@@ -783,3 +783,22 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - Our stack+GLM: best fixed weight (0.1, 0.1) gives +0.0041, against +0.0030 for planB alone and +0.0022 for Mistral alone. Robust +0.0025 to +0.0073. Nested 0.7254 (−0.0004) because the fold picks scatter.
 - Reading: the two readers add only partly, and the gain is within about 2× the noise floor. It appears only on the weaker base.
 - Decision: do not spend more Colab CU on Mistral. Revisit only if the planB submission gains on the board.
+
+## exp31: Gemini-only reader (prepared 2026-12-16; waiting for the PC run)
+
+- Why this target: in the tbn stack OOF, gemini-3.7-flash recall is 0.447 (the lowest class). The 3.7↔3.8 confusions alone are 93 rows.
+  - The 0.744 notebook reports that within-family readers trained on unseen data did transfer to the LB.
+  - Generic own readers did not (#768433).
+- Training set: `gemini_set/gemini_pool.parquet`, built by `reader/make_gemini_set.py`.
+  - 16,000 Open Pool rows, 4 classes.
+  - Filtered with the reader filters and the Gemini 3.7 routing-risk flag; train texts removed.
+  - Rows whose prompt group was also answered by another Gemini model come first; at most 1,200 rows from any single source.
+  - 10% of prompt groups are held out.
+- Training: `reader/pc_gemini_reader.py` on the user's PC, Qwen3-1.7B-Base in 4-bit, plan-B head, 1 epoch.
+  - Guide: `docs/PC_GEMINI_READER_JA.md`.
+  - train.csv is never trained on, so its predictions on train are an honest check.
+- Evaluation: `cv/exp31_gemini_specialist.py`.
+  - The stack's Gemini family mass stays fixed; within it, the split becomes log_softmax(within + w·S).
+  - Nested w on both stacks, plus the robust check.
+  - Code check with a fake reader at 4-class BA 0.55 (signal independent of the stack): tbn +0.012..+0.017 robust at w 0.3–0.5. This is an upper bound; the real reader will overlap with the stack.
+- Adoption gate: a gain on the **tbn (strong) stack**, nested and robust; then judged on the LB.
