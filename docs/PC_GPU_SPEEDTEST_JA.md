@@ -32,6 +32,8 @@ py -3.12 --version
 
 `Python 3.12.x` と出れば OK です。
 
+> **すでに別のバージョンが入っている場合：** `py --list` で入っているバージョンを確認できます。3.10〜3.14 ならどれでも使えます。以下の `py -3.12` を、そのバージョン（例：`py -3.14`）に読み替えてください。
+
 ## 2. 作業フォルダと専用の環境を作る
 
 他のソフトと混ざらないよう、作業専用のフォルダと「仮想環境」（このテスト専用の Python の部屋）を作ります。
@@ -67,7 +69,7 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 まず、GPU 対応版の PyTorch を入れます（約3GB）。
 
 ```powershell
-pip install torch --index-url https://download.pytorch.org/whl/cu126
+pip install torch --index-url https://download.pytorch.org/whl/cu128
 ```
 
 GPU が見えているか確認します。
@@ -77,6 +79,8 @@ python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 ```
 
 `True NVIDIA GeForce RTX 4060 Laptop GPU` と出れば OK です。`False` の場合は、末尾の「困ったとき」を見てください。
+
+`No matching distribution` と出る場合は、その Python のバージョンに PyTorch がまだ対応していません。`deactivate` を実行し、`Remove-Item -Recurse -Force venv` で環境を消してから、別のバージョン（例：`py -3.10`）で手順2から作り直してください。
 
 続けて、残りのソフトを入れます。
 
