@@ -754,3 +754,12 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
 - Check: the live sakayuya/ntl-robust-v27 source is identical to notebooks/robust-v27-evgen.ipynb (89 cells).
 - Check: reader/infer_reader.py on CPU (bf16, Kaggle's qwen-3 8b-base weights) reproduces the Kaggle run's train predictions. The first 6 rows have the same argmax, with max |Δp| ≤ 0.004.
 - Inputs: the base's 35 plus the dataset sakayuya/ntl-reader-planb (reader_trainable.safetensors, infer_reader.py).
+
+## exp29 — family likelihood features (reader/pc_family_lm.py, cv/exp29_family_lm.py), prepared 2026-12-16
+- Idea: score passages with an open model from the same company as some labels. Gemma stands in for Gemini (gpt-oss for GPT is planned on Colab). A neutral Qwen3 base is scored as the reference, and each scorer's difference to the reference is added as a feature. Not seen in public notebooks or discussions.
+- Fusion: plain re-stacking with 33 extra columns overfits. With pure-noise features it costs −0.025 on tbn's stack and −0.012 on ours.
+  - So the features enter as the top pipelines' offset fusion: log_softmax(B + X W) with B fixed and ridge lam nested.
+- Noise floor of that fusion, measured with random features:
+  - tbn stack: up to +0.0019 nested; robust +0.001..+0.002.
+  - Ours: −0.002 nested; robust up to +0.0035.
+  - A real effect must clearly exceed about ±0.003.
