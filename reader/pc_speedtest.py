@@ -78,6 +78,7 @@ for layer in bb.layers:
 bb.config.use_cache = False
 bb.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
 bb.enable_input_require_grads()
+bb.train()  # gradient checkpointing only acts in training mode (from_pretrained returns eval mode)
 H = bb.config.hidden_size
 head = nn.Linear(H, 18).to(DEV)
 params = [q for q in bb.parameters() if q.requires_grad] + list(head.parameters())
@@ -103,7 +104,9 @@ while True:  # find a batch size that fits
             torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
         step(bs)
         break
-    except torch.OutOfMemoryError:
+    except Exception as e:  # on Windows an OOM can surface as AcceleratorError instead of OutOfMemoryError
+        if "out of memory" not in str(e).lower():
+            raise
         opt.zero_grad(set_to_none=True); gc.collect()
         if bs == 1:
             sys.exit("Out of GPU memory even with batch size 1. Try --max_len 256 or --keep 16, and close other apps.")
