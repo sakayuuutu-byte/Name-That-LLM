@@ -52,6 +52,9 @@ def log(*x):
 
 
 os.makedirs(a.out, exist_ok=True)
+for f in [a.train_csv, a.folds] + ([a.init] if a.init else []):  # check the files before the slow model load
+    if not os.path.isfile(f):
+        raise SystemExit(f"file not found: {os.path.abspath(f)}  (put it in this folder, or give its full path)")
 if not cuda and not a.cpu:
     raise SystemExit("No CUDA GPU visible to PyTorch (see the guide), or pass --cpu for a code check.")
 random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
