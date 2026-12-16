@@ -1,0 +1,15 @@
+families: {np.str_('claude'): 749, np.str_('gemini'): 600, np.str_('glm'): 300, np.str_('gpt'): 750, np.str_('kimi'): 150, np.str_('qwen'): 150}
+
+(a) features alone, prompt-grouped OOF
+gemma3_4b                    label BA 0.160 | family AUC claude:0.702 gemini:0.826 glm:0.687 gpt:0.634 kimi:0.746 qwen:0.618 | within-family AUC gemini:0.613 gpt:0.567 claude:0.601
+gemma3_4b-qwen3_17b          label BA 0.102 | family AUC claude:0.602 gemini:0.770 glm:0.591 gpt:0.655 kimi:0.629 qwen:0.535 | within-family AUC gemini:0.523 gpt:0.526 claude:0.578
+qwen3_17b                    label BA 0.136 | family AUC claude:0.668 gemini:0.792 glm:0.640 gpt:0.665 kimi:0.751 qwen:0.568 | within-family AUC gemini:0.590 gpt:0.574 claude:0.598
+all                          label BA 0.166 | family AUC claude:0.714 gemini:0.865 glm:0.685 gpt:0.716 kimi:0.751 qwen:0.639 | within-family AUC gemini:0.602 gpt:0.571 claude:0.615
+
+(b) offset fusion on a fixed stack: log_softmax(B + X W), nested over lam
+tbn stack: base 0.7969 | lam 0.3: 0.7951 lam 0.1: 0.7947 lam 0.03: 0.7940 lam 0.01: 0.7906 lam 0.003: 0.7877 | nested 0.7969 picks [None, None, None, None, None]
+   lam 0.3 robust m18/aNone:-0.0019  m18/a5:-0.0023  m18/a1:-0.0029  m3/aNone:-0.0011  m3/a5:-0.0016  m3/a1:+0.0000
+   family errors 0.055 -> 0.055; recall gemini:0.718->0.710 gpt:0.793->0.795 claude:0.801->0.805 qwen:0.907->0.907
+our stack+GLM: base 0.7258 | lam 0.3: 0.7221 lam 0.1: 0.7221 lam 0.03: 0.7180 lam 0.01: 0.7158 lam 0.003: 0.7121 | nested 0.7258 picks [None, None, None, None, None]
+   lam 0.3 robust m18/aNone:-0.0037  m18/a5:-0.0037  m18/a1:-0.0050  m3/aNone:-0.0031  m3/a5:-0.0021  m3/a1:-0.0134
+   family errors 0.100 -> 0.103; recall gemini:0.678->0.672 gpt:0.720->0.717 claude:0.776->0.770 qwen:0.807->0.807

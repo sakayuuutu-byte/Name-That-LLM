@@ -763,3 +763,11 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - tbn stack: up to +0.0019 nested; robust +0.001..+0.002.
   - Ours: −0.002 nested; robust up to +0.0035.
   - A real effect must clearly exceed about ±0.003.
+- **Result (Gemma-3-4B-pt vs Qwen3-1.7B-Base reference, 2,699 train rows scored on the user's PC; cv/exp29_output.txt) → No.**
+  - Features alone, Gemini-family AUC:
+    - Gemma 0.826; the reference Qwen alone already gets 0.792.
+    - Gemma minus reference: 0.770, so Gemma does not single out Gemini text beyond plain text statistics.
+  - Within-Gemini AUC (telling 3.1/3.6/3.7/3.8 apart), where the stack's errors are:
+    - Gemma 0.613, Qwen 0.590, difference 0.523 (near chance).
+  - Offset fusion on both stacks: every lam is below the base. The nested pick is "none" in all folds. Robust deltas are −0.001 to −0.013, worse than the noise-feature control.
+  - Reading: a same-company open model does not "recognise" its closed sibling's writing here. gpt-oss for the GPT family is not worth paid compute on this evidence.
