@@ -841,3 +841,23 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - ≥ +0.005: our readers help; take them apart.
   - Within ±0.004: noise; close the direction.
   - ≤ −0.005: close the direction.
+
+## exp32 — stricter re-check of "soft Sinkhorn 0.30 is a Private risk" (cv/exp32_sinkhorn_recheck.py) → the claim was overstated
+- The user asked why we had called Sinkhorn 0.30 and n_exact 5 "fragile on Private". Review of our own evidence:
+  - **Sinkhorn:** exp12 judged on about 450-row samples (m=3 per prompt), thinned by Dirichlet mixes down to alpha 1 / 0.3.
+    - Small samples make the batch marginals noisy, and the mixes were extreme.
+    - We never checked how unequal a realistic test is.
+  - **n_exact:** no CV evidence at all. The label came only from "it was raised while tuning on the public board".
+- Re-check setup:
+  - Real sizes: public 1,600 and private 2,400 rows.
+  - Rows bootstrapped per class from the stacker OOF; per-class counts from Dirichlet(alpha), alpha None / 100 / 30 / 10 / 5 / 2 (median max/min count ratio 1.4 to about 16).
+  - 40 draws each, 2 stacker seeds.
+- Result: the mean delta is within ±0.0017 everywhere.
+  - Draws spread roughly ±0.004.
+  - The sign flips between seeds even at max/min ratio 16.
+- So **soft Sinkhorn 0.30 is neutral**: neither a risk nor a gain. Only the hard/full version (exp2) is a demonstrated risk.
+- Consequences:
+  - `tools/ntl_public.py` now reports Sinkhorn and n_exact only ("report only"), with the evidence stated.
+  - The 0.744 fork is used unchanged.
+  - Removing Sinkhorn in robust-v27 was not harmful, but it was not a needed fix either.
+- Rule from now on: call a setting a risk only if its loss is beyond noise at realistic test size and mix, over more than one seed. A setting without CV evidence is "unknown", not "fragile".

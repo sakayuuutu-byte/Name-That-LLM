@@ -19,10 +19,10 @@ WATCH = ROOT / "watch"
 
 # Settings that public notebooks tune on the public board. robust: value we set (None = report only), why: our evidence.
 KNOBS = [
-    dict(name="sinkhorn", pat=r"([\"']--sinkhorn[\"'],\s*[\"'])([\d.]+)([\"'])", robust="0.0",
-         why="CV: hard version -2 to -6 points on uneven mixes (exp2); the soft 0.30 one -0.003 to -0.008 on uneven mixes (exp12)"),
-    dict(name="n_exact (group joint)", pat=r"(_ga\.fit\([\s\S]{0,600}?n_exact=)(\d+)()", robust="3",
-         why="exact group joint size raised on the public board; reverted to the original 3"),
+    dict(name="sinkhorn", pat=r"([\"']--sinkhorn[\"'],\s*[\"'])([\d.]+)([\"'])", robust=None,
+         why="soft 0.30: neutral at real test size, +-0.002 even with very unequal counts (exp32; exp12's -0.003..-0.008 came from 450-row samples); only the hard/full version is a proven risk (exp2)"),
+    dict(name="n_exact (group joint)", pat=r"(_ga\.fit\([\s\S]{0,600}?n_exact=)(\d+)()", robust=None,
+         why="no CV evidence either way (exp10 suggests exact posteriors on small groups are mildly positive); report only"),
     dict(name="hybrid-alpha", pat=r"([\"']--hybrid-alpha[\"'],\s*[\"'])([\d.]+)([\"'])", robust="0.35",
          why="CV exp7: 0.20-0.50 all equal; keep the original 0.35"),
     dict(name="tail ramp", pat=r"(delta \+= )([.\d]+)(\*ramp)", robust="0.0",
