@@ -1,0 +1,21 @@
+exp33c: same source and recipe (kaanefekeles, Claude, anthropic batch API, host_exact instruction), prompts near the host's vs other prompts
+claude-fable-5     near-host prompts: n 300 AUC 0.624 | other prompts: n 300 AUC 0.543
+claude-opus-4-6    near-host prompts: n 300 AUC 0.693 | other prompts: n 300 AUC 0.647
+claude-opus-4-8    near-host prompts: n 300 AUC 0.669 | other prompts: n 300 AUC 0.630
+claude-opus-5      near-host prompts: n 101 AUC 0.574 | other prompts: n 300 AUC 0.600
+claude-sonnet-5    near-host prompts: n 300 AUC 0.694 | other prompts: n 300 AUC 0.655
+AUC 0.5 = style cannot tell these passages from the host's; higher = distinguishable
+
+per-passage averages, host vs the most host-like source of each lab (rate per 100 words unless noted)
+
+claude (kaanefekeles/ntl-claude-api-generations, n 1500)
+  n_words: 120.54/119.35  sent_len: 25.42/27.57  word_len: 5.38/5.26  semicolon: 0.29/0.29  colon: 0.59/0.46  comma: 8.87/9.31  em_dash: 1.16/1.25  paren: 0.01/0.01  digit: 0.56/0.43  contraction: 1.05/0.86  we_our: 0.78/0.57  you_your: 0.71/0.56  i_me: 0.13/0.23  not_x_but: 0.24/0.26  curly_apos: 0.00/0.00  question: 0.03/0.04
+
+gpt (adisak/name-that-llm-generated-passages-18-models, n 1500)
+  n_words: 115.96/114.26  sent_len: 24.64/21.66  word_len: 5.33/5.32  semicolon: 0.59/0.40  colon: 0.82/0.82  comma: 9.96/9.47  em_dash: 0.30/0.44  paren: 0.04/0.08  digit: 0.42/0.91  contraction: 0.76/1.02  we_our: 0.64/0.36  you_your: 0.35/0.12  i_me: 0.24/0.15  not_x_but: 0.33/0.22  curly_apos: 0.72/1.06  question: 0.03/0.04
+
+gemini (aniruduh9/ntl-hard-supplement, n 279)
+  n_words: 112.29/105.06  sent_len: 22.92/20.70  word_len: 5.75/5.51  semicolon: 0.21/0.25  colon: 0.17/0.22  comma: 8.17/8.34  em_dash: 0.00/0.00  paren: 0.00/0.01  digit: 0.17/0.26  contraction: 0.40/0.47  we_our: 0.86/0.55  you_your: 0.58/0.61  i_me: 0.20/0.22  not_x_but: 0.13/0.17  curly_apos: 0.23/0.33  question: 0.04/0.02
+
+kimi (adisak/kimi-k3-reasoning-passages, n 1500)
+  n_words: 108.73/113.94  sent_len: 26.06/24.19  word_len: 5.26/5.13  semicolon: 0.82/0.69  colon: 0.98/0.88  comma: 9.98/10.00  em_dash: 0.88/1.18  paren: 0.00/0.04  digit: 0.58/0.92  contraction: 0.85/0.95  we_our: 0.77/0.52  you_your: 0.51/0.18  i_me: 0.16/0.17  not_x_but: 0.38/0.23  curly_apos: 0.46/0.60  question: 0.02/0.05

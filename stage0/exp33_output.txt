@@ -1,0 +1,97 @@
+pool sample 160050
+claude-fable-5
+claude-opus-4-6
+claude-opus-4-8
+claude-opus-5
+claude-sonnet-5
+gemini-3.1-pro-preview
+gemini-3.6-flash
+gemini-3.7-flash
+gemini-3.8-flash
+glm-5.3
+glm-5.3-flash
+gpt-5.5
+gpt-5.6-luna
+gpt-5.6-sol
+gpt-5.6-terra
+gpt-6-astra
+kimi-k3
+qwen3.8-max
+
+== best and worst source per model (AUC, lower = more host-like)
+claude-fable-5           sources 19 | best 0.566 kaanefekeles/ntl-claude-api-generations  | median 0.700 | worst 0.861
+claude-opus-4-6          sources 29 | best 0.684 kaanefekeles/ntl-claude-api-generations  | median 0.743 | worst 0.881
+claude-opus-4-8          sources 34 | best 0.647 kaanefekeles/ntl-claude-api-generations  | median 0.790 | worst 0.947
+claude-opus-5            sources 32 | best 0.536 kaanefekeles/ntl-claude-api-generations  | median 0.700 | worst 0.894
+claude-sonnet-5          sources 39 | best 0.650 kaanefekeles/ntl-claude-api-generations  | median 0.753 | worst 0.928
+gemini-3.1-pro-preview   sources 32 | best 0.740 yutoab/ntl-free-proxy-thin-labels        | median 0.836 | worst 0.980
+gemini-3.6-flash         sources 37 | best 0.699 aniruduh9/ntl-hard-supplement            | median 0.811 | worst 0.949
+gemini-3.7-flash         sources  9 | best 0.717 zeminglii/ntl-own-exact-route-generation | median 0.796 | worst 0.889
+gemini-3.8-flash         sources 49 | best 0.692 aniruduh9/ntl-hard-supplement            | median 0.820 | worst 0.962
+glm-5.3                  sources 19 | best 0.652 drjcfmd/ntl-generated-v2                 | median 0.752 | worst 0.938
+glm-5.3-flash            sources 18 | best 0.696 drjcfmd/ntl-generated-v2                 | median 0.764 | worst 0.926
+gpt-5.5                  sources 41 | best 0.718 adisak/name-that-llm-generated-passages- | median 0.828 | worst 0.967
+gpt-5.6-luna             sources 43 | best 0.691 adisak/name-that-llm-generated-passages- | median 0.802 | worst 0.975
+gpt-5.6-sol              sources 42 | best 0.735 adisak/name-that-llm-generated-passages- | median 0.809 | worst 0.979
+gpt-5.6-terra            sources 45 | best 0.740 zbigniewkirchner/ntl-extra-gpt-passages  | median 0.802 | worst 0.979
+gpt-6-astra              sources 43 | best 0.752 aniruduh9/ntl-hard-supplement            | median 0.826 | worst 0.972
+kimi-k3                  sources 15 | best 0.658 markbarney/ntl-matched-passages-five-mod | median 0.858 | worst 0.990
+qwen3.8-max              sources 10 | best 0.661 markbarney/ntl-matched-passages-five-mod | median 0.764 | worst 0.934
+
+== by reasoning setting / route (models with >= 2 groups)
+gen_reasoning  claude-fable-5           default:0.587(n300) | command-line default:0.646(n300) | provider default:0.692(n300) | unknown:0.700(n300) | low:0.703(n300) | (blank):0.752(n249)
+gen_reasoning  claude-opus-4-6          default:0.629(n300) | provider default:0.705(n300) | command-line default:0.722(n300) | unknown:0.735(n300) | low:0.800(n300) | (blank):0.801(n254)
+gen_reasoning  claude-opus-4-8          default:0.691(n300) | command-line default:0.697(n300) | unknown:0.711(n300) | provider default:0.721(n300) | low:0.775(n300) | (blank):0.841(n252)
+gen_reasoning  claude-opus-5            default:0.610(n300) | low:0.661(n300) | provider default:0.687(n300) | unknown:0.691(n300) | command-line default:0.710(n300) | (blank):0.736(n247)
+gen_reasoning  claude-sonnet-5          command-line default:0.680(n300) | default:0.693(n300) | provider default:0.694(n300) | low:0.748(n300) | unknown:0.773(n300) | (blank):0.872(n250)
+gen_reasoning  gemini-3.1-pro-preview   unknown:0.795(n300) | provider default:0.818(n300) | default:0.840(n300) | low:0.860(n300) | (blank):0.896(n251)
+gen_reasoning  gemini-3.6-flash         unknown:0.795(n300) | default:0.798(n300) | low:0.815(n300) | high:0.827(n300) | provider default:0.859(n300) | off:0.873(n72) | (blank):0.910(n248)
+gen_reasoning  gemini-3.7-flash         default:0.789(n300) | provider default:0.827(n300) | (blank):0.862(n300) | other:0.892(n266)
+gen_reasoning  gemini-3.8-flash         other:0.762(n65) | default:0.788(n300) | medium:0.794(n300) | unknown:0.805(n300) | high:0.821(n300) | off:0.834(n82) | low:0.851(n300) | (blank):0.903(n245) | provider default:0.904(n130)
+gen_reasoning  glm-5.3                  unknown:0.683(n300) | provider default:0.726(n300) | low:0.729(n300) | default:0.735(n300) | minimal:0.764(n300) | (blank):0.813(n245)
+gen_reasoning  glm-5.3-flash            unknown:0.694(n300) | default:0.737(n300) | low:0.746(n300) | provider default:0.752(n300) | minimal:0.766(n300) | (blank):0.842(n253)
+gen_reasoning  gpt-5.5                  provider default:0.718(n300) | default:0.796(n300) | (blank):0.827(n250) | low:0.834(n300) | unknown:0.850(n300)
+gen_reasoning  gpt-5.6-luna             provider default:0.691(n300) | off:0.712(n92) | default:0.749(n300) | unknown:0.763(n300) | low:0.790(n300) | (blank):0.798(n250)
+gen_reasoning  gpt-5.6-sol              provider default:0.735(n300) | default:0.789(n300) | low:0.796(n300) | unknown:0.814(n300) | (blank):0.817(n247)
+gen_reasoning  gpt-5.6-terra            off:0.717(n98) | provider default:0.742(n300) | low:0.772(n300) | unknown:0.790(n300) | default:0.805(n300) | (blank):0.818(n250)
+gen_reasoning  gpt-6-astra              provider default:0.755(n300) | (blank):0.760(n248) | default:0.812(n300) | unknown:0.820(n300) | low:0.829(n300)
+gen_reasoning  kimi-k3                  high:0.672(n300) | low:0.724(n300) | default:0.790(n300) | unknown:0.818(n300) | (blank):0.888(n251) | off:0.894(n300)
+gen_reasoning  qwen3.8-max              provider default:0.661(n300) | default:0.746(n300) | unknown:0.747(n300) | other:0.782(n300) | (blank):0.828(n251)
+gen_route      claude-fable-5           anthropic-batch:0.570(n300) | openrouter:0.628(n300) | anthropic:0.636(n300) | Anthropic (Claude subs:0.646(n300) | claude_code_cli:0.688(n300) | vertex_claude:0.700(n300) | (blank):0.720(n300) | anthropic-messages-api:0.726(n300) | unknown:0.826(n212)
+gen_route      claude-opus-4-6          anthropic-batch:0.638(n300) | kaggle_proxy:0.655(n93) | anthropic:0.682(n300) | openrouter:0.711(n203) | claude_code_cli:0.717(n300) | Anthropic (Claude subs:0.722(n300) | anthropic-messages-api:0.723(n300) | (blank):0.734(n300) | proxy:0.742(n300) | vertex_claude:0.752(n300)
+gen_route      claude-opus-4-8          anthropic-batch:0.653(n300) | (blank):0.679(n300) | Anthropic (Claude subs:0.697(n300) | openrouter:0.707(n214) | claude_code_cli:0.710(n300) | kaggle-benchmarks-mode:0.736(n66) | anthropic:0.752(n300) | vertex_claude:0.776(n300) | kaggle_proxy:0.786(n143) | anthropic-messages-api:0.798(n300) | proxy:0.809(n300) | unknown:0.859(n240)
+gen_route      claude-opus-5            kaggle_proxy:0.575(n73) | anthropic-batch:0.594(n300) | (blank):0.645(n300) | anthropic:0.653(n300) | openrouter:0.673(n203) | vertex_claude:0.675(n300) | anthropic-messages-api:0.689(n300) | claude_code_cli:0.699(n300) | Anthropic (Claude subs:0.710(n300) | proxy:0.716(n300) | unknown:0.821(n233) | openrouter_paid:0.848(n105)
+gen_route      claude-sonnet-5          anthropic-batch:0.626(n300) | openrouter:0.656(n194) | claude_code_cli:0.668(n300) | Anthropic (Claude subs:0.680(n300) | kaggle_proxy:0.682(n125) | anthropic:0.722(n300) | (blank):0.746(n300) | proxy:0.754(n300) | vertex_claude:0.759(n300) | anthropic-messages-api:0.765(n300) | kaggle-benchmarks-mode:0.771(n300) | unknown:0.827(n225) | openrouter_paid:0.913(n150)
+gen_route      gemini-3.1-pro-preview   kaggle_proxy:0.740(n129) | (blank):0.801(n300) | openrouter:0.811(n258) | vertex:0.815(n300) | google-vertex/global/f:0.824(n127) | vertex_gemini:0.859(n300) | unknown:0.870(n300) | proxy:0.966(n300)
+gen_route      gemini-3.6-flash         dify:0.734(n300) | Google AI Studio (free:0.761(n60) | kaggle_proxy:0.766(n300) | (blank):0.785(n300) | Google AI Studio:0.810(n300) | vertex:0.820(n300) | kaggle-benchmarks-mode:0.823(n300) | vertex_gemini:0.826(n300) | openrouter:0.853(n262) | proxy:0.949(n300)
+gen_route      gemini-3.7-flash         Google:0.765(n300) | vertex-ai:0.790(n300) | openrouter:0.797(n300) | (blank):0.802(n300) | vertex_gemini:0.811(n300) | vertex:0.839(n300) | google:0.892(n266)
+gen_route      gemini-3.8-flash         kaggle_proxy:0.730(n300) | vertex-ai:0.776(n300) | vertex:0.777(n300) | dify:0.784(n300) | Google AI Studio:0.788(n300) | google-vertex/global/f:0.804(n300) | vertex_gemini:0.818(n300) | (blank):0.820(n300) | kaggle-benchmarks-mode:0.824(n300) | Google AI Studio (free:0.849(n72) | unknown:0.881(n300) | openrouter:0.904(n130) | proxy:0.945(n300)
+gen_route      glm-5.3                  openrouter:0.687(n300) | (blank):0.702(n300) | zhipu:0.709(n300) | NVIDIA build (integrat:0.718(n300) | dify:0.722(n300) | z-ai:0.730(n300) | nebius:0.730(n300) | Wafer:0.743(n292) | Z.AI:0.747(n300) | openrouter_paid:0.852(n300) | unknown:0.894(n241)
+gen_route      glm-5.3-flash            (blank):0.727(n300) | Z.AI:0.731(n300) | openrouter:0.739(n300) | dify:0.741(n300) | zhipu:0.751(n300) | NVIDIA build (integrat:0.751(n300) | z-ai:0.761(n300) | nebius:0.761(n300) | Wafer:0.784(n300) | openrouter_paid:0.826(n87) | modal_llamacpp_UD-IQ3_:0.926(n300)
+gen_route      gpt-5.5                  openai-batch:0.718(n300) | OpenAI:0.770(n300) | kaggle-benchmarks-mode:0.785(n300) | proxy:0.785(n250) | (blank):0.797(n300) | openai/flex:0.801(n300) | kaggle_proxy:0.802(n291) | dify:0.829(n300) | unknown:0.911(n300) | openrouter_paid:0.944(n300)
+gen_route      gpt-5.6-luna             openai-batch:0.691(n300) | OpenAI:0.751(n300) | proxy:0.763(n269) | dify:0.765(n300) | openai_codex:0.783(n300) | kaggle_proxy:0.784(n300) | kaggle-benchmarks-mode:0.792(n300) | (blank):0.795(n300) | openai/flex:0.803(n300) | kaggle_benchmarks_free:0.847(n78) | unknown:0.861(n300) | openrouter_paid:0.872(n300)
+gen_route      gpt-5.6-sol              openai-batch:0.735(n300) | kaggle_proxy:0.782(n300) | proxy:0.788(n256) | openai_codex:0.801(n300) | dify:0.802(n300) | OpenAI:0.809(n300) | (blank):0.812(n300) | kaggle-benchmarks-mode:0.813(n300) | openai/flex:0.815(n300) | kaggle_benchmarks_free:0.907(n71) | unknown:0.909(n242) | openrouter_paid:0.911(n180)
+gen_route      gpt-5.6-terra            openai-batch:0.742(n300) | dify:0.758(n300) | kaggle-benchmarks-mode:0.766(n300) | proxy:0.784(n257) | kaggle_proxy:0.786(n286) | openai/flex:0.787(n300) | OpenAI:0.802(n300) | (blank):0.805(n300) | openai_codex:0.805(n300) | unknown:0.857(n300) | kaggle_benchmarks_free:0.948(n73) | openrouter_paid:0.954(n300)
+gen_route      gpt-6-astra              openai-batch:0.755(n300) | kaggle_proxy:0.768(n300) | (blank):0.808(n300) | OpenAI:0.810(n300) | openai/flex:0.811(n300) | kaggle-benchmarks-mode:0.816(n300) | openai_codex:0.817(n300) | proxy:0.822(n219) | dify:0.826(n300) | unknown:0.889(n300) | kaggle_benchmarks_free:0.957(n104)
+gen_route      kimi-k3                  openrouter-moonshot:0.659(n300) | openrouter:0.719(n300) | moonshotai:0.729(n300) | Moonshot AI:0.736(n300) | (blank):0.825(n300) | InferenceNet:0.858(n155) | Wafer:0.867(n72) | dashscope:0.886(n300) | openrouter_paid:0.936(n300)
+gen_route      qwen3.8-max              Alibaba:0.677(n300) | (blank):0.703(n300) | dashscope:0.759(n300) | Alibaba Model Studio, :0.760(n300) | alibaba:0.769(n300) | openrouter:0.792(n300)
+
+== features where the whole pool differs most from the host (pool - host, in host SDs)
+claude-fable-5           asterisk +66239.49, exclam +24006.53, spaced_em_dash +7362.90, ellipsis +4716.23
+claude-opus-4-6          paren +80189.65, slash +34389.04, ends_period -14524.79, en_dash +11226.37
+claude-opus-4-8          exclam +41617.58, slash +25901.40, en_dash +6629.72, ellipsis +4321.95
+claude-opus-5            starts_quote +1354.17, ampersand +313.07, curly_apos +71.84, slash +1.49
+claude-sonnet-5          slash +28910.24, ends_period -14599.17, spaced_em_dash +9443.20, en_dash +7078.34
+gemini-3.1-pro-preview   asterisk +90244.98, paren +52740.20, em_dash +27970.61, curly_dq +14184.48
+gemini-3.6-flash         asterisk +112912.17, exclam +58798.58, em_dash +36705.94, curly_dq +11723.57
+gemini-3.7-flash         straight_dq +175894.53, curly_dq +36483.19, exclam +31185.25, slash +11369.35
+gemini-3.8-flash         paren +103046.26, asterisk +96946.01, newline +73176.55, exclam +34691.28
+glm-5.3                  asterisk +69704.53, slash +38483.80, ends_period -16112.34, ellipsis +9714.78
+glm-5.3-flash            paren +79277.87, asterisk +67824.27, exclam +27747.90, ends_period -14508.25
+gpt-5.5                  paren +43470.22, slash +43445.01, en_dash +7496.84, ellipsis +6200.73
+gpt-5.6-luna             ends_period -16277.20, exclam +13580.59, ellipsis +2847.30, starts_quote +2578.57
+gpt-5.6-sol              slash +39508.25, asterisk +12209.56, straight_apos +6438.98, ellipsis +3716.43
+gpt-5.6-terra            slash +47359.17, asterisk +32522.22, ends_period -14442.23, exclam +12592.89
+gpt-6-astra              exclam +35433.69, en_dash +32195.11, slash +32077.97, asterisk +18169.22
+kimi-k3                  asterisk +67997.85, exclam +27833.25, spaced_em_dash +27323.75, ellipsis +4460.05
+qwen3.8-max              slash +26011.28, paren +15268.94, straight_dq +9953.87, ends_period -4426.00

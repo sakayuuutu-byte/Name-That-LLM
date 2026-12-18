@@ -1,0 +1,50 @@
+share of passages containing the pattern (host train 2,699 vs 120k pool rows)
+            pattern  host  pool
+            newline 0.000 0.000
+             hash # 0.000 0.000
+        ampersand & 0.000 0.000
+          percent % 0.000 0.004
+          bracket [ 0.000 0.001
+   starts lowercase 0.000 0.000
+           ellipsis 0.000 0.003
+not ending in . ! ? 0.001 0.004
+       underscore _ 0.001 0.003
+            slash / 0.003 0.014
+      exclamation ! 0.003 0.016
+          en dash – 0.004 0.015
+         asterisk * 0.006 0.035
+      parenthesis ( 0.011 0.040
+         question ? 0.031 0.043
+        curly dq “” 0.034 0.064
+      straight dq " 0.040 0.075
+              digit 0.099 0.199
+       curly apos ’ 0.210 0.267
+    straight apos ' 0.309 0.312
+        semicolon ; 0.387 0.303
+          em dash — 0.390 0.430
+            colon : 0.521 0.484
+
+per lab (host / pool):
+newline                claude 0.000/0.000  gemini 0.000/0.001  gpt 0.000/0.000  glm 0.000/0.000  kimi 0.000/0.000  qwen3. 0.000/0.000
+hash #                 claude 0.000/0.000  gemini 0.000/0.000  gpt 0.000/0.000  glm 0.000/0.000  kimi 0.000/0.001  qwen3. 0.000/0.001
+ampersand &            claude 0.000/0.000  gemini 0.000/0.000  gpt 0.000/0.000  glm 0.000/0.000  kimi 0.000/0.000  qwen3. 0.000/0.000
+percent %              claude 0.000/0.005  gemini 0.000/0.001  gpt 0.000/0.004  glm 0.000/0.004  kimi 0.000/0.003  qwen3. 0.000/0.001
+bracket [              claude 0.000/0.000  gemini 0.000/0.000  gpt 0.001/0.001  glm 0.000/0.001  kimi 0.000/0.001  qwen3. 0.000/0.001
+starts lowercase       claude 0.000/0.000  gemini 0.000/0.001  gpt 0.000/0.000  glm 0.003/0.000  kimi 0.000/0.000  qwen3. 0.000/0.001
+ellipsis               claude 0.001/0.003  gemini 0.000/0.001  gpt 0.000/0.002  glm 0.000/0.006  kimi 0.000/0.004  qwen3. 0.000/0.002
+not ending in . ! ?    claude 0.000/0.001  gemini 0.000/0.018  gpt 0.000/0.000  glm 0.000/0.000  kimi 0.013/0.001  qwen3. 0.000/0.000
+underscore _           claude 0.000/0.002  gemini 0.000/0.001  gpt 0.004/0.005  glm 0.000/0.001  kimi 0.000/0.003  qwen3. 0.000/0.000
+slash /                claude 0.004/0.013  gemini 0.000/0.005  gpt 0.003/0.017  glm 0.003/0.016  kimi 0.007/0.019  qwen3. 0.000/0.012
+exclamation !          claude 0.004/0.015  gemini 0.002/0.022  gpt 0.003/0.013  glm 0.007/0.023  kimi 0.000/0.021  qwen3. 0.000/0.001
+en dash –              claude 0.003/0.010  gemini 0.000/0.001  gpt 0.008/0.028  glm 0.003/0.012  kimi 0.013/0.023  qwen3. 0.000/0.000
+asterisk *             claude 0.016/0.060  gemini 0.003/0.033  gpt 0.001/0.014  glm 0.000/0.033  kimi 0.000/0.031  qwen3. 0.000/0.001
+parenthesis (          claude 0.013/0.053  gemini 0.003/0.014  gpt 0.019/0.034  glm 0.007/0.058  kimi 0.007/0.053  qwen3. 0.000/0.007
+question ?             claude 0.033/0.047  gemini 0.035/0.030  gpt 0.029/0.040  glm 0.040/0.064  kimi 0.020/0.049  qwen3. 0.007/0.028
+curly dq “”            claude 0.000/0.000  gemini 0.005/0.008  gpt 0.100/0.170  glm 0.000/0.000  kimi 0.093/0.086  qwen3. 0.007/0.066
+straight dq "          claude 0.085/0.139  gemini 0.015/0.051  gpt 0.003/0.000  glm 0.107/0.172  kimi 0.013/0.095  qwen3. 0.000/0.003
+digit                  claude 0.135/0.216  gemini 0.037/0.138  gpt 0.095/0.195  glm 0.153/0.269  kimi 0.140/0.221  qwen3. 0.040/0.124
+curly apos ’           claude 0.000/0.001  gemini 0.202/0.359  gpt 0.473/0.538  glm 0.000/0.000  kimi 0.320/0.288  qwen3. 0.287/0.463
+straight apos '        claude 0.626/0.598  gemini 0.143/0.199  gpt 0.052/0.007  glm 0.627/0.660  kimi 0.233/0.330  qwen3. 0.120/0.043
+semicolon ;            claude 0.300/0.240  gemini 0.233/0.197  gpt 0.540/0.406  glm 0.410/0.298  kimi 0.613/0.410  qwen3. 0.393/0.352
+em dash —              claude 0.752/0.731  gemini 0.002/0.040  gpt 0.217/0.241  glm 0.807/0.763  kimi 0.520/0.654  qwen3. 0.033/0.056
+colon :                claude 0.541/0.490  gemini 0.193/0.200  gpt 0.677/0.592  glm 0.637/0.584  kimi 0.773/0.590  qwen3. 0.473/0.447
