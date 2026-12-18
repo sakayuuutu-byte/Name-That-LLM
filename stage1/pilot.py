@@ -1,0 +1,212 @@
+"""Plan B, stage 1 pilot: which PROMPT BANK makes API passages look like the host's?
+
+Stage 0 found that no public recipe reproduces the host, and that the gap is the same in all labs
+(more we/our/you, longer sentences, fewer digits/parentheses). A competitor measured the same thing
+directly: "The request template barely matters; the prompt bank does." So this pilot compares banks:
+
+  R  reconstructed train prompts (pjmathematician/ntl-train-prompts-reconstructed, CC BY-SA 4.0).
+     The host's own style lines ("vivid", "for a general audience", ...) are kept. Upper reference.
+  N  NEW prompts on NEW topics, written by an LLM in the style of R (few-shot). The stage-2 candidate:
+     usable for training without touching train prompts.
+  G  control: the same new topics as N, asked plainly ("Explain {topic}.").
+
+Every request: no system prompt, default sampling,
+    {prompt}\n\nWrite a single paragraph of about {N} words, with no title or headings.
+N log-uniform 40-250 (the host_exact form), first-party provider pinned through OpenRouter.
+
+Steps (each refuses to spend more than --cap_usd in total, counted from OpenRouter's reported cost):
+    python stage1/pilot.py models                       # resolve slugs + prices, no spend
+    python stage1/pilot.py prompts  --cap_usd 0.5       # write stage1/out/bank_N.csv (and G) with one model
+    python stage1/pilot.py generate --cap_usd 5 [--dry_run]
+    python stage1/pilot.py check                        # hostlike_check per bank -> stage1/out/check.txt
+The key is read from OPENROUTER_API_KEY if set; in the cloud session the proxy adds it instead.
+"""
+import argparse, json, math, os, random, re, subprocess, sys, time
+import pandas as pd
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "out")
+API = "https://openrouter.ai/api/v1"
+SUFFIX = "\n\nWrite a single paragraph of about {n} words, with no title or headings."
+
+# train label -> (search terms for the OpenRouter slug, first-party provider name, extra request fields)
+TARGETS = {
+    "gpt-5.6-sol":      (["openai/", "5.6", "sol"],   "OpenAI", {}),
+    "gpt-5.6-luna":     (["openai/", "5.6", "luna"],  "OpenAI", {}),
+    "gpt-5.6-terra":    (["openai/", "5.6", "terra"], "OpenAI", {}),
+    "gemini-3.6-flash": (["google/", "3.6", "flash"], "Google AI Studio", {}),
+    "gemini-3.8-flash": (["google/", "3.8", "flash"], "Google AI Studio", {}),
+    "glm-5.3":          (["z-ai/", "5.3"],            "Z.AI", {}),
+    "glm-5.3-flash":    (["z-ai/", "5.3", "flash"],   "Z.AI", {}),
+    "kimi-k3":          (["moonshotai/", "k3"],       "Moonshot AI", {"reasoning": {"effort": "high"}}),
+}
+PILOT_MODELS = ["gpt-5.6-luna", "gemini-3.6-flash", "glm-5.3-flash"]
+PROMPT_WRITER = "gemini-3.6-flash"   # writes bank N; cheap, and any lab will do for prompt text
+
+
+def hdr():
+    h = {"Content-Type": "application/json"}
+    if os.environ.get("OPENROUTER_API_KEY"):
+        h["Authorization"] = "Bearer " + os.environ["OPENROUTER_API_KEY"]
+    return h
+
+
+def catalog():
+    r = requests.get(API + "/models", timeout=60); r.raise_for_status()
+    return r.json()["data"]
+
+
+def resolve(cat, label):
+    terms, _, _ = TARGETS[label]
+    hits = [m for m in cat if all(t in m["id"].lower() for t in terms)]
+    if label == "glm-5.3":                      # do not pick the flash model for the big one
+        hits = [m for m in hits if "flash" not in m["id"].lower()]
+    hits = [m for m in hits if ":free" not in m["id"]]
+    return sorted(hits, key=lambda m: len(m["id"]))
+
+
+class Spend:
+    def __init__(self, cap):
+        self.cap, self.path = cap, os.path.join(OUT, "spend.json")
+        self.total = json.load(open(self.path))["usd"] if os.path.exists(self.path) else 0.0
+
+    def add(self, usd):
+        self.total += usd
+        json.dump({"usd": round(self.total, 6)}, open(self.path, "w"))
+
+    def ok(self):
+        return self.total < self.cap
+
+
+def call(slug, provider, extra, text, spend, max_tokens=4000):
+    body = {"model": slug, "messages": [{"role": "user", "content": text}], "max_tokens": max_tokens,
+            "provider": {"order": [provider], "allow_fallbacks": False}, "usage": {"include": True}, **extra}
+    for k in range(4):
+        r = requests.post(API + "/chat/completions", headers=hdr(), json=body, timeout=300)
+        if r.status_code in (429, 500, 502, 503):
+            time.sleep(5 * 2 ** k); continue
+        r.raise_for_status(); j = r.json(); break
+    else:
+        r.raise_for_status()
+    cost = float((j.get("usage") or {}).get("cost") or 0.0); spend.add(cost)
+    msg = j["choices"][0]["message"]
+    return (msg.get("content") or "").strip(), j.get("model", ""), j.get("provider", ""), cost, j["choices"][0].get("finish_reason")
+
+
+def cmd_models(a):
+    cat = catalog()
+    for lab in TARGETS:
+        hits = resolve(cat, lab)
+        if not hits:
+            print(f"{lab:18s} NOT FOUND"); continue
+        m = hits[0]; p = m.get("pricing", {})
+        print(f"{lab:18s} -> {m['id']:40s} in ${float(p.get('prompt', 0))*1e6:.2f}/M out ${float(p.get('completion', 0))*1e6:.2f}/M"
+              + (f"   (also: {', '.join(h['id'] for h in hits[1:4])})" if len(hits) > 1 else ""))
+
+
+def cmd_prompts(a):
+    rec = pd.read_csv(os.path.join(HERE, "data", "train_prompts_reconstructed.csv"))
+    rng = random.Random(0); spend = Spend(a.cap_usd)
+    lab = PROMPT_WRITER; slug = resolve(catalog(), lab)[0]["id"]; prov = TARGETS[lab][1]
+    banned = "; ".join(rec.topic.astype(str))
+    rows = []
+    while len(rows) < a.n_prompts and spend.ok():
+        shots = rec.sample(15, random_state=rng.randint(0, 10**6))
+        ask = ("Below are writing prompts from one prompt bank.\n\n"
+               + "\n".join(f"- {p}" for p in shots.inferred_prompt) +
+               f"\n\nWrite 10 NEW prompts for the same bank: same voice, same mix of domains and task types "
+               f"(mostly 'explain a concept' and 'describe/narrate'; some argue or story), same kind of style "
+               f"instructions. Each must be on a specific topic that is NOT any of these: {banned}.\n"
+               'Return only JSON: [{"prompt": "...", "topic": "a short noun phrase naming the topic"}, ...]')
+        txt, served, prov_used, cost, _ = call(slug, prov, {}, ask, spend, max_tokens=6000)
+        m = re.search(r"\[.*\]", txt, re.S)
+        try:
+            got = json.loads(m.group(0)) if m else []
+        except json.JSONDecodeError:
+            got = []
+        seen = {r["topic"].lower() for r in rows}
+        rows += [g for g in got if isinstance(g, dict) and g.get("prompt") and g.get("topic")
+                 and g["topic"].lower() not in seen]
+        print(f"bank N: {len(rows)} prompts, spent ${spend.total:.4f}")
+    rows = rows[:a.n_prompts]
+    n = pd.DataFrame({"bank_id": [f"N{i:03d}" for i in range(len(rows))],
+                      "prompt": [r["prompt"] for r in rows], "topic": [r["topic"] for r in rows]})
+    n.to_csv(os.path.join(OUT, "bank_N.csv"), index=False)
+    g = n.assign(bank_id=n.bank_id.str.replace("N", "G"), prompt="Explain " + n.topic.str.strip().str.rstrip(".") + ".")
+    g.to_csv(os.path.join(OUT, "bank_G.csv"), index=False)
+    print(f"wrote {len(n)} N and G prompts; total spent ${spend.total:.4f}")
+
+
+def banks(n_prompts):
+    rec = pd.read_csv(os.path.join(HERE, "data", "train_prompts_reconstructed.csv"))
+    r = rec.sample(n_prompts, random_state=0)
+    out = {"R": pd.DataFrame({"bank_id": "R" + r.prompt_id.astype(str), "prompt": r.inferred_prompt.values})}
+    for b in "NG":
+        p = os.path.join(OUT, f"bank_{b}.csv")
+        if os.path.exists(p):
+            out[b] = pd.read_csv(p).head(n_prompts)
+    return out
+
+
+def cmd_generate(a):
+    spend = Spend(a.cap_usd); bk = banks(a.n_prompts)
+    if not set("NG") <= set(bk):
+        sys.exit("run `prompts` first (bank N and G missing)")
+    cat = None if a.dry_run else catalog()
+    path = os.path.join(OUT, "passages.csv")
+    done = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["key"])
+    have = set(done.key); rows = []
+    rng = random.Random(1)
+    plan = []
+    for lab in a.models:
+        for b, df in bk.items():
+            for r in df.itertuples():
+                n = int(round(math.exp(rng.uniform(math.log(40), math.log(250)))))
+                plan.append((lab, b, r.bank_id, r.prompt, n))
+    todo = [p for p in plan if f"{p[0]}|{p[2]}" not in have]
+    print(f"{len(plan)} requests planned, {len(todo)} to do; spent so far ${spend.total:.4f}, cap ${a.cap_usd}")
+    if a.dry_run:
+        for p in todo[:3]:
+            print("---", p[0], p[2]); print(p[3] + SUFFIX.format(n=p[4]))
+        return
+    slugs = {lab: resolve(cat, lab)[0]["id"] for lab in a.models}
+    for i, (lab, b, pid, prompt, n) in enumerate(todo):
+        if not spend.ok():
+            print(f"CAP REACHED at ${spend.total:.4f}; stopping (rerun with a higher --cap_usd to resume)"); break
+        _, prov, extra = TARGETS[lab]
+        try:
+            txt, served, prov_used, cost, fin = call(slugs[lab], prov, extra, prompt + SUFFIX.format(n=n), spend)
+        except requests.HTTPError as e:
+            print(f"  {lab} {pid}: HTTP {e.response.status_code} {e.response.text[:200]}"); continue
+        rows.append(dict(key=f"{lab}|{pid}", model=lab, bank=b, prompt_id=pid, n_target=n, text=txt,
+                         served_model=served, provider=prov_used, cost=cost, finish=fin))
+        if len(rows) % 20 == 0 or i == len(todo) - 1:
+            pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+            print(f"  {i+1}/{len(todo)}  spent ${spend.total:.4f}")
+    pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+
+
+def cmd_check(a):
+    p = pd.read_csv(os.path.join(OUT, "passages.csv"))
+    p = p[p.text.astype(str).str.split().str.len() >= 20]
+    lines = []
+    for b in sorted(p.bank.unique()):
+        f = os.path.join(OUT, f"check_{b}.csv"); p[p.bank == b][["model", "text"]].to_csv(f, index=False)
+        res = subprocess.run([sys.executable, os.path.join(HERE, "..", "stage0", "hostlike_check.py"), f, a.train],
+                             capture_output=True, text=True)
+        lines += [f"== bank {b} ==", res.stdout.strip() or res.stderr.strip()[-500:]]
+    txt = "\n".join(lines); print(txt)
+    open(os.path.join(OUT, "check.txt"), "w").write(txt + "\n")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["models", "prompts", "generate", "check"])
+    ap.add_argument("--cap_usd", type=float, default=5.0)
+    ap.add_argument("--n_prompts", type=int, default=60)
+    ap.add_argument("--models", nargs="+", default=PILOT_MODELS)
+    ap.add_argument("--train", default=os.path.join(HERE, "..", "train.csv"))
+    ap.add_argument("--dry_run", action="store_true")
+    a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
+    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check}[a.step](a)
