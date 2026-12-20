@@ -1,0 +1,9 @@
+gemini-3.7-flash: we_our host 0.70 recon 0.74 pool 0.44, you_your host 0.54 recon 0.38 pool 0.39, sent_len host 23.93 recon 22.74 pool 22.51, semicolon host 0.20 recon 0.22 pool 0.22, not_x_but host 0.14 recon 0.13 pool 0.11, digit host 0.22 recon 0.30 pool 0.63, paren host 0.01 recon 0.02 pool 0.03, em_dash host 0.01 recon 0.27 pool 0.12
+gemini-3.8-flash: we_our host 0.76 recon 0.71 pool 0.32, you_your host 0.60 recon 0.45 pool 0.45, sent_len host 22.77 recon 23.33 pool 22.31, semicolon host 0.28 recon 0.31 pool 0.24, not_x_but host 0.15 recon 0.19 pool 0.10, digit host 0.13 recon 0.29 pool 0.77, paren host 0.00 recon 0.00 pool 0.02, em_dash host 0.00 recon 0.16 pool 0.01
+kimi-k3: we_our host 0.77 recon 0.68 pool 0.45, you_your host 0.51 recon 0.34 pool 0.38, sent_len host 26.06 recon 23.96 pool 23.18, semicolon host 0.82 recon 0.71 pool 0.46, not_x_but host 0.38 recon 0.24 pool 0.17, digit host 0.58 recon 0.70 pool 1.24, paren host 0.00 recon 0.07 pool 0.08, em_dash host 0.88 recon 1.03 pool 1.10
+qwen3.8-max: we_our host 0.74 recon 0.68 pool 0.30, you_your host 0.48 recon 0.41 pool 0.53, sent_len host 22.35 recon 21.25 pool 21.82, semicolon host 0.38 recon 0.52 pool 0.40, not_x_but host 0.42 recon 0.24 pool 0.18, digit host 0.18 recon 0.36 pool 0.84, paren host 0.00 recon 0.00 pool 0.02, em_dash host 0.05 recon 0.06 pool 0.09
+           model   n  AUC recon-prompts      pool all pool first-party
+gemini-3.7-flash 149              0.777 0.785 ± 0.019    0.782 ± 0.013
+gemini-3.8-flash 150              0.694 0.774 ± 0.021    0.779 ± 0.029
+         kimi-k3 149              0.587 0.730 ± 0.026    0.697 ± 0.032
+     qwen3.8-max 149              0.620 0.719 ± 0.026    0.752 ± 0.013

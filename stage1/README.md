@@ -18,6 +18,10 @@ Models: gpt-5.6-luna, gemini-3.6-flash, glm-5.3-flash. Plan: 60 prompts × 3 ban
 - Public Open Pool samples, same three models: 0.72–0.75 (GLM 0.68), sd 0.03–0.09 at n=40, 0.03–0.05 at n=80.
 - One bank × one model at n=60 is about ±0.06. The decision uses the mean over the three models.
 
+## Update after exp34 (free)
+- The R arm is already answered by an existing set (cv/RESULTS.md exp34): reconstructed prompts bring Kimi to 0.59, Qwen to 0.62 and Gemini-3.8 to 0.69, from 0.72–0.78. Run N vs G only (`--skip_R` is not implemented; drop R by editing `banks()` if wanted).
+- Gemini passages need an em-dash filter: host Gemini has almost none.
+
 ## Decision rule (fixed before running)
 - **Go to stage 2** only if bank N's mean AUC is ≤ 0.64, i.e. about 0.08 below the pool's 0.72, and N is within 0.04 of R.
 - If R itself is not below about 0.66, the prompts do not explain the gap. Stop plan B; the remaining gap is a host-side filter or settings.

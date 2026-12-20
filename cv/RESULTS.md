@@ -861,3 +861,21 @@ inside the +-0.006 run-to-run spread we measured. Verdict: no component with off
   - The 0.744 fork is used unchanged.
   - Removing Sinkhorn in robust-v27 was not harmful, but it was not a needed fix either.
 - Rule from now on: call a setting a risk only if its loss is beyond noise at realistic test size and mix, over more than one seed. A setting without CV evidence is "unknown", not "fragile".
+
+## exp34: passages on the host's own (reconstructed) prompts (free test of stage 1's question)
+Data: markbarney/ntl-matched-passages-four-models (597 passages, one per reconstructed train prompt, first-party routes).
+Judge: hostlike AUC (stage0 style features) vs Open Pool passages of the same label on other prompts, same n, 10 resamples. Output: `stage0/exp34_output.txt`.
+
+| label | AUC, reconstructed prompts | pool, all sources | pool, first-party |
+|---|---|---|---|
+| kimi-k3 | **0.587** | 0.730 ± 0.026 | 0.697 ± 0.032 |
+| qwen3.8-max | **0.620** | 0.719 ± 0.026 | 0.752 ± 0.013 |
+| gemini-3.8-flash | **0.694** | 0.774 ± 0.021 | 0.779 ± 0.029 |
+| gemini-3.7-flash | 0.777 | 0.785 ± 0.019 | 0.782 ± 0.013 |
+
+- The host's prompts explain the "we/our" gap. Rates per 100 words: host 0.70–0.77, reconstructed prompts 0.68–0.74, pool 0.30–0.45. Digits are also halved (pool 0.6–1.2 → 0.3–0.7). This confirms "the prompt bank matters" with our own judge.
+- What remains: "you/your" is lower than the host (0.34–0.45 vs 0.48–0.60), "not X but" is lower, and digits are still higher.
+- **Gemini em dashes.** Host Gemini (all 4 labels) has ~0 em dashes per 100 words (0.00–0.01). API Gemini has 0.18–0.30. No replacement character appears (commas and hyphens are unchanged). So the host's Gemini outputs come from a setting or a selection that avoids em dashes. That is why gemini-3.7 does not improve.
+  - As a post-processing rule this gives nothing: the tbn stack already puts 0.1% Gemini mass on the 1,052 em-dash train passages, and BA stays 0.7969 with the rule.
+  - The rule matters for data. External Gemini passages with em dashes teach the wrong signal, so filter or downweight them.
+- Consequences for stage 1: the R arm is answered (it works for 3 of 4 labels), so the pilot can test N (new prompts in the host's style) vs G only, at 2/3 of the cost. Gemini needs an em-dash filter as well.
