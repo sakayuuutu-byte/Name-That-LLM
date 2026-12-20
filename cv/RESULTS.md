@@ -897,3 +897,31 @@ Each was compared by code diff against kozykappa's 0.754 (27B weight 2.2).
   - It is unknown whether the review helps (it cannot be cross-validated here). The cap change makes the outcome less random, not proven better.
 - **aikhmelnytskyy 0.754:** Beauty + 27B at 2.2 + its own LoRA tie-break, the same score as kozykappa. The extra models do not show on the LB.
 - **Conclusion:** no new score lever. The public frontier is a plateau at 0.752–0.755 with the 27B reader. For our final pick from this lineage, two optional guards are worth considering: the 27B unscored-row re-blend and the review cap at 2%. Both are unknown (未検証), not proven gains.
+
+## Public notebooks 12/20 evening: full re-check of the top 40 (every diff read in full)
+The first pass read only the first 25 diff lines; this pass reads every diff and the write-ups.
+- **Timeout risk is the main danger of the 27B lineage.**
+  - kirilltym: two versions that added one small step each (V56, V59) **timed out** (no score).
+  - lightningv08: a run with their own NF4 classifier "exceeded the notebook limit".
+  - The 0.752–0.754 pipeline sits close to 9 h.
+  - kozykappa's "adaptive ensemble refinement" adds deadlines to the Kimi, GPT and ATLAS stages (each raises TimeoutError and is skipped when the budget is low) and kills hung subprocesses. This is real protection against a zero-score failure.
+- **27B coverage.** The base gives the 27B reader 69 min (including load), longest passages first, batch size 4.
+  - If the time runs out, the shortest passages stay unscored. Those are the hardest rows.
+  - The same e162 2.0 setup scored 0.752 (paysis) and 0.747 (lightningv08's reproduction); lightningv08 says the runs "differ in coverage".
+  - Fixes seen:
+    - lightningv08 0.753: length-sorted batches up to 8, no time limit, every row required (fuller coverage, more timeout risk).
+    - kozykappa adaptive: up to 8 short passages per batch, time limit kept.
+    - zehaozhao divfix and kishor V21: re-blend unscored rows without the 27B vote.
+  - Coverage on the hidden test is unknown (logs are hidden).
+- **Weight plateau confirmed with real scores** (lightningv08's table): 2.0 → 0.752 / 0.747, 2.2 → 0.754, 2.4 → **0.750** (csvyyds' title says 755), 3.0 → 0.752. Do not tune the weight.
+- **kirilltym's replay vs LB:**
+  - A "same-prompt discount" gained +0.013 in their train replay but 0.000 on the LB.
+  - V61 was −0.006 on the LB against 24/24 replay comparisons pointing up.
+  - So train replays mislead for group-structure steps, which supports our evidence rule.
+- **Avoid zehaozhao v53 "cluster752":** it adds a linear_sum_assignment (one-author-per-prompt) step, the kind that cost −12.5 points on the LB (Beauty, our 0.380).
+- Others:
+  - hhhhhhyc: svc weight 12 → 14.
+  - flexonafft: 27B 2.4 plus an adaptive selector.
+  - mzishran: cross-family paired correction, V15 target 0.756, score pending, unknown.
+  - The rest are copies, plots or EDA.
+- **For our final pick:** start from kozykappa's adaptive-deadline version (or add its deadlines), keep weight 2.0–2.2, and add the unscored-row re-blend. Do not add new steps that lengthen the run.
