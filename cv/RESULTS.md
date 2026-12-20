@@ -925,3 +925,6 @@ The first pass read only the first 25 diff lines; this pass reads every diff and
   - mzishran: cross-family paired correction, V15 target 0.756, score pending, unknown.
   - The rest are copies, plots or EDA.
 - **For our final pick:** start from kozykappa's adaptive-deadline version (or add its deadlines), keep weight 2.0–2.2, and add the unscored-row re-blend. Do not add new steps that lengthen the run.
+
+## All-in LB result (12/20): 0.734 vs robust-v27 0.733 → +0.001, noise
+Own readers (plan B 0.10, Mistral 0.10, Gemini family 0.30) on top of robust-v27. By the rule fixed beforehand (±0.004 = noise), **the own-reader direction is closed**. This matches the CV (gains only on the weak stack) and discussion #768433. Final slots should come from the 27B lineage.
