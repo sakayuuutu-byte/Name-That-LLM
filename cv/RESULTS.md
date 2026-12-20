@@ -879,3 +879,21 @@ Judge: hostlike AUC (stage0 style features) vs Open Pool passages of the same la
   - As a post-processing rule this gives nothing: the tbn stack already puts 0.1% Gemini mass on the 1,052 em-dash train passages, and BA stays 0.7969 with the rule.
   - The rule matters for data. External Gemini passages with em dashes teach the wrong signal, so filter or downweight them.
 - Consequences for stage 1: the R arm is answered (it works for 3 of 4 labels), so the pilot can test N (new prompts in the host's style) vs G only, at 2/3 of the cost. Gemini needs an em-dash filter as well.
+
+## Public notebooks 12/20: anything beyond the 27B reader weight?
+Each was compared by code diff against kozykappa's 0.754 (27B weight 2.2).
+- **cosmorin "Exact Lab x Carbon/Fable" and ozertuu 0.754:** a copy plus plots that run only in the commit preview. Nothing new.
+- **mizeroluckygall "Louder 27B":** identical to the base apart from the output print.
+- **csvyyds 0.755 "typography soft":** the spaced-em-dash rule becomes a soft prior (Opus +0.3).
+  - On train, all 86 spaced-em-dash passages are opus-4-6, opus-5 or glm (the hard rule's allowed set). In the pool, 99% are.
+  - So the change touches almost nothing; +0.001 is noise.
+- **kishor1123 V21 "calibrated 27B":** two changes, score not published.
+  - (a) If the 27B reader leaves rows unscored (time limit 1.15 h), those rows are re-blended without its constant vote. This is a sound guard.
+  - (b) A within-family top-2 calibration fitted on Open Pool, at most 1.2% of rows. Unknown.
+- **prvsiyan "Beauty in Residual Voices" (0.744 base, no 27B):**
+  - Sinkhorn option 0.15 (left at 0.30).
+  - A shared stage deadline.
+  - **The sibling_variant review cap goes from 1% to 2%.** The review is cancelled whole when it proposes more than len/100 changes. Kirill's train replay shows 27 proposals against a cap of 26 at ATLAS 0.44, so on the hidden test whether it applies is close to a coin flip. That review is in the 0.744 and pub27 lineage we plan to use.
+  - It is unknown whether the review helps (it cannot be cross-validated here). The cap change makes the outcome less random, not proven better.
+- **aikhmelnytskyy 0.754:** Beauty + 27B at 2.2 + its own LoRA tie-break, the same score as kozykappa. The extra models do not show on the LB.
+- **Conclusion:** no new score lever. The public frontier is a plateau at 0.752–0.755 with the 27B reader. For our final pick from this lineage, two optional guards are worth considering: the 27B unscored-row re-blend and the review cap at 2%. Both are unknown (未検証), not proven gains.
