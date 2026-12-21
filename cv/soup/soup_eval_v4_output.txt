@@ -1,0 +1,22 @@
+== markbarney
+   e142             {'n': 597, 'ba': 0.5478, 'logloss': 1.3219}
+   e152             {'n': 597, 'ba': 0.6031, 'logloss': 1.2124}
+   e162             {'n': 597, 'ba': 0.5612, 'logloss': 1.9063}
+   soup             {'n': 597, 'ba': 0.5846, 'logloss': 1.1621}
+   output_ens       {'n': 597, 'ba': 0.5897, 'logloss': 1.1912}
+   soup_minus_e162  {'mean': 0.0244, 'lo': 0.0015, 'hi': 0.0465}
+== haileycheng
+   e142             {'n': 998, 'ba': 0.7064, 'logloss': 1.0476}
+   e152             {'n': 998, 'ba': 0.8032, 'logloss': 0.6893}
+   e162             {'n': 998, 'ba': 0.8189, 'logloss': 0.8593}
+   soup             {'n': 998, 'ba': 0.8204, 'logloss': 0.6105}
+   output_ens       {'n': 998, 'ba': 0.8225, 'logloss': 0.5846}
+   soup_minus_e162  {'mean': 0.0014, 'lo': -0.0132, 'hi': 0.0158}
+== all
+   e142             {'n': 1595, 'ba': 0.6775, 'logloss': 1.1503}
+   e152             {'n': 1595, 'ba': 0.7629, 'logloss': 0.8851}
+   e162             {'n': 1595, 'ba': 0.7695, 'logloss': 1.2512}
+   soup             {'n': 1595, 'ba': 0.7743, 'logloss': 0.817}
+   output_ens       {'n': 1595, 'ba': 0.7775, 'logloss': 0.8116}
+   soup_minus_e162  {'mean': 0.0043, 'lo': -0.007, 'hi': 0.0161}
+[pub27 14:20:18] SOUP EVAL DONE

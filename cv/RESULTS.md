@@ -947,3 +947,18 @@ Own readers (plan B 0.10, Mistral 0.10, Gemini family 0.30) on top of robust-v27
 - Each step is +0.001 on a ~1,600-row public LB, which is within noise individually. Still, it is a consistent sequence by different authors, and the pieces are new evidence, not knob turns.
 - **Risk:** none of the 0.756 notebooks carries the stage deadlines from kozykappa's adaptive version (0 TimeoutError guards; lightningv08 also has no 27B time limit). They add ATLAS reads, so runtime is longer than at 0.754.
 - **Implication:** the bronze line (0.754 on 12/21) will follow this line. A robust copy of the 0.756 line with deadlines added is the next candidate. Our robust-27b (0.754 line) is now behind it.
+
+## 27B checkpoint soup diagnostic (2026-12-21, sakayuya/ntl-diag-27b-soup-do-not-select V4)
+
+Eval: markbarney 597 + haileycheng 998 rows (15 labels). Soup = mean of e142/e152/e162 LoRA deltas and heads; one forward pass, same cost as e162.
+
+| set | e142 | e152 | e162 | soup | output_ens (3x cost) | soup - e162 [90%] |
+|---|---|---|---|---|---|---|
+| markbarney BA | 0.548 | 0.603 | 0.561 | 0.585 | 0.590 | +0.024 [+0.002, +0.047] |
+| haileycheng BA | 0.706 | 0.803 | 0.819 | 0.820 | 0.823 | +0.001 [-0.013, +0.016] |
+| all BA | 0.678 | 0.763 | 0.770 | 0.774 | 0.778 | +0.004 [-0.007, +0.016] |
+| all logloss | 1.150 | 0.885 | 1.251 | 0.817 | 0.812 | |
+
+Decision rule met (soup >= e162 on both sets, interval not clearly negative). Gain is on the off-distribution set
+(markbarney) and in calibration (logloss 1.25 -> 0.82: e162 is over-confident). Caveat: soup logits are softer, so the
+fixed 27B blend weight (2.0-2.2) gives it less effective say; the LB test keeps the weight unchanged. Full output in cv/soup/.
