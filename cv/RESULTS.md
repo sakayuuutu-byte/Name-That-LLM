@@ -928,3 +928,11 @@ The first pass read only the first 25 diff lines; this pass reads every diff and
 
 ## All-in LB result (12/20): 0.734 vs robust-v27 0.733 → +0.001, noise
 Own readers (plan B 0.10, Mistral 0.10, Gemini family 0.30) on top of robust-v27. By the rule fixed beforehand (±0.004 = noise), **the own-reader direction is closed**. This matches the CV (gains only on the weak stack) and discussion #768433. Final slots should come from the 27B lineage.
+
+## 12/21: two "our own lever" ideas tested for free, both closed
+- **Length compliance (relative to the prompt's target length).** In train, within-prompt log-length variance (0.275) equals the total variance (0.273). The host drew the length target per passage, not per prompt. Per-model relative-length means differ little (F 1.4). Closed.
+- **"This author never writes X" rules (exp35, `cv/exp35_never_rules.py`).** Rules were mined inside prompt-grouped folds (e.g. Gemini + em dash, Claude/GLM + curly apostrophe, GPT luna/sol + straight apostrophe) and applied to the tbn stack OOF.
+  - Result: BA 0.7969 → 0.7962–0.7966. Too few answers change, and more of them go right→wrong. The stack already knows typography. Closed.
+- **Untested idea: a 27B checkpoint soup.** The adapters e142/e152/e162 (nischaydnk, CC0) share one config (r16, alpha 32, the same target modules); only e162 is used publicly (42 of 42 notebooks).
+  - The exact average of the three LoRA deltas is a rank-48 LoRA: A_cat = [A1;A2;A3], B_cat = [B1 B2 B3]/3, plus the averaged heads.
+  - This adds no 27B pass, so no extra runtime. Unknown until measured.
