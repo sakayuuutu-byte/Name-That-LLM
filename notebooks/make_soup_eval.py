@@ -59,6 +59,8 @@ y = np.array([LABELS.index(l) for l in ev.label])
 R.log(f"eval rows {len(ev)}: " + str(ev.groupby("set").size().to_dict()))
 
 ref = find("takasuh168", "qwen38-27b-nf4-name-that-llm")
+if (ref / "base" / "config.json").is_file():   # same rule as r27_stage.main
+    ref = ref / "base"
 shards = [find("nischaydnk", f"ntl-27b-nf4-shard{i}") / f"model-{i:05d}-of-00004.safetensors" for i in range(1, 5)]
 R.preread(shards)
 model = R.load_backbone(R.build_base(Path("/kaggle/temp/r27/base"), shards, ref))
