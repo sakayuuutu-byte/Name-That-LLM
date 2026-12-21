@@ -936,3 +936,14 @@ Own readers (plan B 0.10, Mistral 0.10, Gemini family 0.30) on top of robust-v27
 - **Untested idea: a 27B checkpoint soup.** The adapters e142/e152/e162 (nischaydnk, CC0) share one config (r16, alpha 32, the same target modules); only e162 is used publicly (42 of 42 notebooks).
   - The exact average of the three LoRA deltas is a rank-48 LoRA: A_cat = [A1;A2;A3], B_cat = [B1 B2 B3]/3, plus the averaged heads.
   - This adds no 27B pass, so no extra runtime. Unknown until measured.
+
+## Public notebooks 12/21: the 0.755–0.756 line (diffs read in full)
+- **wellkilo V3 0.755: "cross-family ATLAS".** After the paired (within-family) ATLAS duel, a second ATLAS comparison reaches close pairs from different families (Claude vs GLM; two of GPT, Kimi and Qwen).
+  - Conditions: gap < 0.80, runner-up compatible with the punctuation, at most 1% of rows, earlier changes protected.
+- **lightningv08 0.756:** wellkilo plus a lower vote (0.20) for a Claude/GLM challenger that was not already second in the base or refined ranking.
+  - Its write-up: "these decisions have no elapsed-time cutoff".
+- **evereschen 0.755: "Flash morphology gate".** A fixed pairwise ranker for gemini-3.7 vs 3.8 on same-prompt mutual neighbours, fitted offline on 6,100 Open Pool pairs, moving at most one row per pair. maratsaratov 0.756 = lightningv08 0.756 + this gate.
+- **kozykappa 0.755:** Kimi probe calibration (ATLAS weight 0.32, peer review).
+- Each step is +0.001 on a ~1,600-row public LB, which is within noise individually. Still, it is a consistent sequence by different authors, and the pieces are new evidence, not knob turns.
+- **Risk:** none of the 0.756 notebooks carries the stage deadlines from kozykappa's adaptive version (0 TimeoutError guards; lightningv08 also has no 27B time limit). They add ATLAS reads, so runtime is longer than at 0.754.
+- **Implication:** the bronze line (0.754 on 12/21) will follow this line. A robust copy of the 0.756 line with deadlines added is the next candidate. Our robust-27b (0.754 line) is now behind it.
