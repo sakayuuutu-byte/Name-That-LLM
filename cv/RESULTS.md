@@ -973,3 +973,17 @@ Originals (the rest are forks or verbatim copies, e.g. ozertuu = lightningv08 V5
 - The 0.758 line asserts that all 27B rows are scored (no unscored-row path).
 
 **Warning for our soup:** goodpjw2008 reports "mean of two 27B adapters, in the 0.754 code" = 0.744 on LB (-0.010) although its replay was +0.006. Their e664 adapter has a 3.5x smaller logit spread (2.09 vs 7.57) and lost 0.016. The pipeline's fixed 2.2 weight multiplies the logits, so a softer reader gets less say. Our soup is softer too (log loss 1.25 -> 0.82). Expect the soup submission to risk a similar loss.
+
+## Public notebooks 12/22 (watch): 0.764 Bi-Cluster readers (omerfarukmerey V2)
+
+- Rebuilds the inference of two "Bi-Cluster" readers whose weights the 0.771 team (stupidxie, "Yang Kuang Ou") published
+  (stupidxie/ntl-v24-assets, CC0): Phi-4 and Qwen3-14B-Base, LoRA r32, read all answers of one inferred prompt together
+  without the causal mask; a plain head and a cluster-centred head.
+- Mixed into the base blend in log space at share 0.7, before native q8; everything after is the public 0.758 line
+  (Kimi 0.08, Flash gate, cross-family ATLAS). The five multi-depth LoRA readers are removed; run 6 h 37 vs 7.5-8.8 h.
+- Out-of-sample evidence (data generated 12-12..21 Dec, after all checkpoints): 1,460 passages, public base 0.728 ->
+  0.766 (share 0.7); +0.035 at 0.5 with prompt bootstrap [+0.021, +0.049]; a second fresh set (1,076 passages) agrees
+  (0.459 -> 0.494/0.515). Public LB 0.758 -> 0.764, one submission. Fail-safe: a reader that cannot load or would start
+  too late is skipped (then it is the public line). 43 inputs.
+- mizeroluckygall's "Bi-Cluster Readers on the Flash Gate Stack" is a derivative (readers in 4-bit).
+- Verdict: switch candidate (beats our best copy by +0.006 and the gain is shown on fresh data, which is what private needs).

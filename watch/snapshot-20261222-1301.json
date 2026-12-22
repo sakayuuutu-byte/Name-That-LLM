@@ -1,0 +1,567 @@
+{
+ "time": "2026-12-22T13:01+00:00",
+ "top": [
+  {
+   "ref": "omerfarukmerey/0-764-bi-cluster-readers-from-public-weights",
+   "title": "0.764 | Bi-Cluster Readers from Public Weights",
+   "votes": 4,
+   "last_run": "2026-12-22T12:49",
+   "title_score": 0.764
+  },
+  {
+   "ref": "lightningv08/0-758-qwen3-8-27b-kimi-atlas-flash-pairs",
+   "title": "0.758 | Qwen3.8-27B + Kimi + ATLAS + Flash Pairs",
+   "votes": 128,
+   "last_run": "2026-12-21T18:46",
+   "title_score": 0.758
+  },
+  {
+   "ref": "areebbb/0-758-who-wrote-it",
+   "title": "0.758 | Who Wrote It?",
+   "votes": 131,
+   "last_run": "2026-12-22T03:29",
+   "title_score": 0.758
+  },
+  {
+   "ref": "ghazarosbarseghyan91/ntl-queue-ramp",
+   "title": "NTL queue ramp",
+   "votes": 65,
+   "last_run": "2026-12-22T11:38",
+   "title_score": null
+  },
+  {
+   "ref": "prvsiyan/fable-of-unchosen-experiments",
+   "title": "Fable of Unchosen Experiments",
+   "votes": 9,
+   "last_run": "2026-12-22T11:55",
+   "title_score": null
+  },
+  {
+   "ref": "banany338/name-that-llm-0-754-explained-readers-glm-kimi",
+   "title": "Name That LLM 0.754 explained: readers, GLM, Kimi",
+   "votes": 156,
+   "last_run": "2026-12-22T13:00",
+   "title_score": 0.754
+  },
+  {
+   "ref": "bigbag1983/ntl-0757-kpw08",
+   "title": "ntl 0757 kpw08",
+   "votes": 8,
+   "last_run": "2026-12-21T11:45",
+   "title_score": 0.757
+  },
+  {
+   "ref": "bigbag1983/ntl-0757-kpw08w32",
+   "title": "ntl 0757 kpw08w32",
+   "votes": 8,
+   "last_run": "2026-12-21T11:54",
+   "title_score": 0.757
+  },
+  {
+   "ref": "wellkilo/lb-0-758-name-that-llm-kimi-atlas-flash",
+   "title": "[LB 0.758] Name That LLM | Kimi + ATLAS + Flash",
+   "votes": 95,
+   "last_run": "2026-12-22T01:18",
+   "title_score": 0.758
+  },
+  {
+   "ref": "csvyyds/ntl-757-fg-probe008-cross032",
+   "title": "NTL 757 fg probe008 cross032",
+   "votes": 37,
+   "last_run": "2026-12-21T17:11",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-757-fg-p008-c032-peer",
+   "title": "NTL 757 fg p008 c032 peer",
+   "votes": 0,
+   "last_run": "2026-12-21T17:17",
+   "title_score": null
+  },
+  {
+   "ref": "abdur0001/name-that-llm-unified-ensemble",
+   "title": "Name That LLM Unified Ensemble",
+   "votes": 0,
+   "last_run": "2026-12-22T12:52",
+   "title_score": null
+  },
+  {
+   "ref": "kalidenaiarys/ntl-kimi-flash-fusion-f",
+   "title": "NTL Kimi Flash Fusion F",
+   "votes": 10,
+   "last_run": "2026-12-21T17:26",
+   "title_score": null
+  },
+  {
+   "ref": "abhinavs90/ntl-v2-758",
+   "title": "ntl-v2-758",
+   "votes": 1,
+   "last_run": "2026-12-22T10:02",
+   "title_score": null
+  },
+  {
+   "ref": "hitoshiashida/how-to-hit-0-758-kimi-atlas-flash-pairs",
+   "title": "How to Hit 0.758 Kimi ATLAS Flash Pairs",
+   "votes": 0,
+   "last_run": "2026-12-22T03:36",
+   "title_score": 0.758
+  },
+  {
+   "ref": "drblueming/ntl-copy-light-0758",
+   "title": "ntl copy light-0758",
+   "votes": 0,
+   "last_run": "2026-12-22T03:45",
+   "title_score": 0.758
+  },
+  {
+   "ref": "dulnithliyanage/0-758-where-18-llms-collide-and-3-gates-win",
+   "title": "0.758 | Where 18 LLMs Collide and 3 Gates Win",
+   "votes": 1,
+   "last_run": "2026-12-22T04:04",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0758-s30-v1",
+   "title": "NTL 0758 s30 v1",
+   "votes": 0,
+   "last_run": "2026-12-22T04:45",
+   "title_score": 0.758
+  },
+  {
+   "ref": "csvyyds/ntl-759-fg-p008-c032-fpairs",
+   "title": "NTL 759 fg p008 c032 fpairs",
+   "votes": 5,
+   "last_run": "2026-12-22T04:47",
+   "title_score": null
+  },
+  {
+   "ref": "matterhorn3838/name-that-llm-v1",
+   "title": "Name THAT LLM V1!",
+   "votes": 79,
+   "last_run": "2026-12-22T05:11",
+   "title_score": null
+  },
+  {
+   "ref": "lucifer19/name-that-llm-the-apex-trial",
+   "title": "🐈‍⬛ Name That LLM | The Apex Trial",
+   "votes": 39,
+   "last_run": "2026-12-22T11:28",
+   "title_score": null
+  },
+  {
+   "ref": "maverickss26/kaggle-name-the-llm-v6",
+   "title": "Kaggle_name_the_LLM_v6",
+   "votes": 120,
+   "last_run": "2026-12-21T12:57",
+   "title_score": null
+  },
+  {
+   "ref": "mizeroluckygall/ntl-bi-cluster-readers-on-the-flash-gate-stack",
+   "title": "NTL | Bi-Cluster Readers on the Flash Gate Stack",
+   "votes": 80,
+   "last_run": "2026-12-22T04:41",
+   "title_score": null
+  },
+  {
+   "ref": "ozertuu/0-758-dual-svc-residual-refinement-apex",
+   "title": "0.758+ | Dual-SVC Residual Refinement Apex",
+   "votes": 161,
+   "last_run": "2026-12-22T12:38",
+   "title_score": 0.758
+  },
+  {
+   "ref": "alexchilton/name-that-llm-0-757-what-moved-the-board",
+   "title": "Name That LLM 0.757 | What Moved the Board",
+   "votes": 103,
+   "last_run": "2026-12-22T02:57",
+   "title_score": 0.757
+  },
+  {
+   "ref": "maratsaratov/0-756-line-qwen3-8-27b-flash-morphology-gate",
+   "title": "0.756 line - Qwen3.8-27B + Flash Morphology Gate",
+   "votes": 125,
+   "last_run": "2026-12-22T08:55",
+   "title_score": 0.756
+  },
+  {
+   "ref": "kozykappa/lb-0-757-ntl-probe-calibration-family-atlas",
+   "title": "[LB 0.757] NTL | Probe Calibration + Family ATLAS",
+   "votes": 98,
+   "last_run": "2026-12-22T10:16",
+   "title_score": 0.757
+  },
+  {
+   "ref": "aikhmelnytskyy/0-757-flashgate-tiebreak-lora24-cl5-nohouse",
+   "title": "0-757-flashgate-tiebreak-lora24-cl5-nohouse",
+   "votes": 134,
+   "last_run": "2026-12-22T11:38",
+   "title_score": 0.757
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 83,
+   "last_run": "2026-12-22T11:22",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0756-forkb",
+   "title": "ntl 0756 forkb",
+   "votes": 10,
+   "last_run": "2026-12-20T21:10",
+   "title_score": 0.756
+  },
+  {
+   "ref": "wellkilo/lb-0-757-name-that-llm-kimi-0-08-atlas",
+   "title": "[LB 0.757] Name That LLM | Kimi 0.08 + ATLAS",
+   "votes": 55,
+   "last_run": "2026-12-21T11:31",
+   "title_score": 0.757
+  },
+  {
+   "ref": "csvyyds/ntl-756-flashgate-fork",
+   "title": "NTL 756 flashgate fork",
+   "votes": 0,
+   "last_run": "2026-12-21T04:35",
+   "title_score": null
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0756-fgm30-v1",
+   "title": "NTL 0756 fgm30 v1",
+   "votes": 0,
+   "last_run": "2026-12-21T06:29",
+   "title_score": 0.756
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0756-fgw110-v1",
+   "title": "NTL 0756 fgw110 v1",
+   "votes": 0,
+   "last_run": "2026-12-21T06:29",
+   "title_score": 0.756
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0756-fgl30-v1",
+   "title": "NTL 0756 fgl30 v1",
+   "votes": 0,
+   "last_run": "2026-12-21T06:31",
+   "title_score": 0.756
+  },
+  {
+   "ref": "fhjzwh/0-756-line-qwen3-8-27b-flash-morphology-gate",
+   "title": "0.756 line - Qwen3.8-27B + Flash Morphology Gate",
+   "votes": 1,
+   "last_run": "2026-12-21T06:46",
+   "title_score": 0.756
+  },
+  {
+   "ref": "dulnithliyanage/ntl-baseline-0757-flash-gate",
+   "title": "ntl-baseline-0757-flash-gate",
+   "votes": 0,
+   "last_run": "2026-12-21T08:14",
+   "title_score": 0.757
+  },
+  {
+   "ref": "pedrowesterhout/ntl-0757-flashgate",
+   "title": "ntl-0757-flashgate",
+   "votes": 8,
+   "last_run": "2026-12-21T10:53",
+   "title_score": 0.757
+  },
+  {
+   "ref": "pedrowesterhout/ntl-0757-distinct",
+   "title": "ntl-0757-distinct",
+   "votes": 3,
+   "last_run": "2026-12-21T11:00",
+   "title_score": 0.757
+  },
+  {
+   "ref": "bigheadjr/ntl-v27-probe008",
+   "title": "NTL V27 Probe008",
+   "votes": 1,
+   "last_run": "2026-12-21T11:57",
+   "title_score": null
+  }
+ ],
+ "newest": [
+  {
+   "ref": "morgan1209/name-that-llm-offline-cpu-stylometry",
+   "title": "Name That LLM Offline CPU Stylometry",
+   "votes": 0,
+   "last_run": "2026-12-22T12:44",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-0-758-who-wrote-it-hermes-fork",
+   "title": "ntl 0.758 who wrote it (hermes fork)",
+   "votes": 0,
+   "last_run": "2026-12-22T12:36",
+   "title_score": 0.758
+  },
+  {
+   "ref": "code24x7/notebookfea85cc805",
+   "title": "notebookfea85cc805",
+   "votes": 0,
+   "last_run": "2026-12-22T11:34",
+   "title_score": null
+  },
+  {
+   "ref": "tejaskumat45/name-that-llm-modernbert-stylometry",
+   "title": "Name That LLM ModernBERT Stylometry",
+   "votes": 0,
+   "last_run": "2026-12-22T11:36",
+   "title_score": null
+  },
+  {
+   "ref": "vkmxoa/ntl-0760-seqbatch4",
+   "title": "NTL 0760 seqbatch4",
+   "votes": 0,
+   "last_run": "2026-12-22T11:34",
+   "title_score": 0.76
+  },
+  {
+   "ref": "tejaskumat45/name-that-llm-multiview-stylometry",
+   "title": "Name That LLM MultiView Stylometry",
+   "votes": 0,
+   "last_run": "2026-12-22T11:10",
+   "title_score": null
+  },
+  {
+   "ref": "irinaromanovna/name-that-llm-13-upgrades-13-lower-scores",
+   "title": "Name That LLM | 13 Upgrades, 13 Lower Scores",
+   "votes": 0,
+   "last_run": "2026-12-22T10:59",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-759-fork",
+   "title": "NTL 759 Fork",
+   "votes": 1,
+   "last_run": "2026-12-22T11:03",
+   "title_score": null
+  },
+  {
+   "ref": "vkmxoa/ntl-0759-fullstack-repro",
+   "title": "NTL 0759 fullstack repro",
+   "votes": 0,
+   "last_run": "2026-12-22T11:01",
+   "title_score": 0.759
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-758-ntl-flash-pairs-exact-lab",
+   "title": "How to Hit 0.758 NTL Flash Pairs Exact Lab",
+   "votes": 1,
+   "last_run": "2026-12-22T10:04",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hitoshiashida/how-to-hit-0-758-dual-svc-residual-apex",
+   "title": "How to Hit 0.758+ Dual-SVC Residual Apex",
+   "votes": 0,
+   "last_run": "2026-12-22T09:53",
+   "title_score": 0.758
+  },
+  {
+   "ref": "orel1986/auto-name-that-0-758-qwen3-8-27b-20261222",
+   "title": "auto-name-that--0-758-qwen3-8-27b--20261222",
+   "votes": 0,
+   "last_run": "2026-12-22T09:38",
+   "title_score": 0.758
+  },
+  {
+   "ref": "jeamsblue/ntl-758-flash-morphology-apex",
+   "title": "NTL 758 Flash Morphology Apex",
+   "votes": 0,
+   "last_run": "2026-12-22T09:43",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-758-wellkilo-flash022-verbatim",
+   "title": "ntl-758-wellkilo-flash022-verbatim",
+   "votes": 0,
+   "last_run": "2026-12-22T08:16",
+   "title_score": null
+  },
+  {
+   "ref": "dhruvb2028/name-that-llm-simple-tf-idf-svm-24bcs10114",
+   "title": "Name That LLM - Simple TF-IDF SVM 24bcs10114",
+   "votes": 0,
+   "last_run": "2026-12-22T08:09",
+   "title_score": null
+  },
+  {
+   "ref": "joey1d/ntl-auto-fork-wellkilo-758-atlas-flash",
+   "title": "NTL auto fork wellkilo 758 atlas flash",
+   "votes": 0,
+   "last_run": "2026-12-22T07:28",
+   "title_score": null
+  },
+  {
+   "ref": "tomokiyamaya/ntl-cv-experiment-2026-12-22",
+   "title": "NTL CV Experiment 2026 12 22",
+   "votes": 0,
+   "last_run": "2026-12-22T07:08",
+   "title_score": null
+  },
+  {
+   "ref": "muhammadusmankhan0/name-that-llm-style-fingerprints-eda",
+   "title": "Name That LLM: Style Fingerprints EDA",
+   "votes": 0,
+   "last_run": "2026-12-22T06:54",
+   "title_score": null
+  },
+  {
+   "ref": "xstgjhfdtuly/my-cv-said-0-63-the-leaderboard-said-0-46",
+   "title": "My CV said 0.63, the leaderboard said 0.46",
+   "votes": 0,
+   "last_run": "2026-12-22T07:10",
+   "title_score": null
+  },
+  {
+   "ref": "monika6837/name-that-llm",
+   "title": "name-that-llm",
+   "votes": 0,
+   "last_run": "2026-12-22T09:37",
+   "title_score": null
+  },
+  {
+   "ref": "adityasharma926/name-that-llm-prompt-aware-stylometric-stack",
+   "title": "Name That LLM: Prompt-Aware Stylometric Stack",
+   "votes": 0,
+   "last_run": "2026-12-22T06:19",
+   "title_score": null
+  },
+  {
+   "ref": "yummyummy/lb-0-758-name-that-llm-kimi-atlas-flash",
+   "title": "[LB 0.758] Name That LLM | Kimi + ATLAS + Flash",
+   "votes": 0,
+   "last_run": "2026-12-22T06:18",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hjyact/ntl-your-cv-is-scoring-a-different-game",
+   "title": "NTL: Your CV Is Scoring a Different Game",
+   "votes": 0,
+   "last_run": "2026-12-22T08:38",
+   "title_score": null
+  },
+  {
+   "ref": "krisshank26/notebookf281666bbf",
+   "title": "notebookf281666bbf",
+   "votes": 0,
+   "last_run": "2026-12-22T10:59",
+   "title_score": null
+  },
+  {
+   "ref": "kouxiang/ntl-r55-flash758",
+   "title": "ntl r55 flash758",
+   "votes": 0,
+   "last_run": "2026-12-22T05:26",
+   "title_score": null
+  },
+  {
+   "ref": "anisha1506/name-that-llm-deberta-tfidf-blend",
+   "title": "Name That LLM DeBERTa TFIDF Blend",
+   "votes": 0,
+   "last_run": "2026-12-22T10:50",
+   "title_score": null
+  },
+  {
+   "ref": "omerfarukmerey/0-764-bi-cluster-readers-from-public-weights",
+   "title": "0.764 | Bi-Cluster Readers from Public Weights",
+   "votes": 4,
+   "last_run": "2026-12-22T12:49",
+   "title_score": 0.764
+  },
+  {
+   "ref": "csvyyds/ntl-759-full-stack",
+   "title": "NTL 759 full stack",
+   "votes": 2,
+   "last_run": "2026-12-22T04:50",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-759-fg-p008-c032-fpairs",
+   "title": "NTL 759 fg p008 c032 fpairs",
+   "votes": 5,
+   "last_run": "2026-12-22T04:47",
+   "title_score": null
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0758-s30-v1",
+   "title": "NTL 0758 s30 v1",
+   "votes": 0,
+   "last_run": "2026-12-22T04:45",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0758-p09-v1",
+   "title": "NTL 0758 p09 v1",
+   "votes": 0,
+   "last_run": "2026-12-22T04:43",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0758-p05-v1",
+   "title": "NTL 0758 p05 v1",
+   "votes": 0,
+   "last_run": "2026-12-22T04:43",
+   "title_score": 0.758
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0758-c1-v1",
+   "title": "NTL 0758 c1 v1",
+   "votes": 0,
+   "last_run": "2026-12-22T04:42",
+   "title_score": 0.758
+  },
+  {
+   "ref": "aryenmukundam/notebookf75e19aff1",
+   "title": "notebookf75e19aff1",
+   "votes": 0,
+   "last_run": "2026-12-22T08:06",
+   "title_score": null
+  },
+  {
+   "ref": "rsaxena3011/name-that-llm-round-four",
+   "title": "Name That LLM Round Four",
+   "votes": 0,
+   "last_run": "2026-12-22T04:27",
+   "title_score": null
+  },
+  {
+   "ref": "mrkunkun/0-758-verified-public-lab-name-that-llm",
+   "title": "0.758 Verified Public Lab — Name That LLM",
+   "votes": 0,
+   "last_run": "2026-12-22T04:16",
+   "title_score": 0.758
+  },
+  {
+   "ref": "jbadarj/vlab-ntl-pub758-lightning-v77-20261222",
+   "title": "vlab ntl pub758 lightning v77 20261222",
+   "votes": 0,
+   "last_run": "2026-12-22T04:15",
+   "title_score": null
+  },
+  {
+   "ref": "jbadarj/vlab-ntl-pub758-wellkilo-v76-20261222",
+   "title": "vlab ntl pub758 wellkilo v76 20261222",
+   "votes": 0,
+   "last_run": "2026-12-22T04:15",
+   "title_score": null
+  },
+  {
+   "ref": "joey1d/ntl-auto-fork-lightningv08-758-flash-pairs",
+   "title": "NTL auto fork lightningv08 758 flash pairs",
+   "votes": 0,
+   "last_run": "2026-12-22T04:12",
+   "title_score": null
+  },
+  {
+   "ref": "anisha1506/name-that-llm-tfidf-logreg",
+   "title": "Name That LLM TFIDF LogReg",
+   "votes": 0,
+   "last_run": "2026-12-22T10:21",
+   "title_score": null
+  }
+ ]
+}
