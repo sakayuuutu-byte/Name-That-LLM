@@ -962,3 +962,14 @@ Eval: markbarney 597 + haileycheng 998 rows (15 labels). Soup = mean of e142/e15
 Decision rule met (soup >= e162 on both sets, interval not clearly negative). Gain is on the off-distribution set
 (markbarney) and in calibration (logloss 1.25 -> 0.82: e162 is over-confident). Caveat: soup logits are softer, so the
 fixed 27B blend weight (2.0-2.2) gives it less effective say; the LB test keeps the weight unchanged. Full output in cv/soup/.
+
+## Public notebooks 12/22: the 0.758 line vs our robust-27b (0.752)
+
+Originals (the rest are forks or verbatim copies, e.g. ozertuu = lightningv08 V5 byte for byte):
+- **wellkilo 0.758** = 0.754 code + Kimi probe 0.10 -> 0.08 + cross-family ATLAS 0.32 + evereschen Flash gate (prob > 0.40, |margin| <= 0.95) + one 525-min wall clock with checkpoints (always leaves a file).
+- **goodpjw2008 0.758** = wellkilo 0.757 + Flash gate + fused Kimi-K3 unpacking (same bits, ~35 min faster; run 7 h 02 vs 7 h 43). Says identical code moves about +-0.002 between runs.
+- **lightningv08 0.758** = its 0.756 (cross-family 0.30, novel Claude/GLM challenger 0.20) + Kimi probe 0.07 + Flash gate widened (prob > 0.30, |margin| <= 1.10). No time guard. Each piece alone gave 0.757.
+- kozykappa (title 0.757) = Kimi 0.08 + cross-family 0.32 + an extra dual (word + char TF-IDF) Flash matching, at most 6 more changes.
+- The 0.758 line asserts that all 27B rows are scored (no unscored-row path).
+
+**Warning for our soup:** goodpjw2008 reports "mean of two 27B adapters, in the 0.754 code" = 0.744 on LB (-0.010) although its replay was +0.006. Their e664 adapter has a 3.5x smaller logit spread (2.09 vs 7.57) and lost 0.016. The pipeline's fixed 2.2 weight multiplies the logits, so a softer reader gets less say. Our soup is softer too (log loss 1.25 -> 0.82). Expect the soup submission to risk a similar loss.
