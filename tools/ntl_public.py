@@ -57,6 +57,8 @@ def listing(sort, n):
     out, page = [], 1
     while len(out) < n:
         ks = get(f"kernels/list?competition=name-that-llm&sortBy={sort}&pageSize=100&page={page}")
+        if isinstance(ks, dict):  # API error, e.g. {"code": 429, "message": "TooManyRequests"}
+            raise SystemExit(f"kernels/list failed: {ks}")
         if not ks:
             break
         out += ks; page += 1
