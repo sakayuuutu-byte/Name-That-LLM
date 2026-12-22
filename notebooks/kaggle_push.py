@@ -40,11 +40,18 @@ def main():
                     help="attach one more dataset input (repeatable), e.g. our plan-B reader")
     ap.add_argument("--add-model", action="append", default=[], metavar="OWNER/MODEL/FRAMEWORK/VARIATION/VERSION",
                     help="attach one more model input (repeatable), e.g. qwen-lm/qwen-3/transformers/1.7b-base/1")
+    ap.add_argument("--base-json", help="saved kernels/pull response of --base (use when kernels/pull is rate-limited)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
     owner, slug = a.base.split("/")
-    m = call("GET", f"kernels/pull?userName={owner}&kernelSlug={slug}")["metadata"]
+    if a.base_json:
+        m = json.loads(Path(a.base_json).read_text())["metadata"]
+    else:
+        r = call("GET", f"kernels/pull?userName={owner}&kernelSlug={slug}")
+        if "metadata" not in r:
+            sys.exit(f"kernels/pull failed: {r}")
+        m = r["metadata"]
     ds, kn, md = list(m.get("datasetDataSources") or []), list(m.get("kernelDataSources") or []), list(m.get("modelDataSources") or [])
     if a.variant == "kimi":
         from make_kimi import UNUSED_INPUTS, KIMI_INPUTS
