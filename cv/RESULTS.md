@@ -1020,3 +1020,13 @@ No host paper (none mentioned in discussions). Relevant:
 - 2610.28434 Multi-resolution fingerprinting: LoRA variants of one base stay separable; semantic features most robust across prompt sources.
 - 2607.14905 Reasoning graphs: +19 pp on unseen versions vs Longformer; needs an argument-mining pipeline (too heavy for 9 h on T4).
 No cheap new lever beyond the current pipeline; the main use is confirming likelihood-based members are the robust ones under shift.
+
+## Public notebooks 12/23 watch (best title 0.767)
+- lightningv08 0.766 (v2): 0.764 + bicl_share 0.6 + long-answer fixes (split_long_answers, DeBERTa windowing, qwen_groups truncation=False); removed the elapsed-time check that skips readers.
+- lightningv08 v5 → banany338 V40 0.767: equal reader weights 0.1362/0.1362, share 0.7, Kimi probe 0.07.
+- maratsaratov v18 0.767 line + per-stage wall-clock guards (title 0.767 is banany's score; his v16 0.764 verbatim and 0.758 variants hit the runtime limit; v17 pending).
+- areebbb 0.767 next version: Phi-4 55% / Q14 45%, probe 0.08, stage checkpoints.
+- aikhmelnytskyy 0.767: + own LoRA24/cl5 sibling tie-break at the end (only if ≥60 min left).
+- goodpjw2008 0.765: 0.764 + 520-min wall clock + fused Kimi unpack. Without clock 2 of 3 runs >9 h (no score). **OLMo-32B reader added: LB 0.761 (< 0.764)**; Mistral: >9 h / 0.744 with clock.
+Read: 0.764→0.767 steps are 1-3 public passages (noise ±0.002); only the long-answer fix is a principled change.
+OLMo test planned for 12/24 is answered publicly (negative).
