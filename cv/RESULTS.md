@@ -1012,3 +1012,11 @@ Not tried publicly: OLMo-3.1-32B reader (4-bit), singleton-gated reader share, S
 
 e11b OOF (neu4k) weakest classes: gemini-3.7-flash 0.61, claude-fable-5 0.67, gemini-3.8-flash 0.71, gpt-5.6-sol 0.72.
 Top errors: 3.7↔3.8 Flash (115), 3.6→3.7 (30), GPT-5.6 siblings (85), fable→GLM / GLM-flash (36). Same hard pairs as ours.
+
+## Paper scan 12/23 (arxiv.org search + abs/html)
+No host paper (none mentioned in discussions). Relevant:
+- 2610.19583 ATLAS (Ko et al., Oct 2026): per-family LoRA+prefix LMs, token-level clipped likelihood ratio; robust to version shift (Joint OOD 74% vs 65%). Already a public component (ATLAS duel / cross review).
+- 2502.12150 Idiosyncrasies in LLMs: fine-tuned embedding models, word-level signal; = native q8 / readers already.
+- 2610.28434 Multi-resolution fingerprinting: LoRA variants of one base stay separable; semantic features most robust across prompt sources.
+- 2607.14905 Reasoning graphs: +19 pp on unseen versions vs Longformer; needs an argument-mining pipeline (too heavy for 9 h on T4).
+No cheap new lever beyond the current pipeline; the main use is confirming likelihood-based members are the robust ones under shift.
