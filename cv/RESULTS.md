@@ -987,3 +987,12 @@ Originals (the rest are forks or verbatim copies, e.g. ozertuu = lightningv08 V5
   too late is skipped (then it is the public line). 43 inputs.
 - mizeroluckygall's "Bi-Cluster Readers on the Flash Gate Stack" is a derivative (readers in 4-bit).
 - Verdict: switch candidate (beats our best copy by +0.006 and the gain is shown on fresh data, which is what private needs).
+
+## Discussion digest 12/23 (name-that-llm_latest20_20261223_212941.txt)
+
+- A merge post mentions a public "0.766/0.767 reader stack" (joint Phi-4/Qwen readers): the Bi-Cluster line moved past 0.764.
+- Another competitor (an unchanged 0.764 copy) tested an n-gram/style member and a Gemma-4-31B reader on held-out passages: neither helped. Now testing OLMo-3.1-32B and averaging several reading orders of the cluster.
+- Disk / NFS read speed varies 4-13x between sessions (Kaggle Models over NFS hit hardest); a 0.754 copy timed out. The 0.764 copy reads Phi-4 and Qwen3-14B as Kaggle Models and has no global wall clock: a slow session is its main risk. Its run is 6 h 37 on a normal session.
+- irinaromanovna: 13 changes on a 0.728 base, all lower on LB, 6 of them with a local 95% interval above zero. Local wins need fresh, test-like data, and even then a LB check.
+- Hungarian 1-to-1 assignment and unconstrained Saerens EM: only on full panels; the test has about 1-3 passages per prompt. Nothing new for us.
+- Benchmarks-proxy data stays forbidden for training; paid-API data published as a dataset is an open question to the hosts.
