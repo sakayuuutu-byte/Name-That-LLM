@@ -1,0 +1,684 @@
+Competition: name-that-llm
+Fetched: 2026-12-23 21:30
+Latest 20 topics by posted, newest first
+Topics: 20
+
+================================================================================
+Topic #771790: External data that was public but has since been removed: may we still use it?
+Author: alessandrosolinas11   Posted: 2026-12-23 11:55
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/771790
+================================================================================
+
+[(unknown)] 2026-12-23 11:55  (+0)
+  Hi, I have a question about the external data rule (Section 6 / 2.6).
+  Some external datasets for this competition were public on Kaggle, free and open to everyone, and have since been deleted or made private by their authors.
+  If a team downloaded such a dataset while it was public:
+  1. May they still use models already trained on it, including for their final submission?
+  
+  2. May they keep training on it now that it's no longer available?
+  
+  3. If they win, is it enough to document the source and the date it was public, or would the data itself need to be available again?
+  
+  This could affect many participants, since datasets can disappear at any time and a team may not notice until after training. A clear answer before the final deadline would help everyone.
+  Thank you!
+
+================================================================================
+Topic #771714: Looking for teammates — public stack running, stylometry/gating expert, full GPU+TPU quota
+Author: vladlysenko   Posted: 2026-12-23 07:28
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/771714
+================================================================================
+
+[(unknown)] 2026-12-23 10:33  (+0)
+  Hi Vlad — Bos Bao here, currently 0.764 and running the public 0.766/0.767 reader stack (joint Phi-4/Qwen readers, GLM/Kimi probes, ATLAS). Your stylometry/gating angle and full GPU+TPU quota look genuinely complementary rather than overlapping. Would you be open to merging and splitting experiments — you on stylometry/gating and TPU runs, us on the reader ensemble and submission queue? Happy to share our current pipeline notes and daily quota plan. Our target is top-3, so we'd move fast. Let me know if you're interested.
+
+[(unknown)] 2026-12-23 07:28  (+0)
+  Hi all. Solo so far, looking to merge before the Jan 6 deadline with 2-4 people who bring readers, likelihood, or private panels.
+  
+  What I bring:
+  - Public 0.755 pipeline forked and submitted, scoring rerun in progress
+  - ModernBERT-large two-stage training on Open Pool running now on T4x2
+  - Own stylometry expert: 104 features + typography gating, OOF 0.3619 vs TF-IDF 0.3056 on GroupKFold by prompt
+  - Findings: spaced em-dash signature for opus-4-6/5, modality/negation grammar split GPT vs Gemini, length-obedience prior train-only
+  - Full unused TPU quota, GPU quota mostly unused, daily availability until deadline
+  - Plan: pair-reader member, UltraBERT encoder, Gemma-4 reader, nested OOF stacking, licence-clean final track
+  
+  What I am looking for: LoRA readers, GLM/Kimi likelihood, private host-matched panels, or strong validation/stacking. Equal prize split. Internal merge target Jan 3 so we have time to retrain the stack on combined assets.
+  
+  Reply here or DM. Happy to share OOF numbers and code inside the team.
+
+================================================================================
+Topic #771419: How to Hit 0.758 - Reproduction of lightningv08 Kimi ATLAS Flash Pairs
+Author: hitoshiashida   Posted: 2026-12-22 15:44
+Votes: -7   Comments: 0
+URL: /competitions/name-that-llm/discussion/771419
+================================================================================
+
+[(unknown)] 2026-12-22 15:44  (+-7)
+  I reproduced the public notebook by lightningv08 (0.758 Qwen3.8-27B Kimi ATLAS Flash Pairs) by forking it unchanged apart from a credit note, running it, and submitting.
+  
+  - Fork: https://www.kaggle.com/code/hitoshiashida/how-to-hit-0-758-kimi-atlas-flash-pairs
+  - Original: https://www.kaggle.com/code/lightningv08/0-758-qwen3-8-27b-kimi-atlas-flash-pairs
+  - Measured Public LB score: 0.758, matching the claimed score.
+  
+  All credit for the method goes to lightningv08 and the authors credited in the original notebook. This post is just a reproduction record so others can verify the score by re-running the fork.
+
+================================================================================
+Topic #771348: Random K-fold cut my baseline in half: 0.32 → 0.16
+Author: irinaromanovna   Posted: 2026-12-22 11:02
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/771348
+================================================================================
+
+[(unknown)] 2026-12-22 11:02  (+0)
+  A small validation trap in this competition, in case it saves someone a day.
+  
+  Every model answers each prompt once. With a random split, the other replies to a validation prompt sit in training, share its topic words, and were all written by **different** authors. A text model is pulled toward exactly the wrong labels.
+  
+  Same character TF-IDF, same settings:
+  
+  | Split | Balanced accuracy | Predicted author already used for that prompt |
+  |---|---:|---:|
+  | Grouped by prompt | 0.322 | 0% |
+  | Random stratified | 0.156 | 79% |
+  
+  So this mistake makes CV look too low, not too high.
+  
+  Grouping was not enough for us, though. We tried 13 changes on top of a public notebook that scored 0.728 on our account. All 13 scored lower, including six with a local 95% interval above zero.
+  
+  I put the full table, the code for the split check, a prompt-level bootstrap and a class-skew test in a notebook: [13 Upgrades, 13 Lower Scores](https://www.kaggle.com/code/irinaromanovna/name-that-llm-13-upgrades-13-lower-scores)
+  
+  **Has anyone found a local setup that ranks changes the same way as the leaderboard?** How many replies per prompt do you keep in validation?
+
+================================================================================
+Topic #771258: Looking for teammates | 0.677 public score | 4 spots open
+Author: vinsymoyya   Posted: 2026-12-22 05:11
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/771258
+================================================================================
+
+[(unknown)] 2026-12-22 16:17  (+0)
+  too late to form a team,dont wait for anyone start working by own
+
+[(unknown)] 2026-12-22 05:11  (+0)
+  Hi everyone! I’m competing solo on team **Vinsy Moyya**. My best public leaderboard score is **0.677**, and I have room for four teammates.
+  
+  I’m looking for people who can join by the January 6 team merger deadline and contribute each week until the competition ends. I’d like each of us to take responsibility for a task, share progress regularly, and give feedback on each other’s work.
+  
+  If you’re interested, please reply with your time zone, weekly availability, and what you’d like to contribute.
+
+================================================================================
+Topic #771215: Same notebook, two runs: 0.2982 and 0.2949. How much of your CV is noise?
+Author: shivangipriyaai   Posted: 2026-12-22 02:49
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/771215
+================================================================================
+
+[(unknown)] 2026-12-22 02:49  (+0)
+  I ran the same notebook twice this week. Byte-identical code, same folds, same members, and Kaggle's own version diff said +0 -0, which is its way of telling you nothing changed.
+  
+  The two runs printed **0.2982** and **0.2949**.
+  
+  The only difference was internet on versus off. A 0.33 point spread from a switch I did not think was part of the model, and it is the most useful number I have produced in this competition.
+  
+  If that is normal here, then every comparison under about a third of a point in this forum, mine included, is unmeasured. I have started treating it that way. This post is what happened when I did.
+  
+  ## What it cost me
+  
+  Two submissions, both mine:
+  
+  | Model | My CV | Public leaderboard |
+  | --- | --- | --- |
+  | Sparse TF-IDF baseline | 0.3049 | **0.302** |
+  | Qwen 3 4B reader | 0.3149 | **0.271** |
+  
+  The reader was a point better in CV and three points worse on the board. At the time I last looked, that left me at 10,432nd of 10,751, with the board scored on about 40% of the test data.
+  
+  My CV said the reader was the better model. The board disagreed by more than the noise floor, so the board wins. I am posting the entry that lost.
+  
+  The 0.3049 and the 0.3149 are 0.01 apart. That is a thirtieth of the spread I get from turning the internet off. I could have spent another week tuning the reader to 0.32 in CV and learned nothing about the board.
+  
+  ## The leak I found while checking all this
+  
+  My first notebooks built the feature matrix once, on the whole training set, then handed it to `GroupKFold`. So the TF-IDF vocabulary, the `min_df` cut and the IDF weights had all seen the validation folds. No labels leaked, but the model was tested on text whose vocabulary it already knew.
+  
+  Fitted inside the fold instead, the baseline gives **0.3049** on 5 folds against 0.2945 before. On 3 folds, **0.2978** by plain argmax. That correction I used to apply moved 3 of the 2,699 CV labels and 0 of the 3 test rows, which is the whole story of how much it was doing.
+  
+  So the leak had no direction, only a size. Fitting per fold gives each fold its own IDF weights, and here that was worth more than the optimism it removed. A faster 3-fold variant moved the same way, 0.2745 to **0.2889**. My style-first variant moved the other way, 0.2041 to **0.1422**, and I do not defend that variant any more.
+  
+  ## The style block, in one table
+  
+  I wanted the 32 hand-written style features to be the fingerprint: punctuation habits, hedge phrases, contractions, sentence rhythm, list formatting. On the same 5 prompt-grouped folds, with the vectorizers and the scaler fitted inside the fold:
+  
+  | Condition | Balanced accuracy |
+  | --- | --- |
+  | TF-IDF only | 0.2911 |
+  | 32 style numbers only | 0.2696 |
+  | Both | 0.2971 |
+  | Chance | 0.056 |
+  
+  Style alone clears chance by 0.21, so the features are real. Adding them to TF-IDF moves 0.2911 to 0.2971, which is 0.006, which by the rule at the top of this post is not a measurement. Redundant, not worthless.
+  
+  The ablation scales the style block inside the fold so all three rows share members. My corrected baseline runs it raw, which is the 0.3049 against 0.2971, and scaling costs the full model about 0.008. Same size as everything else I am arguing about.
+  
+  ## A route I closed
+  
+  I tried raising the character n-gram resolution, expecting the extra detail to separate models that share vocabulary. **0.2930** against 0.2982 on the same folds. Worse, and by less than the rerun spread, so the honest statement is that it did not help. I am not running it again.
+  
+  ## The encoder, and a blend I never trusted
+  
+  DeBERTa-v3-small as a Kaggle model input, `max_length=256`, batch 16, lr 3e-5, fp16 and bf16 off, one 20% holdout of 30 unseen prompts.
+  
+  
+  Six epochs gave 0.2056 and is the run I blended with. Twenty-five gave 0.2481 with an eval loss of 7.48, which I read as overfitting with a lucky tail.
+  
+  
+  The blend picked an encoder weight of 0.8 for 0.2259 on that holdout, against 0.1204 for the linear view alone on the same draw. That 0.18 gap is the split, not the model: the same linear family scores 0.3049 under 5 grouped folds. One draw over 540 rows can move a model further than any choice I made that day. Same lesson as the rerun, arriving from a different direction.
+  
+  ![blend curve](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F38804792%2F426c3af953fc87ce5172ffd5ffc28fe7%2Fntl-blend-curve-247d5f7c.png?generation=1797908179241774&alt=media)
+  
+  *Encoder weight against holdout balanced accuracy, one 20% draw of 30 unseen prompts. The chosen 0.8 gives 0.2259, against 0.1204 for the linear view alone on the same draw.*
+  
+  ![epoch curve](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F38804792%2F7efe4b80520d88bd4565fa06e0c8bee3%2Fntl-epoch-curve-572ee112%20(2).png?generation=1797908271485577&alt=media)
+  
+  *Encoder epochs against the same holdout. Six epochs gave 0.2056 and is the run I blended with; twenty-five gave 0.2481 at an eval loss of 7.48, which I read as overfitting with a lucky tail. Chance is 0.056.*
+  
+  ## What I changed
+  
+  1. Every number I report now comes with two runs of the same code, so the reader can see what a real difference looks like in my hands.
+  2. Anything under about a third of a point goes in the noise bucket, not the results section.
+  3. I report the entry that lost, because the board is the instrument that does not care which model I liked.
+  
+  ## The question
+  
+  If you have run the same notebook twice in this competition, what spread did you get?
+  
+  One number and one line about your setup is enough. I am trying to work out whether 0.3 points is normal here or whether it is something about my pipeline, and I would rather collect ten real spreads from this forum than guess from mine.
+  
+  If you have never rerun a notebook, that is a useful answer too. Tell me what would make you start.
+  
+  The corrected baseline is in [name-that-llm-baseline-leak-free-cv-audit](https://www.kaggle.com/code/shivangipriyaai/name-that-llm-baseline-leak-free-cv-audit) and the ablation is in [name-that-llm-style-features-scaled-per-fold](https://www.kaggle.com/code/shivangipriyaai/name-that-llm-style-features-scaled-per-fold), Version 2, which ran in 21 minutes 38 seconds.
+
+================================================================================
+Topic #771209: Looking to merge: an independent 27B-reader + likelihood pipeline (public 0.711), not a fork of the 0.75x notebooks
+Author: jeonghyunwon   Posted: 2026-12-22 02:27
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/771209
+================================================================================
+
+[(unknown)] 2026-12-23 04:53  (+0)
+  Hi JeongHyun, I'm Anant, an undergraduate student competing solo. I'm interested in merging before Jan 6.
+  
+  To be upfront: my public 0.764 is an unchanged, credited copy of Omer Faruk Merey's Bi-Cluster notebook. My best entry from my own models is 0.550. So what I can offer is a different lineage from yours, plenty of submission headroom (5 entries used), and time to run tests.
+  
+  I also work one change at a time. I've tested adding an n-gram/style model and a Gemma-4-31B reader to that lineage on held-out passages. Neither helped, so I dropped both. I'm now testing OLMo-3.1-32B and averaging several reading orders.
+  
+  Your plan of one final slot for each side's best, unless a blend clearly wins, sounds fair to me. Would you be open to teaming up?
+
+[(unknown)] 2026-12-22 02:27  (+0)
+  Hi all, I'm a solo competitor looking to merge with a team before the Jan 6 deadline.
+  
+  **Where I am**
+  - Public 0.711 from my own pipeline: a 27B LoRA reader that started from a public adapter, plus likelihood stages I built and run myself. It is not a fork of the lightningv08 / 0.75x public notebooks, so its errors should differ from that lineage. My score is lower than the public stack's, and that difference is the point.
+  - About 90 entries used, so a merge stays well under the merger cap.
+  
+  **What I bring**
+  - A validation window built from held-out same-prompt panel rows. It has tracked the public LB on my recent changes, which I've found more reliable than train-row CV for deciding what to submit.
+  - Experience with LB read-out experiments that measure the hidden test's structure, plus a log of measured negative results that can save submissions.
+  - LoRA training and inference on Kaggle GPUs and TPUs within the 9-hour limit.
+  - From Dec 26 I move to the ensemble phase, so a partner's predictions can be folded in, or kept as a separate final pick, right away.
+  
+  **Who I'm looking for**
+  - A team at 0.72+ public, or one built on a different model family or lineage than mine, with submission headroom.
+  - A measurement-first style: one change at a time, with agreed criteria for the two final picks (not only the public LB).
+  
+  **How I'd decide**
+  - Using only public artifacts before merging.
+  - Default final selection after merging: one slot for each side's best, unless a blend clearly wins on both my window and the LB.
+  
+  Code, data and predictions are shared only after merging, per the competition rules. Reply here or send me a merge request. Thanks for reading!
+
+================================================================================
+Topic #771189: Has anyone else experienced huge runtime variations due to disk I/O speed?
+Author: tonylica   Posted: 2026-12-22 01:10
+Votes: 19   Comments: 8
+URL: /competitions/name-that-llm/discussion/771189
+================================================================================
+
+[(unknown)] 2026-12-22 17:57  (+2)
+  Because of this, my GPU isn't enough even with Colab linked.
+
+[(unknown)] 2026-12-22 01:10  (+19)
+  Since this competition involves loading large amounts of model weights, storage performance seems to have a significant impact on overall runtime.
+  
+  With exactly the same code and inputs, we observed the following differences.
+  
+  | Metric | Previous run | Latest run |
+  |---|---:|---:|
+  | Model weights read | 61.5 GB | 61.5 GB |
+  | Disk read speed | 264 MB/s | 20 MB/s |
+  | Estimated read time | 3m 53s | 51m 15s |
+  | Total notebook runtime | 21m 42s | 1h 25m 27s |
+  
+  That's a 13x difference in disk read speed and nearly a 4x increase in total runtime, with GPUs spending approximately 52 minutes waiting for data.
+  
+  This makes it quite difficult to estimate submission runtime reliably 😅.
+  
+  Has anyone else experienced similar fluctuations on Kaggle recently? Any practical suggestions for mitigating this issue?
+
+[(unknown)] 2026-12-22 15:24  (+1)
+  This happens a lot and i don't know if someone can predict it yet. One copy of a public submission with score 754 failed on time for me too
+
+[(unknown)] 2026-12-22 09:45  (+1)
+  yes, same here
+
+[(unknown)] 2026-12-22 09:18  (+1)
+  yes,same here.
+
+[(unknown)] 2026-12-22 09:02  (+1)
+  Yes, I face the same issue
+
+[(unknown)] 2026-12-22 05:44  (+1)
+  Same here. Might be worth trying to hide the I/O behind the previous model's compute
+
+[(unknown)] 2026-12-22 04:46  (+1)
+  I was about to ask the same my speeds vary from 80 MB/s to 1200 MB/s
+
+[(unknown)] 2026-12-22 02:36  (+1)
+  yes,same here.
+
+================================================================================
+Topic #770913: Can we please reduce notebook spam?
+Author: rashmibanthia   Posted: 2026-12-21 11:40
+Votes: 34   Comments: 3
+URL: /competitions/name-that-llm/discussion/770913
+================================================================================
+
+[(unknown)] 2026-12-21 11:40  (+34)
+  This attached gif has >70 notebooks published in <16 hrs  (almost all by a single user)
+  
+  At this rate - its even hard to "Report"  
+  
+  PS: We need cap like arxiv
+  
+  ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F183046%2Ff4f0cdfcecc08d970587268aa092c2a7%2Fkaggle_spam_compact.gif?generation=1797853069497055&alt=media)
+
+[(unknown)] 2026-12-21 17:32  (+6)
+  He received a ban
+
+    [(unknown)] 2026-12-23 07:51  (+2)
+      really , thank god , that guy was spamming in every single comp there is lol
+
+[(unknown)] 2026-12-21 11:58  (+9)
+  I completely agree. To make matters worse, he has made the outrageous claim on X that Kaggle will lose its value by next year. I find this infuriating, and as a fellow Japanese person, I am deeply ashamed and disappointed by his behavior.
+  
+  https://x.com/cosm0rder/status/2134646628208476175
+
+================================================================================
+Topic #770845: Name That LLM — Beginners Welcome!
+Author: ryoyakochiyma   Posted: 2026-12-21 07:03
+Votes: 0   Comments: 0
+URL: /competitions/name-that-llm/discussion/770845
+================================================================================
+
+[(unknown)] 2026-12-21 07:03  (+0)
+  Hi everyone! I’m looking for teammates for Name That LLM. Beginners are welcome, even if this is your first Kaggle competition.
+  
+  I’ve already tried a TF-IDF baseline and some small neural networks. I’d love to work with people who enjoy using AI coding assistants to brainstorm ideas, run experiments, and submit promising changes within the competition rules and submission limits.
+  
+  A great first task is to run a public baseline, try one change, and share the result. I’ll be running experiments too, and we can compare what worked, what didn’t, and what to try next.
+  
+  If you’re interested, reply with your Kaggle username and what you’d like to try. It’s totally fine if you’re still figuring that out!
+
+================================================================================
+Topic #770827: How do you compare two feature blocks when the ensemble members change?
+Author: shivangipriyaai   Posted: 2026-12-21 06:02
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/770827
+================================================================================
+
+[(unknown)] 2026-12-21 09:30  (+0)
+  I would freeze the folds and the model settings first, then change only the feature block. My best here is 0.388 from 2 entries, so I am not speaking from a strong score, but that is why I do not trust a small delta unless the comparison is clean. If the ensemble members also change, I would treat it as a new pipeline result, not proof that the features helped.
+
+[(unknown)] 2026-12-21 06:02  (+0)
+  I asked this question and then went and ran the comparison properly, so this is now half question and half answer.
+  
+  The clean version, on the same 5 prompt-grouped folds, with the vectorizers and the style scaler fitted inside the fold and the same three members in every row:
+  
+  | Condition | Balanced accuracy |
+  | --- | --- |
+  | TF-IDF only | 0.2911 |
+  | 32 style features only | 0.2696 |
+  | Both | 0.2971 |
+  | Chance | 0.056 |
+  
+  So the style block is real on its own, and adds about 0.006 on top of TF-IDF, which is inside the noise I get from rerunning identical code: 0.2982 on one run and 0.2949 on another, same folds, byte-identical, Kaggle showing a diff of +0 -0, the only difference internet on versus off.
+  
+  Two numbers I quoted in the first version of this post were wrong, and I have corrected them here rather than leaving them up. The 0.1385 for style-only came from a run where the block went in raw and the fit never converged. The 0.2945 was my leaky CV number from before I moved the vectorizer fitting inside the fold, and the corrected baseline is 0.3049. I also described the members loosely: that baseline was three members, no nearest centroid, which belongs to a different variant.
+  
+  The question I still cannot answer alone is the second one: how large a delta do you believe on 2,699 passages with 150 prompts, when rerunning identical code moves you by a third of a point? Haseem's answer below, freeze the folds and the settings and change only the feature block, is the rule I now follow, and the ablation above is what it produced.
+  
+  Full writeup, with the rerun spread and the ablation log: https://www.kaggle.com/competitions/name-that-llm/discussion/771215
+
+================================================================================
+Topic #770810: Do test prompts overlap with train prompts?
+Author: hafizmuaz9595   Posted: 2026-12-21 04:43
+Votes: 0   Comments: 1
+URL: /competitions/name-that-llm/discussion/770810
+================================================================================
+
+[(unknown)] 2026-12-21 05:25  (+0)
+  Assalam o Alaikum. It is documented, and it is on the Data page rather than the overview, which is why most people miss it: "Test passages are written for prompts that do not appear in train.csv."
+  
+  So the 150 train prompts are not the test prompts. Any split that ignores prompt_id will flatter you badly, because passages from one prompt share topic and phrasing and a model can learn the prompt instead of the author. Group by prompt_id and hold whole prompts out.
+  
+  One warning from my own runs: a single 20% prompt holdout told me a very different story than grouped CV did on the same model, 0.1204 against 0.2945. Use several grouped folds, not one holdout. And the test side is not made of full 18-answer groups either. People measuring it put it at roughly one to three passages per prompt, so anything that assumes a whole prompt group will not transfer.
+
+[(unknown)] 2026-12-21 04:43  (+0)
+  Assalam o Alaikum everyone. One question: do the test prompts overlap with the 150 train prompts, or are they completely new prompts? This matters a lot for how we validate our models. Thanks!
+
+================================================================================
+Topic #770764: Is it me or everyone, asking claude to do any ML research is like smashing your head on the wall
+Author: manvenderraparia   Posted: 2026-12-20 23:55
+Votes: 4   Comments: 4
+URL: /competitions/name-that-llm/discussion/770764
+================================================================================
+
+[(unknown)] 2026-12-20 23:55  (+4)
+  idk but from my experience in the past few months whenever you ask claude to do anything, its most common answer is its not possible
+
+[(unknown)] 2026-12-21 06:33  (+-1)
+  不至于吧，我自己使用时感觉比gpt 条理
+  清晰点吧
+
+[(unknown)] 2026-12-21 13:56  (+0)
+  I had a similar  experince on free plan until I paid for their pro plan and started using  harder thinking on opus 5
+
+[(unknown)] 2026-12-21 06:54  (+0)
+  Gfffffffhhhh
+
+[(unknown)] 2026-12-21 05:25  (+0)
+  Not just you. The pattern I keep hitting is that it explains at length why the thing cannot be done, then does it fine the moment I ask for a smaller version of the same thing.
+  
+  What works for me is to stop asking for the research and ask for one cell at a time, with a print of the number at the end. The code comes out fine. The part it cannot do is tell you whether the number it printed means anything, and that part is still the job.
+  
+  Also, when it says not possible it usually means not possible with the library or the method I named. Give it the constraint instead of the method and it stops sulking.
+
+================================================================================
+Topic #770705: Open Pool v22 Audit (478k rows): kimi-k3 Reasoning Weight Cliff (3.8×), Near-Train Flags & Drop-In OOF Diagnostic Kit
+Author: hendrichscullen   Posted: 2026-12-20 18:55
+Votes: 2   Comments: 0
+URL: /competitions/name-that-llm/discussion/770705
+================================================================================
+
+[(unknown)] 2026-12-20 18:55  (+2)
+  While auditing external training data from the public Open Pool v22 ([`crtproduction/name-that-llm-open-pool`](https://www.kaggle.com/datasets/crtproduction/name-that-llm-open-pool), `478,404` rows across `84` sources) against our 5-fold prompt-disjoint `GroupKFold(prompt_id)` setup (`2,699` train rows / `150` prompt panels), we found two structural patterns that can quietly skew local CV if rows are ingested uniformly without filtering or stratification — plus one honest negative result from running textbook Saerens (2002) EM on a weak surface baseline.
+  
+  ### 1. Open Pool v22 Flag Breakdown (`478,404` rows / `84` sources)
+  - **`flag_kb_proxy`:** `94,352` rows (`19.72%`) — highest on `gpt-5.5` (`32.2%`), `gpt-5.6-luna` (`27.9%`), `gemini-3.1-pro-preview` (`25.0%`), `gpt-5.6-sol` (`24.9%`), and `gemini-3.8-flash` (`24.8%`); `0.0%` on `gemini-3.7-flash`.
+  - **`flag_kb_proxy_after_ruling`:** `22,941` rows (`4.80%`) remaining flagged after ruling.
+  - **`flag_near_train_prompt`:** `2,309` rows (`0.48%`) — concentrated inside Anthropic models (`claude-sonnet-5`: `548`, `claude-opus-4-6`: `522`, `claude-opus-4-8`: `492`, `claude-fable-5`: `459`, `claude-opus-5`: `217`), plus small counts in `glm-5.3-flash` (`28`), `gemini-3.8-flash` (`16`), `gemini-3.1-pro-preview` (`10`), `glm-5.3` (`10`), and `kimi-k3` (`7`). Small overall, yet worth excluding before evaluating any external-data CV delta.
+  - **`flag_train_prompt_regen`:** `0` rows.
+  
+  ### 2. The `kimi-k3` `gen_reasoning` Weight Cliff (`20,941` rows)
+  `kimi-k3` is heavily stratified by `gen_reasoning` mode, and its match-quality distribution is far from uniform:
+  
+  | `gen_reasoning` | Rows | Share | Median `w` | Mean `match_weight` | Notes |
+  | :--- | ---: | ---: | ---: | ---: | :--- |
+  | `high` | 3,663 | 17.5% | **1.000** | 1.166 | Highest median weight & match quality |
+  | `low` | 6,993 | 33.4% | 0.464 | 0.999 | Largest single stratum |
+  | `unknown` | 2,054 | 9.8% | 0.449 | 1.033 | 251 KB-proxy flagged rows |
+  | `default` | 5,904 | 28.2% | 0.376 | 0.963 | 2,716 KB-proxy + 7 near-train rows |
+  | `empty` | 251 | 1.2% | 0.309 | 1.057 | Missing `gen_reasoning` string |
+  | `off` | 1,702 | 8.1% | **0.262** | 0.782 | **3.8× lower** median `w` than `high` |
+  | `other` | 374 | 1.8% | 0.237 | 0.769 | — |
+  
+  Treating all `20,941` `kimi-k3` rows as interchangeable mixes `high`-reasoning generations (median `w = 1.000`) with `off`/`other` generations (`3.8×–4.2×` lower median `w`), shifting both surface style distributions and per-class Macro Balanced Accuracy.
+  
+  ### 3. Live Kaggle CPU Benchmark (Drop-In 5-Way Textbook Decoders)
+  Ran our forkable CPU-only baseline (`440.7s` total runtime, `TF-IDF Char 2–5 + Word 1–2` + `125` inline forensic stylometry features; note: the companion CSV stores all `132` features) through 5 textbook decoders on prompt-disjoint 5-fold `GroupKFold(prompt_id)` (`panel sizes: min=17, median=18, max=18`):
+  
+  | Decoder | 5-Fold Macro BAcc | Delta vs Raw | Worst-Class Recall | LogLoss | 100× Dirichlet Prior-Shift BAcc |
+  | :--- | ---: | ---: | ---: | ---: | :---: |
+  | Raw Argmax | `0.3671` | `+0.0000` | `0.1208` | `1.9460` | `0.3678 ± 0.0132` |
+  | Temp-Scaled (`OOF T ≈ 0.585`) | `0.3671` | `+0.0000` | `0.1208` | `1.8096` | `0.3678 ± 0.0132` |
+  | Prior-Adjusted Bayes (`P_cal / π`) | `0.3671` | `+0.0000` | `0.1208` | `1.8096` | `0.3678 ± 0.0132` |
+  | Saerens (2002) EM Posterior | `0.3507` | `-0.0163` | **`0.0000`** | `2.0710` | `0.3045 ± 0.0215` |
+  | Hungarian Panel Assignment | **`0.4745`** | **`+0.1074`** | `0.2282` | `1.8096` | *N/A (breaks 1-per-class)* |
+  
+  **Takeaway worth sharing (honest negative result):** Unconstrained **Saerens (2002) EM** *hurt* this weak surface baseline (`0.3671 → 0.3507`, worst-class recall collapsed to **`0.0000`**, LogLoss worsened `1.8096 → 2.0710`) because the estimated OOF prior collapsed from near-uniform `[0.0552, 0.0556]` down to **`[0.0026, 0.0884]`** on heavily confused same-lab siblings (`gemini-3.8-flash ↔ 3.7-flash` at `32.0% / 28.7%`, `glm-5.3 → 5.3-flash` at `22.7%`). On balanced panels, textbook 1-to-1 **Hungarian assignment** (`scipy.optimize.linear_sum_assignment`) lifts Macro BAcc by `+0.1074` (`0.3671 → 0.4745`), though it should only be used if test panel structure genuinely matches the 1-per-class assumption.
+  
+  ### 4. Reproducible Artifacts (Zero Raw Text)
+  - **Dataset v2 (metadata & audit tables only, Usability `10.0 / 10`):** [Name That LLM: 18-Model Forensic Stylometry Suite](https://www.kaggle.com/datasets/hendrichscullen/name-that-llm-18-model-forensic-stylometry-suite) — adds `open_pool_v22_18model_audit.csv` (`18 × 17`) and `open_pool_kimi_k3_reasoning_strata.csv` (`7 × 12`).
+  - **Forkable Notebook v2 (CPU-only, Internet OFF):** [Name That LLM | Open Pool Audit & Drop-In OOF Kit](https://www.kaggle.com/code/hendrichscullen/name-that-llm-open-pool-audit-drop-in-oof-kit) — set `USER_OOF_PATH` to any `[2699, 18]` `.npy`/`.csv` OOF matrix to run all 5 decoders, the 100× Dirichlet `alpha` sweep, and the `audit_external_pool_leakage(ext_df, train_df)` helper.
+  - **Open-Source Mirror:** [christopherohit/kaggle-grandmaster-lab/name-that-llm](https://github.com/christopherohit/kaggle-grandmaster-lab/tree/main/name-that-llm)
+  
+  Curious what others are seeing on two fronts:
+  1. Are you filtering `kimi-k3` strictly to `gen_reasoning == "high"` (or reweighting by `w`), and does it move Macro BAcc on prompt-disjoint folds?
+  2. On stronger calibrated neural OOFs (e.g., `0.75–0.85+`), does unconstrained Saerens (2002) EM stay stable, or do you still see prior collapse on the hardest same-lab sibling pairs?
+
+================================================================================
+Topic #770656: The same model file reads up to 11× slower on some sessions — is anyone else seeing this?
+Author: arxitekton   Posted: 2026-12-20 16:43
+Votes: 4   Comments: 3
+URL: /competitions/name-that-llm/discussion/770656
+================================================================================
+
+[(unknown)] 2026-12-20 16:43  (+4)
+  Hi all, and hello to the hosts and the Kaggle team,
+  
+  I noticed something that may explain why the same notebook sometimes runs much longer than usual. I would like to check whether others see it too, or whether I am measuring something wrong.
+  
+  **What I did.** I ran the same test code in four GPU sessions on 20 December. Right after the session starts, it reads the first 3 GiB of one file from a Kaggle Model, the same file every time.
+  
+  **What I saw.** The model file was mounted over NFS, and its read time differs a lot between sessions. For comparison, the test also read 3 GiB of a dataset file, which was mounted in a different way (gcsfuse). **That time stayed about the same in every session, so the difference is only in reading the model through the NFS mount:**
+  
+  | Session | Region | NFS server | Model file (NFS), 3 GiB | Dataset file (gcsfuse), 3 GiB |
+  |---|---|---|---|---|
+  | 1 | europe-west4 | `192.168.11.2` | 15 s | 11 s |
+  | 2 | us-central1 | `192.168.5.2` | 173 s | 8 s |
+  | 3 | us-east4 | `192.168.16.2` | 59 s | 9 s |
+  | 4 | us-east4 | `192.168.16.2` | 59 s | 9 s |
+  
+  The slow reads seem to follow the NFS server or the region of the session. Both are visible in `/proc/mounts`.
+  
+  **Why it matters.** A notebook that loads tens of GB from Kaggle Models can take hours longer on a slow session, with no change in the code. This can give a false impression that something is wrong with the code or the solution itself. A participant may then go down the wrong path: looking for a bug that is not there, or cutting parts of a working solution to fit the time limit, when the cause may simply be the storage the session landed on.
+  
+  Four sessions are a small sample, so this may be temporary or a coincidence.
+  
+  **To other participants:** has anyone else seen this? A quick check is to time a 1–3 GiB read of one model file at the start of a notebook.
+  
+  **To the hosts and the Kaggle team** (@herbison, I am tagging you because this looks like a storage question): is such a difference between sessions expected, and can scoring runs be affected in the same way?
+  
+  Thanks!
+
+[(unknown)] 2026-12-21 22:32  (+0)
+  If you’re reading in parallel, I’d try opening the file once per worker. In four Kaggle CPU sessions, I timed four threads reading 64 MiB from Qwen3-1.7B attached as a Dataset. The median was 20.57 s when they shared one file descriptor and 0.44 s when each thread opened the file itself. With the same weights attached as a Model, both medians were under a second.
+  
+  Your 3 GiB GPU test could be picking up something else. I didn’t test the NFS servers or hidden scoring runs. I put the [probe and timings here](https://www.kaggle.com/datasets/zacplischka/kaggle-model-and-dataset-file-read-benchmark) if you want to try it on your file.
+
+[(unknown)] 2026-12-21 02:06  (+0)
+  Yes, it run too slow about 10x slower than before
+
+[(unknown)] 2026-12-21 00:41  (+0)
+  Yes, for me it's about 5-10x slower, and it also comes with the NFS server variation
+
+================================================================================
+Topic #770488: Weird scores
+Author: sacuscreed   Posted: 2026-12-20 09:32
+Votes: 3   Comments: 2
+URL: /competitions/name-that-llm/discussion/770488
+================================================================================
+
+[(unknown)] 2026-12-20 11:37  (+4)
+  This is a trick (also not allowed) for - " how to get more notebook upvotes ? " 
+  
+  They submitted [v1](https://www.kaggle.com/code/cosmorin/how-to-hit-0-754-ntl-public-exact-lab-x-carbon?scriptVersionId=384159928) in Santa competition which resulted in 124424 and then published   and then publish various [versions](https://www.kaggle.com/code/cosmorin/how-to-hit-0-754-ntl-public-exact-lab-x-carbon?scriptVersionId=385337648) with no change from other notebooks in this competition.     So they get upvotes in two competition with single notebook.  
+  
+  If you report - Kaggle sometimes takes action.
+
+[(unknown)] 2026-12-20 09:32  (+3)
+  Sometimes I see weird scores...
+  
+  ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8722753%2Ff280000bad5ee185e4def0b318e02ca1%2Fcosm2.jpg?generation=1797759066105565&alt=media)
+  
+  ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F8722753%2F4415be033a1a7e63985f0d9e22f218e2%2Fcosm.jpg?generation=1797758991215372&alt=media)
+
+================================================================================
+Topic #770445: Kaggle Benchmarks quota generated text as external data under Rule 2.6?
+Author: shupandee4code   Posted: 2026-12-20 06:27
+Votes: -1   Comments: 2
+URL: /competitions/name-that-llm/discussion/770445
+================================================================================
+
+[(unknown)] 2026-12-20 06:27  (+-1)
+  Can text generated using the free Kaggle Benchmarks AI quota ($10/day model proxy) be used as external training data under Rule 2.6, if the generated dataset is made public as a Kaggle dataset so it is equally accessible to all participants? Does the same apply to text generated via official provider APIs at reasonable cost?
+
+[(unknown)] 2026-12-21 12:40  (+0)
+  Following up on the Benchmarks proxy clarification. One case is still open for us.
+  
+  If I generate passages from the listed models through the providers' own paid APIs, at my own cost and outside Kaggle, and publish them as a public Kaggle dataset before the entry deadline, may I train on that dataset for a submission under the external data rule (2.6)?
+  
+  If yes, is there a date by which the dataset has to be public, and anywhere it has to be declared?
+  
+  Thanks.
+
+[(unknown)] 2026-12-21 10:41  (+0)
+  you shouldn't be using the benchmark quota to generate data for this comp
+  
+  ref: https://www.kaggle.com/competitions/name-that-llm/discussion/752084#3546321
+
+================================================================================
+Topic #770379: TF-IDF + Contrastive Embedding Ensemble (public 0.377) — approach and negative results
+Author: grimreaper360   Posted: 2026-12-19 22:27
+Votes: 4   Comments: 6
+URL: /competitions/name-that-llm/discussion/770379
+================================================================================
+
+[(unknown)] 2026-12-22 16:12  (+1)
+  Thank you both — really appreciate the careful reading and for sharing your own results.
+  
+  You're right to be sceptical about reading too much into tidy weights on data this small. I wouldn't claim that exact split is optimal or stable; it was a deliberately coarse, conservative choice rather than something I'd defend as finely tuned. The repeated grouped-split check and the calibration point are both fair, and your examples show exactly why a single split can be misleading.
+  
+  Glad the negative results were useful — that was the main reason for posting them. Good luck with your next runs!
+
+    [(unknown)] 2026-12-23 00:34  (+0)
+      Thanks, that framing helps. A coarse weight chosen for robustness is a different claim from an optimal weight, and your post makes that distinction clear.
+
+[(unknown)] 2026-12-19 22:27  (+4)
+  # Name That LLM — TF-IDF + Contrastive Embedding Ensemble
+  
+  ## Summary
+  We identify which of 18 LLMs wrote a passage using only the provided training data (2,699 passages, 150 prompts, balanced 150/model). Our submission is a probability ensemble of three complementary models:
+  
+  - **TF-IDF logistic regression** (weight 0.60): word 1–2 grams (30k) + char_wb 3–5 grams (50k), sublinear TF, LogisticRegression C=10.
+  - **Qwen3-Embedding-0.6B** (weight 0.30): LoRA (r=16) fine-tuned with MultipleNegativesRankingLoss on same-author/different-prompt pairs, logistic-regression probe (C=10) on normalized embeddings.
+  - **EmbeddingGemma 2** (weight 0.10): same contrastive recipe and probe.
+  
+  ## Validation
+  The hidden test uses prompts that do not appear in train, so all validation splits by prompt_id (30-prompt holdout, 539 rows; 120 prompts train). Balanced accuracy on this holdout: chance 0.056; Qwen3.5-0.8B decision model (Unsloth) 0.167; EmbeddingGemma 2 zero-shot 0.160 → FT 0.284; Qwen3-Embedding-0.6B zero-shot 0.193 → FT 0.295; TF-IDF 0.297–0.311; **ensemble 0.60/0.30/0.10 = 0.363**. The ensemble beats the best single model by ~0.066 because errors are complementary: TF-IDF captures surface style fingerprints, contrastive embeddings capture same-author stylistic similarity.
+  
+  ## What did not work
+  - JEPA-style self-supervised fine-tuning (predict one half's embedding from the other, VICReg, no EMA teacher): representation collapsed, 0.193 → 0.078. Author identity is discriminative; contrastive learning fits better.
+  - Qwen3-Embedding-4B: zero-shot matched the 0.6B (data-bound, not capacity-bound); fp16 LoRA FT produced NaN embeddings on T4.
+  - Unsloth decision model (Qwen3.5-0.8B + scoring head): public 0.133, far below TF-IDF with only 2.7k passages.
+  
+  ## Result
+  Public leaderboard balanced accuracy: **0.377** (submission ref 60128026), up from 0.133 for the decision-model baseline, close to the 0.363 holdout estimate.
+  
+  ## Reproducibility
+  Training kernel retrains both embedding models on all 150 prompts and saves adapters + probe/TF-IDF weights; submission kernel runs fully offline, loads base models from Kaggle model sources, merges adapters, writes submission.parquet, well within the 9h limit.
+
+[(unknown)] 2026-12-21 03:48  (+0)
+  Thanks for publishing the JEPA collapse. Watching 0.193 go to 0.078 is the kind of negative result that saves strangers a weekend.
+  
+  I went the other direction and fine-tuned DeBERTa-v3-small on the same 2,699 passages. Where I ran the linear and encoder views side by side, on one 20% holdout, the encoder got 0.2056, the linear view 0.1204, and the blend at 0.8 encoder weight 0.2259. The linear model is at 0.2945 under prompt-grouped CV, so the encoder looked respectable on a single split and I still would not put it above the linear one. Your contrastive recipe with a probe on top is the shape I should have tried first.
+  
+  One question, asked with suspicion rather than malice: were the 0.60/0.30/0.10 weights fixed, or swept? Numbers that tidy usually have a search hiding behind them. I picked my blend weight on a single holdout, handed the encoder 0.8, and ended up with something I can't defend in public, so I want to know how you kept the three-way weighting honest.
+
+[(unknown)] 2026-12-20 00:38  (+0)
+  Thanks for reporting the negative results as clearly as the gain. With only 150 prompts, I would be careful with the exact blend weights from one grouped holdout. Repeated prompt grouped splits, with the weights chosen inside each training part, would show whether 0.60, 0.30 and 0.10 is stable or mostly holdout noise. Calibrating each model before blending may also matter, because a confident TF-IDF probability can dominate the average even when its ranking is only slightly better.
+
+    [(unknown)] 2026-12-21 05:07  (+0)
+      You are right about the weights, and I am the cautionary example. I chose a blend weight on one 20% holdout, handed the encoder 0.8, and felt clever until the same linear view scored 0.1204 on that split and 0.2945 under prompt-grouped CV. A single split will give you any weight you ask for.
+      
+      The calibration point lands too. Mine averaged logistic regression probabilities, a softmax over LinearSVC decision values and ComplementNB probabilities into one plain mean, which is three different kinds of confidence treated as if they were the same thing. No defence for that beyond it being quick.
+      
+      How many repeats would you trust before calling a weight stable? Two feels like a coin toss and ten feels like a weekend, and I suspect the honest answer is in between.
+
+        [(unknown)] 2026-12-22 00:33  (+0)
+          I would start with 5 repeats of grouped 5-fold, so 25 weight choices in total. That is usually enough to see whether the median weight is stable and whether the spread is wide. If the best weight still jumps around, I would not trust a fine grid. I would pick a coarse weight near the median and check that nearby weights give almost the same score.
+
+================================================================================
+Topic #770147: Solo at 0.752, looking for teammates interested in model attribution
+Author: yujiyyy   Posted: 2026-12-19 12:11
+Votes: -1   Comments: 4
+URL: /competitions/name-that-llm/discussion/770147
+================================================================================
+
+[(unknown)] 2026-12-19 12:11  (+-1)
+  Hi everyone, I'm Yuji. I've been tuning a public reader ensemble and my best public LB score is 0.752. I'd love to work with someone who has a different way of telling similar models apart.
+  
+  I can help analyze which model pairs get confused, test changes to ensemble weights one at a time, and check whether a gain holds up across prompt groups.
+  
+  If that sounds useful to your team, please leave a comment with what you'd like to try next. No need to share code or predictions.
+
+[(unknown)] 2026-12-22 06:08  (+0)
+  Hello,I am Subrata Biswas public score0.755. I am interested to join with you
+
+    [(unknown)] 2026-12-22 10:53  (+0)
+      We are now the same team, but I have no way of contacting you. Do you have discord?
+
+        [(unknown)] 2026-12-23 04:18  (+0)
+          Hi Ashutosh and Subrata, thanks for the invite! I see you two have teamed up. The invitation still shows as pending on my side. Could we start here on Kaggle?
+          
+          What does each of you enjoy working on most? I'd also love to hear about one change each of you tested that improved your score. A rough before and after on validation or the public leaderboard would be plenty. No need to share code or private details.
+          
+          I've been timing the different readers on a 4,000-row run to see where we could fit another model. It'd be good to see how we could split the work.
+          
+          Yuji
+
+[(unknown)] 2026-12-22 05:57  (+0)
+  Hello, I am Ashutosh public score 0.750. Would love to join and help
+
+================================================================================
+Topic #769956: Why always sadness?
+Author: aman1391   Posted: 2026-12-19 01:54
+Votes: 6   Comments: 7
+URL: /competitions/name-that-llm/discussion/769956
+================================================================================
+
+[(unknown)] 2026-12-19 16:56  (+3)
+  bro it is just nothing, it is always overfitting, people is striving to just up a little bit of score without knowing it will just be useless at the private test as always
+
+[(unknown)] 2026-12-19 01:54  (+6)
+  Seeing people putting the high scoring kernel at the end of the competition is becoming more like a tradition now and sadly kaggle does nothing about it
+  ![](https://www.googleapis.com/download/storage/v1/b/kaggle-forum-message-attachments/o/inbox%2F454169%2F0f12076a624316c0e3ee475c5c347767%2FDisaster_Girl.jpg?generation=1797648561513592&alt=media)
+
+[(unknown)] 2026-12-19 03:55  (+3)
+  Relax, relax. Do you really think your robust method will be defeated?
+
+    [(unknown)] 2026-12-19 07:41  (+3)
+      I think seeing the history on kaggle , it’s hard to say whose method is robust and who’s isn’t 😥 till private lb is released
+
+        [(unknown)] 2026-12-19 08:42  (+1)
+          True, but whenever there is time, the might have some space for our improvement.
+          
+          - We can still improve
+          - The leaderboard is just a kind of indicator
+          
+          To be honest, I many competitor including me choosing kaggle because of the ai.
+          
+          However, diff person will have diff idea. The idea is more improtant than the ranking. If you can stay in a high position at a long time, meaning that your solution might reveal some precious ideas.
+          
+          For a ranking slump, it does not mean your idea is not good enough. It only mean, this specific test do not favor your idea. And we still have chance to perform well, and we might meet a test that favor our **idea** in the future.
+
+[(unknown)] 2026-12-19 16:10  (+1)
+  same thing happened in RSNA, very despairing.
+
+[(unknown)] 2026-12-19 04:15  (+-3)
+  Might be using AI? @aman1391
+
+[(unknown)] 2026-12-20 16:55  (+0)
+  lol same feelings
