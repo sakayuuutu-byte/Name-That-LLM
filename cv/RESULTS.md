@@ -996,3 +996,19 @@ Originals (the rest are forks or verbatim copies, e.g. ozertuu = lightningv08 V5
 - irinaromanovna: 13 changes on a 0.728 base, all lower on LB, 6 of them with a local 95% interval above zero. Local wins need fresh, test-like data, and even then a LB check.
 - Hungarian 1-to-1 assignment and unconstrained Saerens EM: only on full panels; the test has about 1-3 passages per prompt. Nothing new for us.
 - Benchmarks-proxy data stays forbidden for training; paid-API data published as a dataset is an open question to the hosts.
+
+## 0.771 team bundle (stupidxie/ntl-e11b-audit-oofs), read 12/23
+
+Spec of deployed e11b (public 0.771): prompt clustering → 5 Bi-Cluster readers (Gemma-4-31B 0.265, Mistral-24B 0.299,
+OLMo-3.1-32B 0.164, Qwen3-14B 0.154, Phi-4 0.118; twin 0.15; readers = 0.88 of the blend, 0.80 on singletons) →
+native_q8 (0.12 multi / 0.20 singleton) → Gemini-Flash specialist → PB-115 GLM → Kimi + 5-LM X257 → fable/GLM 3-way
+specialist → BP (gamma 0.45) → Sinkhorn (0.25, mix 0.40; the team flags it "high risk under shifted private mix") →
+typography hard mask (kills the true class on 1 of 2,699 train rows).
+Prompt-grouped OOF BA 0.814-0.816 (neu / neu4k), 0.802-0.809 shuffled.
+
+Already in the 0.764 line: typography mask, distinct-author DP, Sinkhorn, PB-115 GLM, guarded Fable return, Phi-4 and Q14 readers.
+Tried by omerfarukmerey, no gain: Mistral reader, Gemini-Flash specialist. Gemma-4-31B: no gain (discussion 12/23).
+Not tried publicly: OLMo-3.1-32B reader (4-bit), singleton-gated reader share, Sinkhorn off on shifted data.
+
+e11b OOF (neu4k) weakest classes: gemini-3.7-flash 0.61, claude-fable-5 0.67, gemini-3.8-flash 0.71, gpt-5.6-sol 0.72.
+Top errors: 3.7↔3.8 Flash (115), 3.6→3.7 (30), GPT-5.6 siblings (85), fable→GLM / GLM-flash (36). Same hard pairs as ours.
