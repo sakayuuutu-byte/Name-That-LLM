@@ -1,7 +1,7 @@
 # robust-764: wall-clock guard (keeps the last valid submission, never lets the notebook overrun or crash)
 import os, sys, time, shutil, threading, traceback
 import pandas as pd
-GUARD_LIMIT_S = float(os.environ.get("NTL_GUARD_S", str(520 * 60)))   # 8 h 40 min after the notebook started
+GUARD_LIMIT_S = float(os.environ.get("NTL_GUARD_S", str(505 * 60)))   # 8 h 25 min after the notebook started (input mounting before the first cell also counts)
 GUARD_T0 = globals().get("NOTEBOOK_STARTED", time.monotonic())
 LAST_GOOD = "/kaggle/working/last-good.parquet" if os.path.isdir("/kaggle/working") else os.path.abspath("last-good.parquet")
 GUARD_OUT = globals().get("OUT", "/kaggle/working/submission.parquet")

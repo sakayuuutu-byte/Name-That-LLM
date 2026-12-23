@@ -5,7 +5,7 @@ session could pass the 9 h limit and the submission would fail. The guard (noteb
 after the cell that defines OUT and validate_submission:
   * after every cell, saves a copy of a valid submission.parquet (last good);
   * wraps every later cell in try/except: an error stops the run cleanly instead of failing the notebook;
-  * at 520 min it stops the stage's worker processes and keeps stopping them, puts the last good file back, and skips
+  * at 505 min it stops the stage's worker processes and keeps stopping them, puts the last good file back, and skips
     every remaining cell; with no file yet it writes a quick CPU classifier's answer.
 Tested under nbconvert (Kaggle's executor) for: normal run, cell error, time limit inside a worker, a loop of workers,
 and no file yet. Nothing else changes: code cells of the source stay byte for byte.
@@ -24,7 +24,7 @@ assert len(idx) == 1
 nb["cells"].insert(idx[0] + 1, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": guard})
 nb["cells"][0]["source"] = src(nb["cells"][0]).replace("(private copy)", "(private copy + wall-clock guard)", 1) + (
     "\n\nOne addition of ours: a wall-clock guard cell after the input checks. It keeps the last valid submission after "
-    "every cell, turns an error into a clean stop, and ends the run at 520 minutes with that file, so a slow session "
+    "every cell, turns an error into a clean stop, and ends the run at 505 minutes with that file, so a slow session "
     "cannot make the submission fail.")
 (here / "robust-764.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1))
 print("wrote robust-764.ipynb, guard at cell", idx[0] + 1)
