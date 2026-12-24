@@ -1,0 +1,26 @@
+{
+ "final_kirderf": {
+  "n": 1515,
+  "ba": 0.744
+ },
+ "final_coltondowning": {
+  "n": 238,
+  "ba": 0.5853
+ },
+ "final_all": {
+  "n": 1753,
+  "ba": 0.6795
+ },
+ "base_kirderf": {
+  "n": 1515,
+  "ba": 0.7859
+ },
+ "base_coltondowning": {
+  "n": 238,
+  "ba": 0.5423
+ },
+ "base_all": {
+  "n": 1753,
+  "ba": 0.6584
+ }
+}
