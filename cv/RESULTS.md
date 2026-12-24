@@ -1043,3 +1043,13 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 ## exp36 (cv/exp36_fresh_offline.py; outputs cv/exp36_output*.txt) — ideas A and C on the base-stage logits → both No
 - A, cross-prompt kNN label propagation: picked on one set, reported on the other: −0.0006 [−0.029, +0.030] and +0.0036 [−0.001, +0.009]; restricted to present classes −0.024 and −0.001. No gain.
 - C, prior direction: pushing away from the estimated test mix (the BA theory direction) loses steadily on kirderf (a 0.15 → −0.004 / −0.008, a 1.0 → −0.032 / −0.047); more Sinkhorn gives at most +0.003 on one set and loses on the other. The current soft Sinkhorn is at the optimum; keep it.
+
+## Fresh diag, per stage (ntl/submission.parquet vs base argmax) — correction of the "final < base" reading
+- kirderf's drop (0.786 → 0.744) is mostly moves into classes kirderf does not contain (Kimi 33, GLM 33, Fable 12). Pooled over the 16 classes present in either set: base 0.658 → final 0.680 (+0.021, 90% [−0.001, +0.043]). The later stages help overall, through GLM.
+- Counterfactual, revert one kind of move (bootstrap within class, sampling noise only):
+  - GLM moves reverted: −0.050 [−0.068, −0.032] → the GLM stage is the big winner (GLM recall 0.42 → 0.96, flash 0.35 → 0.80).
+  - **Kimi moves reverted: +0.011 [+0.003, +0.020]** (35 moves into kimi-k3, 1 right, 20 were right before; Kimi recall 0.24 → 0.19).
+  - **Moves into gemini-3.7-flash reverted: +0.004 [+0.002, +0.006]** (8 moves, all 3.8 → 3.7 wrong).
+  - Fable moves reverted: +0.001 (Fable absent from both sets, so only its cost is visible; ignore).
+- Caveat: Kimi and 3.7 Flash are exactly the classes where external generations are known not to match the host's (exp31 side finding; OpenRouter Kimi 0% recognised). The false positives on other classes are independent of that, but the true-positive side may be undercounted. LB test needed: robust-764 with the Kimi stage off.
+- Log (ntl/log.txt) is only the tail (class-tag LM stage), so the slow stage cannot be found from it.
