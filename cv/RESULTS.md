@@ -1030,3 +1030,16 @@ No cheap new lever beyond the current pipeline; the main use is confirming likel
 - goodpjw2008 0.765: 0.764 + 520-min wall clock + fused Kimi unpack. Without clock 2 of 3 runs >9 h (no score). **OLMo-32B reader added: LB 0.761 (< 0.764)**; Mistral: >9 h / 0.744 with clock.
 Read: 0.764→0.767 steps are 1-3 public passages (noise ±0.002); only the long-answer fix is a principled change.
 OLMo test planned for 12/24 is answered publicly (negative).
+
+## Fresh hold-out diag result (sakayuya/ntl-diag-fresh-holdout-do-not-select V1; 0.764 code; files in ntl/)
+1,753 passages (kirderf 1,515 / 12 classes; coltondowning 238 / 12 classes incl. GLM, Kimi, 3.7 Flash). Run took ~12 h (commit limit).
+| | base stage | final |
+|---|---:|---:|
+| kirderf | 0.786 (author 0.777 at s 0.7) | **0.744** |
+| coltondowning | 0.542 (author 0.494/0.515) | 0.585 |
+| all | 0.658 | 0.680 |
+The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: fresh prompts are not in the host format the prompt-recovery / prefix stages expect, so this may not transfer to the hidden test. Needs the per-row final predictions (submission.parquet) to see which stage and classes.
+
+## exp36 (cv/exp36_fresh_offline.py; outputs cv/exp36_output*.txt) — ideas A and C on the base-stage logits → both No
+- A, cross-prompt kNN label propagation: picked on one set, reported on the other: −0.0006 [−0.029, +0.030] and +0.0036 [−0.001, +0.009]; restricted to present classes −0.024 and −0.001. No gain.
+- C, prior direction: pushing away from the estimated test mix (the BA theory direction) loses steadily on kirderf (a 0.15 → −0.004 / −0.008, a 1.0 → −0.032 / −0.047); more Sinkhorn gives at most +0.003 on one set and loses on the other. The current soft Sinkhorn is at the optimum; keep it.
