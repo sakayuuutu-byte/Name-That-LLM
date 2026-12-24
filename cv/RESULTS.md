@@ -1053,3 +1053,10 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
   - Fable moves reverted: +0.001 (Fable absent from both sets, so only its cost is visible; ignore).
 - Caveat: Kimi and 3.7 Flash are exactly the classes where external generations are known not to match the host's (exp31 side finding; OpenRouter Kimi 0% recognised). The false positives on other classes are independent of that, but the true-positive side may be undercounted. LB test needed: robust-764 with the Kimi stage off.
 - Log (ntl/log.txt) is only the tail (class-tag LM stage), so the slow stage cannot be found from it.
+
+## H-lock (new, ours): later stages should not overturn a confident base answer — fresh diag
+- Later-stage changes by base max-prob: ≤0.5: 126 (47 right before / 29 after); 0.5–0.7: 62 (20/26); **0.7–0.9: 22 (12/0); >0.9: 20 (16/0)**. Every high-confidence overturn was wrong.
+- Keep the base answer when base conf ≥ t: final 0.680 → 0.694 (t 0.7), 0.690 (0.8), 0.688 (0.9), 0.686 (0.95): positive at every t.
+- On top of no-Kimi (19 of the 42 high-confidence overturns are Kimi; the rest Claude 4.8/4.6 7+6, GLM 6, GPT 4): 0.690 → 0.699, +0.008 [90% +0.005, +0.012]; positive on both sets (kirderf +0.012, colton +0.004).
+- Caveat: t chosen after looking, but every t tried is positive; base calibration on the hidden test may differ. LB test: robust-764-nokimi + lock (needs base_lp at the end of the pipeline; base_lp is in scope in the Kimi cell).
+- Member check on fresh: Bi-Cluster plain beats cent on kirderf (Phi 0.765 vs 0.679, Q14 0.756 vs 0.666), cent beats plain on colton (0.537/0.552 vs 0.505/0.531).
