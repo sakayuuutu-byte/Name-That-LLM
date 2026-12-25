@@ -1060,3 +1060,8 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 - On top of no-Kimi (19 of the 42 high-confidence overturns are Kimi; the rest Claude 4.8/4.6 7+6, GLM 6, GPT 4): 0.690 → 0.699, +0.008 [90% +0.005, +0.012]; positive on both sets (kirderf +0.012, colton +0.004).
 - Caveat: t chosen after looking, but every t tried is positive; base calibration on the hidden test may differ. LB test: robust-764-nokimi + lock (needs base_lp at the end of the pipeline; base_lp is in scope in the Kimi cell).
 - Member check on fresh: Bi-Cluster plain beats cent on kirderf (Phi 0.765 vs 0.679, Q14 0.756 vs 0.666), cent beats plain on colton (0.537/0.552 vs 0.505/0.531).
+
+## Public notebooks 12/25 watch — new best 0.773 (omerfarukmerey, areebbb, youdai0429)
+- omerfarukmerey 0.773 = his 0.769 (Phi-4, Qwen3-14B, Mistral-24B readers) + **Gemma-4 31B reader** (+0.006 on LB, same notebook without/with), Phi/Qwen split 55/45, **native-q8 off** (−62 min). Scored run < 5 h 15. Every later stage unchanged (USE_KIMI True, Sinkhorn 0.30).
+- Two inputs (Mistral and Gemma NF4) are his private notebook outputs: a fork does not run as is. Public copies: chesteryuan/mistral-small-24b-base-2501-nf4 (dataset), naotaka1128/ntl-gemma4-31b-text-nf4 (model) — double-quantised, not scored by him. Or make our own (35-45 min each on T4×2).
+- Same code skeleton as robust-764 → our guard, no-Kimi and confidence lock can be added as is.
