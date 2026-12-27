@@ -1,0 +1,567 @@
+{
+ "time": "2026-12-27T10:52+00:00",
+ "top": [
+  {
+   "ref": "posuto/ntllm-0811-verified775-four-weq",
+   "title": "ntllm 0811 verified775 four weq",
+   "votes": 40,
+   "last_run": "2026-12-26T23:35",
+   "title_score": null
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-780-ntl-equal-readers-exact-lab",
+   "title": "How to Hit 0.780 NTL Equal Readers Exact Lab",
+   "votes": 33,
+   "last_run": "2026-12-27T01:44",
+   "title_score": 0.78
+  },
+  {
+   "ref": "bigheadjr/ntl-v56-0780-eqreaders",
+   "title": "NTL V56 0780 EqReaders",
+   "votes": 7,
+   "last_run": "2026-12-27T02:51",
+   "title_score": 0.78
+  },
+  {
+   "ref": "ozertuu/name-that-llm-phi-4-qwen-mistral-nf4",
+   "title": "Name That LLM | Phi-4, Qwen & Mistral NF4",
+   "votes": 75,
+   "last_run": "2026-12-27T09:02",
+   "title_score": null
+  },
+  {
+   "ref": "banany338/name-that-llm-0-744-small-experiments-explained",
+   "title": "Name That LLM 0.744: small experiments explained",
+   "votes": 85,
+   "last_run": "2026-12-27T09:40",
+   "title_score": 0.744
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e05-pooled-reader-weights",
+   "title": "NTL E05 Pooled Reader Weights",
+   "votes": 87,
+   "last_run": "2026-12-26T21:34",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-e05-pooled-readers-779",
+   "title": "NTL E05 pooled readers 779",
+   "votes": 0,
+   "last_run": "2026-12-27T05:16",
+   "title_score": null
+  },
+  {
+   "ref": "posuto/ntllm-0795-verified775-four-wcal",
+   "title": "ntllm 0795 verified775 four wcal",
+   "votes": 122,
+   "last_run": "2026-12-26T23:34",
+   "title_score": 0.795
+  },
+  {
+   "ref": "kagglebbgg/ntl-0795-forkb",
+   "title": "ntl 0795 forkb",
+   "votes": 24,
+   "last_run": "2026-12-26T14:25",
+   "title_score": 0.795
+  },
+  {
+   "ref": "youdai0429/0-778-ntl-verified-public-lab",
+   "title": "0.778 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-26T21:42",
+   "title_score": 0.778
+  },
+  {
+   "ref": "hanyaoquan/ntl-0776-eq-softem-floor-distinct",
+   "title": "ntl 0776 eq softem floor distinct",
+   "votes": 9,
+   "last_run": "2026-12-26T18:07",
+   "title_score": 0.776
+  },
+  {
+   "ref": "hanyaoquan/ntl-0776-guarded-eq-softem-floor-distinct",
+   "title": "ntl 0776 guarded eq softem floor distinct",
+   "votes": 0,
+   "last_run": "2026-12-26T20:51",
+   "title_score": 0.776
+  },
+  {
+   "ref": "youdai0429/0-777-ntl-verified-public-lab",
+   "title": "0.777 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-27T01:06",
+   "title_score": 0.777
+  },
+  {
+   "ref": "leoprovorov/he-who-must-not-be-named",
+   "title": "🐍 He-Who-Must-Not-Be-Named",
+   "votes": 71,
+   "last_run": "2026-12-26T20:31",
+   "title_score": null
+  },
+  {
+   "ref": "lightningv08/0-776-bi-cluster-gemma-4-qwen3-8-27b-kimi",
+   "title": "0.776 | Bi-Cluster + Gemma 4 + Qwen3.8-27B + Kimi",
+   "votes": 262,
+   "last_run": "2026-12-25T12:03",
+   "title_score": 0.776
+  },
+  {
+   "ref": "kirilltym/glm-kimi-atlas-which-vote-changed-the-score",
+   "title": "GLM, Kimi & ATLAS | Which Vote Changed the Score?",
+   "votes": 167,
+   "last_run": "2026-12-26T05:01",
+   "title_score": null
+  },
+  {
+   "ref": "areebbb/0-776-six-replies-four-readers",
+   "title": "0.776 | Six Replies, Four Readers",
+   "votes": 69,
+   "last_run": "2026-12-27T09:56",
+   "title_score": 0.776
+  },
+  {
+   "ref": "mizeroluckygall/ntl-four-bi-cluster-readers-pooled-weights",
+   "title": "NTL | Four Bi-Cluster Readers, Pooled Weights",
+   "votes": 118,
+   "last_run": "2026-12-27T04:21",
+   "title_score": null
+  },
+  {
+   "ref": "ghazarosbarseghyan91/ntl-queue-ramp",
+   "title": "NTL queue ramp",
+   "votes": 70,
+   "last_run": "2026-12-27T06:03",
+   "title_score": null
+  },
+  {
+   "ref": "mzishran/name-that-llm-constraint",
+   "title": "Name That LLM | Constraint ",
+   "votes": 50,
+   "last_run": "2026-12-26T14:24",
+   "title_score": null
+  },
+  {
+   "ref": "kozykappa/lb-0-776-ntl-bi-cluster-style-refinement",
+   "title": "[LB 0.776] NTL | Bi-Cluster & Style Refinement",
+   "votes": 138,
+   "last_run": "2026-12-27T04:04",
+   "title_score": 0.776
+  },
+  {
+   "ref": "proamari/ntl-the-line-up-who-is-mistaken-for-whom",
+   "title": "NTL · The Line-up: Who Is Mistaken for Whom?",
+   "votes": 54,
+   "last_run": "2026-12-26T01:56",
+   "title_score": null
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 93,
+   "last_run": "2026-12-27T10:40",
+   "title_score": null
+  },
+  {
+   "ref": "matterhorn3838/name-that-llm-4-bi-cluster-readers-atlas",
+   "title": "Name That LLM | 4 Bi-Cluster Readers + ATLAS",
+   "votes": 28,
+   "last_run": "2026-12-27T06:24",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-glm-060-hermes",
+   "title": "ntl glm 060 hermes",
+   "votes": 1,
+   "last_run": "2026-12-26T11:26",
+   "title_score": null
+  },
+  {
+   "ref": "adiltajdar/name-that-llm-he-who-must-not-be-named-credit",
+   "title": "Name That LLM | He-Who-Must-Not-Be-Named (Credit)",
+   "votes": 0,
+   "last_run": "2026-12-26T12:21",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-style-refine-hermes",
+   "title": "ntl style refine hermes",
+   "votes": 0,
+   "last_run": "2026-12-26T23:22",
+   "title_score": null
+  },
+  {
+   "ref": "ozertuu/0-766-dual-svc-residual-refinement-apex",
+   "title": "0.766+ | Dual-SVC Residual Refinement Apex",
+   "votes": 191,
+   "last_run": "2026-12-25T06:58",
+   "title_score": 0.766
+  },
+  {
+   "ref": "romantamrazov/name-that-llm-who-am-i-2",
+   "title": "Name That LLM | Who am I 2?",
+   "votes": 96,
+   "last_run": "2026-12-26T11:10",
+   "title_score": null
+  },
+  {
+   "ref": "siemmebrahtu/0-775-four-group-readers-what-helped-what-didn-t",
+   "title": "0.775 | Four Group Readers:What Helped,What Didn't",
+   "votes": 146,
+   "last_run": "2026-12-25T19:38",
+   "title_score": 0.775
+  },
+  {
+   "ref": "bigbag1983/ntl-0775-fork",
+   "title": "ntl 0775 fork",
+   "votes": 0,
+   "last_run": "2026-12-25T07:08",
+   "title_score": 0.775
+  },
+  {
+   "ref": "kalidenaiarys/atlas-siem-v2-sibling-margin-experiment",
+   "title": "ATLAS | Siem V2 - sibling margin experiment",
+   "votes": 1,
+   "last_run": "2026-12-25T10:25",
+   "title_score": null
+  },
+  {
+   "ref": "posuto/ntllm-0775-verified-lab",
+   "title": "ntllm 0775 verified lab",
+   "votes": 3,
+   "last_run": "2026-12-25T10:56",
+   "title_score": 0.775
+  },
+  {
+   "ref": "yesnonet/name-that-llm-0-775-reproduced-public-notebook",
+   "title": "Name That LLM 0.775 — Reproduced Public Notebook",
+   "votes": 7,
+   "last_run": "2026-12-25T12:09",
+   "title_score": 0.775
+  },
+  {
+   "ref": "huanansu/ntl-pd775-k3",
+   "title": "ntl pd775 k3",
+   "votes": 3,
+   "last_run": "2026-12-25T13:01",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-776-ntl-verified-public-lab",
+   "title": "0.776 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-25T20:05",
+   "title_score": 0.776
+  },
+  {
+   "ref": "yummyummy/0-775-four-group-readers-what-helped-what-didn-t",
+   "title": "0.775 | Four Group Readers:What Helped,What Didn't",
+   "votes": 2,
+   "last_run": "2026-12-26T00:13",
+   "title_score": 0.775
+  },
+  {
+   "ref": "zgyyyl/ntl-775-four-group-readers-hermes",
+   "title": "ntl 775 four group readers hermes",
+   "votes": 0,
+   "last_run": "2026-12-26T03:01",
+   "title_score": null
+  },
+  {
+   "ref": "prvsiyan/a-fable-of-unchosen-words",
+   "title": "A Fable of Unchosen Words",
+   "votes": 1,
+   "last_run": "2026-12-27T00:48",
+   "title_score": null
+  },
+  {
+   "ref": "kalidenaiarys/atlas-four-bi-cluster-readers-and-a-run-audit",
+   "title": "ATLAS | Four Bi-Cluster Readers and a Run Audit",
+   "votes": 70,
+   "last_run": "2026-12-27T06:47",
+   "title_score": null
+  }
+ ],
+ "newest": [
+  {
+   "ref": "takitokobayashi/ntl-four-readers-family-specialists",
+   "title": "NTL Four Readers Family Specialists",
+   "votes": 0,
+   "last_run": "2026-12-27T09:35",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-780-ntl-verified-public-lab",
+   "title": "0.780 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-27T09:08",
+   "title_score": 0.78
+  },
+  {
+   "ref": "chauhankskshitij/domain-weights-p-is-train-for-external-pools",
+   "title": "Domain weights P(is_train) for external pools",
+   "votes": 1,
+   "last_run": "2026-12-27T09:11",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-gatewood-eq-readers-verbatim",
+   "title": "ntl-780-gatewood-eq-readers-verbatim",
+   "votes": 0,
+   "last_run": "2026-12-27T10:46",
+   "title_score": null
+  },
+  {
+   "ref": "chauhankskshitij/building-prompt-matched-batches-for-llm-attributio",
+   "title": "Building prompt-matched batches for LLM attributio",
+   "votes": 1,
+   "last_run": "2026-12-27T08:58",
+   "title_score": null
+  },
+  {
+   "ref": "chauhankskshitij/auditing-punctuation-drift-between-train-and-exter",
+   "title": "Auditing punctuation drift between train and exter",
+   "votes": 1,
+   "last_run": "2026-12-27T08:56",
+   "title_score": null
+  },
+  {
+   "ref": "chauhankskshitij/testing-post-processing-under-sparse-prompts-4-re",
+   "title": "Testing post-processing under sparse prompts (4-re",
+   "votes": 1,
+   "last_run": "2026-12-27T08:42",
+   "title_score": null
+  },
+  {
+   "ref": "prayag1771/ntl-c17-final-judge",
+   "title": "ntl-c17-final-judge",
+   "votes": 0,
+   "last_run": "2026-12-27T07:55",
+   "title_score": null
+  },
+  {
+   "ref": "kagglebbgg/ntl-0814-forkb",
+   "title": "ntl 0814 forkb",
+   "votes": 0,
+   "last_run": "2026-12-27T08:55",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0814-forkb",
+   "title": "ntl 0814 forkb",
+   "votes": 0,
+   "last_run": "2026-12-27T08:53",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0814-fork",
+   "title": "ntl 0814 fork",
+   "votes": 0,
+   "last_run": "2026-12-27T08:52",
+   "title_score": null
+  },
+  {
+   "ref": "aryanawasthiteykik/name-that-llm-one-apostrophe-turns-glm-into-kimi",
+   "title": "Name That LLM: One Apostrophe Turns GLM Into Kimi",
+   "votes": 1,
+   "last_run": "2026-12-27T07:01",
+   "title_score": null
+  },
+  {
+   "ref": "gloriachen0816/v9-equal-four-reader-external-holdout",
+   "title": "v9 equal four-reader external holdout",
+   "votes": 1,
+   "last_run": "2026-12-27T05:24",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-po808-c9",
+   "title": "ntl po808 c9",
+   "votes": 0,
+   "last_run": "2026-12-27T06:27",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-777-distinct",
+   "title": "NTL 777 Distinct",
+   "votes": 0,
+   "last_run": "2026-12-27T06:19",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bb811-c9",
+   "title": "ntl bb811 c9",
+   "votes": 0,
+   "last_run": "2026-12-27T06:03",
+   "title_score": null
+  },
+  {
+   "ref": "gloriachen0816/v8-guoxiang-e05",
+   "title": "v8 guoxiang e05",
+   "votes": 0,
+   "last_run": "2026-12-27T06:08",
+   "title_score": null
+  },
+  {
+   "ref": "gloriachen0816/v7-posuto0814-soft-typo",
+   "title": "v7 posuto0814 soft typo",
+   "votes": 0,
+   "last_run": "2026-12-27T04:26",
+   "title_score": null
+  },
+  {
+   "ref": "gloriachen0816/v6-posuto0814",
+   "title": "v6 posuto0814",
+   "votes": 0,
+   "last_run": "2026-12-27T05:22",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-e05-pooled-readers-779",
+   "title": "NTL E05 pooled readers 779",
+   "votes": 0,
+   "last_run": "2026-12-27T05:16",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-po814-c9",
+   "title": "ntl po814 c9",
+   "votes": 0,
+   "last_run": "2026-12-27T05:04",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-po811-c9",
+   "title": "ntl po811 c9",
+   "votes": 0,
+   "last_run": "2026-12-27T04:48",
+   "title_score": null
+  },
+  {
+   "ref": "siemmebrahtu/from-0-743-to-0-776-what-really-changed",
+   "title": "From 0.743 to 0.776: What Really Changed?",
+   "votes": 2,
+   "last_run": "2026-12-27T03:51",
+   "title_score": 0.743
+  },
+  {
+   "ref": "youdai0429/0-779-ntl-verified-public-lab",
+   "title": "0.779 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-27T05:17",
+   "title_score": 0.779
+  },
+  {
+   "ref": "shenryan/g10-name-that-llm-checkpoint-4-source",
+   "title": "G10 Name That LLM Checkpoint 4 Source",
+   "votes": 0,
+   "last_run": "2026-12-27T02:46",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v56-0780-eqreaders",
+   "title": "NTL V56 0780 EqReaders",
+   "votes": 7,
+   "last_run": "2026-12-27T02:51",
+   "title_score": 0.78
+  },
+  {
+   "ref": "bigheadjr/ntl-v55-0767-maxk6",
+   "title": "NTL V55 0767 MaxK6",
+   "votes": 0,
+   "last_run": "2026-12-27T02:50",
+   "title_score": 0.767
+  },
+  {
+   "ref": "lbjyang/ntl-776-gatewood-lab-r3",
+   "title": "ntl-776-gatewood-lab-r3",
+   "votes": 0,
+   "last_run": "2026-12-27T01:51",
+   "title_score": null
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-780-ntl-equal-readers-exact-lab",
+   "title": "How to Hit 0.780 NTL Equal Readers Exact Lab",
+   "votes": 33,
+   "last_run": "2026-12-27T01:44",
+   "title_score": 0.78
+  },
+  {
+   "ref": "posuto/ntllm-0814-verified775-four-wcal-glm060",
+   "title": "ntllm 0814 verified775 four wcal glm060",
+   "votes": 0,
+   "last_run": "2026-12-27T01:20",
+   "title_score": null
+  },
+  {
+   "ref": "kagglebbgg/ntl-0811-forkb",
+   "title": "ntl 0811 forkb",
+   "votes": 0,
+   "last_run": "2026-12-27T01:06",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0811-fork",
+   "title": "ntl 0811 fork",
+   "votes": 0,
+   "last_run": "2026-12-27T01:05",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-777-ntl-verified-public-lab",
+   "title": "0.777 NTL Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-27T01:06",
+   "title_score": 0.777
+  },
+  {
+   "ref": "lbjyang/ntl-776-gatewood-lab-r2",
+   "title": "ntl-776-gatewood-lab-r2",
+   "votes": 1,
+   "last_run": "2026-12-27T01:02",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-0788-dingdang-sol-r2",
+   "title": "ntl-0788-dingdang-sol-r2",
+   "votes": 0,
+   "last_run": "2026-12-27T01:02",
+   "title_score": 0.788
+  },
+  {
+   "ref": "miaochuang/name-that-llm-repro-0-776-public-frontier",
+   "title": "name-that-llm-repro-0-776-public-frontier",
+   "votes": 0,
+   "last_run": "2026-12-26T23:38",
+   "title_score": 0.776
+  },
+  {
+   "ref": "posuto/ntllm-0811-verified775-four-weq",
+   "title": "ntllm 0811 verified775 four weq",
+   "votes": 40,
+   "last_run": "2026-12-26T23:35",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-778-hany-guarded-eq-verbatim",
+   "title": "ntl-778-hany-guarded-eq-verbatim",
+   "votes": 0,
+   "last_run": "2026-12-26T23:34",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-six-replies-hermes",
+   "title": "ntl six replies hermes",
+   "votes": 0,
+   "last_run": "2026-12-26T23:22",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-style-refine-hermes",
+   "title": "ntl style refine hermes",
+   "votes": 0,
+   "last_run": "2026-12-26T23:22",
+   "title_score": null
+  }
+ ]
+}

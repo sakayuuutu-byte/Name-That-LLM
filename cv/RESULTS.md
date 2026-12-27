@@ -1065,3 +1065,8 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 - omerfarukmerey 0.773 = his 0.769 (Phi-4, Qwen3-14B, Mistral-24B readers) + **Gemma-4 31B reader** (+0.006 on LB, same notebook without/with), Phi/Qwen split 55/45, **native-q8 off** (−62 min). Scored run < 5 h 15. Every later stage unchanged (USE_KIMI True, Sinkhorn 0.30).
 - Two inputs (Mistral and Gemma NF4) are his private notebook outputs: a fork does not run as is. Public copies: chesteryuan/mistral-small-24b-base-2501-nf4 (dataset), naotaka1128/ntl-gemma4-31b-text-nf4 (model) — double-quantised, not scored by him. Or make our own (35-45 min each on T4×2).
 - Same code skeleton as robust-764 → our guard, no-Kimi and confidence lock can be added as is.
+
+## Public notebooks 12/27 watch — real best 0.780 (four readers, equal weights)
+- "0795"/"0811" in posuto's titles are version tags, not scores: the notes say "verified775" (fork of siemina 0.775); 0811 = the 0795 copy with equal reader weights.
+- 0.780 (gatewood, bigheadjr; from nomechka/four-equal-votes-study via hanyaoquan): the 0.776 four-reader line (Phi-4, Qwen3-14B, Mistral-24B NF4, Gemma-4 31B NF4, groups of up to 6, romantamrazov's within-family assignment, native-q8 off, own run supervisor) with all four reader weights 0.209075 (sum 0.8363 kept) instead of 0.1362/0.1362/0.2987/0.2652. 0.775 → 0.780.
+- Public inputs only (Mistral and Gemma NF4 public copies). Same skeleton: USE_KIMI switch and the Kimi apply cell are there → no-Kimi and the confidence lock transplant directly.
