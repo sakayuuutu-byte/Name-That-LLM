@@ -1070,3 +1070,6 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 - "0795"/"0811" in posuto's titles are version tags, not scores: the notes say "verified775" (fork of siemina 0.775); 0811 = the 0795 copy with equal reader weights.
 - 0.780 (gatewood, bigheadjr; from nomechka/four-equal-votes-study via hanyaoquan): the 0.776 four-reader line (Phi-4, Qwen3-14B, Mistral-24B NF4, Gemma-4 31B NF4, groups of up to 6, romantamrazov's within-family assignment, native-q8 off, own run supervisor) with all four reader weights 0.209075 (sum 0.8363 kept) instead of 0.1362/0.1362/0.2987/0.2652. 0.775 → 0.780.
 - Public inputs only (Mistral and Gemma NF4 public copies). Same skeleton: USE_KIMI switch and the Kimi apply cell are there → no-Kimi and the confidence lock transplant directly.
+
+## Public notebooks 12/28 watch — still 0.780 at the top
+- Many 0.780 copies of the four-equal-readers line (lightningv08, areebbb, maratsaratov, goodpjw2008 "Equal Votes + Fast Kimi", souvikdbiswas guarded). "0811"/"0814" titles (bigheadjr, huanansu, posuto) are version tags of the same line, no new score claim. Nothing above 0.780.

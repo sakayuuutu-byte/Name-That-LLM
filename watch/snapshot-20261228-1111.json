@@ -1,0 +1,567 @@
+{
+ "time": "2026-12-28T11:11+00:00",
+ "top": [
+  {
+   "ref": "leoprovorov/he-who-must-not-be-named",
+   "title": "🐍 He-Who-Must-Not-Be-Named",
+   "votes": 126,
+   "last_run": "2026-12-27T14:32",
+   "title_score": null
+  },
+  {
+   "ref": "lightningv08/0-780-4-equal-bi-cluster-readers-qwen3-8-27b",
+   "title": "0.780 | 4 Equal Bi-Cluster Readers + Qwen3.8-27B",
+   "votes": 97,
+   "last_run": "2026-12-27T17:30",
+   "title_score": 0.78
+  },
+  {
+   "ref": "ozertuu/name-that-llm-phi-4-qwen-mistral-nf4",
+   "title": "Name That LLM | Phi-4, Qwen & Mistral NF4",
+   "votes": 90,
+   "last_run": "2026-12-27T09:02",
+   "title_score": null
+  },
+  {
+   "ref": "areebbb/0-780-six-replies-four-readers",
+   "title": "0.780 | Six Replies, Four Readers",
+   "votes": 82,
+   "last_run": "2026-12-27T20:26",
+   "title_score": 0.78
+  },
+  {
+   "ref": "mizeroluckygall/ntl-four-bi-cluster-readers-equal-votes",
+   "title": "NTL | Four Bi-Cluster Readers, Equal Votes",
+   "votes": 121,
+   "last_run": "2026-12-27T19:30",
+   "title_score": null
+  },
+  {
+   "ref": "dhananjayk2609/name-that-llm-style-fingerprints-llm-ensemble",
+   "title": "Name That LLM | Style Fingerprints + LLM Ensemble",
+   "votes": 143,
+   "last_run": "2026-12-27T22:17",
+   "title_score": null
+  },
+  {
+   "ref": "goodpjw2008/name-that-llm-equal-votes-fast-kimi-lb-0-780",
+   "title": "Name That LLM | Equal Votes + Fast Kimi | LB 0.780",
+   "votes": 85,
+   "last_run": "2026-12-28T04:11",
+   "title_score": 0.78
+  },
+  {
+   "ref": "maratsaratov/0-780-equal-bi-cluster-four-readers",
+   "title": "0.780 | Equal Bi-Cluster four readers",
+   "votes": 166,
+   "last_run": "2026-12-27T08:21",
+   "title_score": 0.78
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 97,
+   "last_run": "2026-12-27T09:06",
+   "title_score": null
+  },
+  {
+   "ref": "posuto/ntllm-0811-verified775-four-weq",
+   "title": "ntllm 0811 verified775 four weq",
+   "votes": 98,
+   "last_run": "2026-12-26T23:35",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0811-fork",
+   "title": "ntl 0811 fork",
+   "votes": 0,
+   "last_run": "2026-12-27T01:05",
+   "title_score": null
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-780-ntl-equal-readers-exact-lab",
+   "title": "How to Hit 0.780 NTL Equal Readers Exact Lab",
+   "votes": 84,
+   "last_run": "2026-12-27T01:44",
+   "title_score": 0.78
+  },
+  {
+   "ref": "bigheadjr/ntl-v56-0780-eqreaders",
+   "title": "NTL V56 0780 EqReaders",
+   "votes": 17,
+   "last_run": "2026-12-27T02:51",
+   "title_score": 0.78
+  },
+  {
+   "ref": "huanansu/ntl-po811-c9",
+   "title": "ntl po811 c9",
+   "votes": 1,
+   "last_run": "2026-12-27T04:48",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bb811-c9",
+   "title": "ntl bb811 c9",
+   "votes": 1,
+   "last_run": "2026-12-27T06:03",
+   "title_score": null
+  },
+  {
+   "ref": "actuallyhrishi/ntl-dec27-cross",
+   "title": "Ntl Dec27 Cross",
+   "votes": 5,
+   "last_run": "2026-12-27T06:36",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v58-0811-eqreaders",
+   "title": "NTL V58 0811 EqReaders",
+   "votes": 1,
+   "last_run": "2026-12-27T11:31",
+   "title_score": null
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e09-four-equal-readers",
+   "title": "NTL E09 Four Equal Readers",
+   "votes": 0,
+   "last_run": "2026-12-27T10:34",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-gatewood-eq-readers-verbatim",
+   "title": "ntl-780-gatewood-eq-readers-verbatim",
+   "votes": 0,
+   "last_run": "2026-12-27T10:46",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0780-bicl4-eq-guarded",
+   "title": "ntl 0780 bicl4 eq guarded",
+   "votes": 3,
+   "last_run": "2026-12-27T10:54",
+   "title_score": 0.78
+  },
+  {
+   "ref": "youdai0429/0-780-ntl-verified-public-lab",
+   "title": "0.780 NTL Verified Public Lab",
+   "votes": 2,
+   "last_run": "2026-12-27T11:00",
+   "title_score": 0.78
+  },
+  {
+   "ref": "csvyyds/ntl-e05-cross022-780",
+   "title": "NTL e05 cross022 780",
+   "votes": 0,
+   "last_run": "2026-12-27T18:06",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-four-weq-equal-780",
+   "title": "NTL four weq equal 780",
+   "votes": 2,
+   "last_run": "2026-12-27T18:06",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-gatewood-eq-r2",
+   "title": "ntl-780-gatewood-eq-r2",
+   "votes": 0,
+   "last_run": "2026-12-28T00:23",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v62-0814-glm060",
+   "title": "NTL V62 0814 GLM060",
+   "votes": 2,
+   "last_run": "2026-12-28T01:04",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bh814-c9",
+   "title": "ntl bh814 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T02:33",
+   "title_score": null
+  },
+  {
+   "ref": "yuchiung/0-780-equal-bi-cluster-four-readers-baseline-copy",
+   "title": "0.780 Equal Bi-Cluster four readers baseline copy",
+   "votes": 1,
+   "last_run": "2026-12-28T05:19",
+   "title_score": 0.78
+  },
+  {
+   "ref": "ghazarosbarseghyan91/0-734-every-model-leaves-a-fingerprint",
+   "title": "0.734 | Every Model Leaves a Fingerprint",
+   "votes": 4,
+   "last_run": "2026-12-28T09:59",
+   "title_score": 0.734
+  },
+  {
+   "ref": "kalidenaiarys/atlas-four-bi-cluster-readers-and-a-run-audit",
+   "title": "ATLAS | Four Bi-Cluster Readers and a Run Audit",
+   "votes": 72,
+   "last_run": "2026-12-27T13:22",
+   "title_score": null
+  },
+  {
+   "ref": "banany338/name-that-llm-0-744-small-experiments-explained",
+   "title": "Name That LLM 0.744: small experiments explained",
+   "votes": 84,
+   "last_run": "2026-12-28T10:19",
+   "title_score": 0.744
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e05-pooled-reader-weights",
+   "title": "NTL E05 Pooled Reader Weights",
+   "votes": 96,
+   "last_run": "2026-12-26T21:34",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-e05-pooled-readers-779",
+   "title": "NTL E05 pooled readers 779",
+   "votes": 0,
+   "last_run": "2026-12-27T05:16",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0779-bicl4-e05-guarded",
+   "title": "ntl 0779 bicl4 e05 guarded",
+   "votes": 0,
+   "last_run": "2026-12-27T10:54",
+   "title_score": 0.779
+  },
+  {
+   "ref": "akibshaikh07/ntl-0-764-the-evidence-between-siblings",
+   "title": "NTL | 0.764 | The Evidence Between Siblings",
+   "votes": 15,
+   "last_run": "2026-12-27T22:39",
+   "title_score": 0.764
+  },
+  {
+   "ref": "posuto/ntllm-0795-verified775-four-wcal",
+   "title": "ntllm 0795 verified775 four wcal",
+   "votes": 125,
+   "last_run": "2026-12-26T23:34",
+   "title_score": 0.795
+  },
+  {
+   "ref": "kagglebbgg/ntl-0795-forkb",
+   "title": "ntl 0795 forkb",
+   "votes": 27,
+   "last_run": "2026-12-26T14:25",
+   "title_score": 0.795
+  },
+  {
+   "ref": "youdai0429/0-778-ntl-verified-public-lab",
+   "title": "0.778 NTL Verified Public Lab",
+   "votes": 1,
+   "last_run": "2026-12-26T21:42",
+   "title_score": 0.778
+  },
+  {
+   "ref": "posuto/ntllm-0814-verified775-four-wcal-glm060",
+   "title": "ntllm 0814 verified775 four wcal glm060",
+   "votes": 0,
+   "last_run": "2026-12-27T01:20",
+   "title_score": null
+  },
+  {
+   "ref": "kagglebbgg/ntl-0814-forkb",
+   "title": "ntl 0814 forkb",
+   "votes": 1,
+   "last_run": "2026-12-27T08:55",
+   "title_score": null
+  },
+  {
+   "ref": "vivekkopthsd/ntl-1227-ps0814-000",
+   "title": "ntl-1227-ps0814-000",
+   "votes": 0,
+   "last_run": "2026-12-27T20:22",
+   "title_score": null
+  }
+ ],
+ "newest": [
+  {
+   "ref": "bigbag1983/ntl-0811-dp50",
+   "title": "ntl 0811 dp50",
+   "votes": 0,
+   "last_run": "2026-12-28T09:59",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0786-bicl4-gf-tw80-mix50",
+   "title": "ntl 0786 bicl4 gf tw80 mix50",
+   "votes": 0,
+   "last_run": "2026-12-28T09:55",
+   "title_score": 0.786
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0790-bicl5-gf-tw65-prob",
+   "title": "ntl 0790 bicl5 gf tw65 prob",
+   "votes": 0,
+   "last_run": "2026-12-28T09:54",
+   "title_score": 0.79
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e14-targeted-sibling-review",
+   "title": "NTL E14 Targeted Sibling Review",
+   "votes": 0,
+   "last_run": "2026-12-28T09:47",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v67-0811-share060",
+   "title": "NTL V67 0811 Share060",
+   "votes": 0,
+   "last_run": "2026-12-28T08:34",
+   "title_score": null
+  },
+  {
+   "ref": "adiltajdar/name-that-llm-prompt-isolated-ensemble",
+   "title": "Name That LLM Prompt Isolated Ensemble",
+   "votes": 0,
+   "last_run": "2026-12-28T06:02",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v65-0811-share090",
+   "title": "NTL V65 0811 SHARE090",
+   "votes": 0,
+   "last_run": "2026-12-28T06:15",
+   "title_score": null
+  },
+  {
+   "ref": "petrich0or/ntl-v51-sparse-safe-post-dp",
+   "title": "NTL V51 Sparse Safe Post DP",
+   "votes": 0,
+   "last_run": "2026-12-28T06:39",
+   "title_score": null
+  },
+  {
+   "ref": "petrich0or/ntl-v50-post-blend-dp-and-pre-masked-siblings",
+   "title": "NTL V50 Post-Blend DP and Pre-Masked Siblings",
+   "votes": 0,
+   "last_run": "2026-12-28T05:33",
+   "title_score": null
+  },
+  {
+   "ref": "yuchiung/0-780-bi-cluster-four-readers-tfidf-blend",
+   "title": "0.780 Bi-Cluster four readers tfidf blend",
+   "votes": 0,
+   "last_run": "2026-12-28T06:29",
+   "title_score": 0.78
+  },
+  {
+   "ref": "yuchiung/0-780-equal-bi-cluster-four-readers-baseline-copy",
+   "title": "0.780 Equal Bi-Cluster four readers baseline copy",
+   "votes": 1,
+   "last_run": "2026-12-28T05:19",
+   "title_score": 0.78
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0776-weq-v1",
+   "title": "NTL 0776 weq v1",
+   "votes": 0,
+   "last_run": "2026-12-28T05:10",
+   "title_score": 0.776
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0776-glm60-v1",
+   "title": "NTL 0776 glm60 v1",
+   "votes": 0,
+   "last_run": "2026-12-28T05:09",
+   "title_score": 0.776
+  },
+  {
+   "ref": "jessiemccree/ntl724a-prefitv23",
+   "title": "ntl724a-prefitv23",
+   "votes": 0,
+   "last_run": "2026-12-28T04:59",
+   "title_score": null
+  },
+  {
+   "ref": "zangty/ntl724a-prefitv23",
+   "title": "ntl724a-prefitv23",
+   "votes": 0,
+   "last_run": "2026-12-28T04:58",
+   "title_score": null
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0776-bs80-v1",
+   "title": "NTL 0776 bs80 v1",
+   "votes": 0,
+   "last_run": "2026-12-28T03:47",
+   "title_score": 0.776
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0776-bs75-v1",
+   "title": "NTL 0776 bs75 v1",
+   "votes": 0,
+   "last_run": "2026-12-28T03:47",
+   "title_score": 0.776
+  },
+  {
+   "ref": "zgyyyl/ntl-v23-dp-hermes",
+   "title": "ntl v23 dp hermes",
+   "votes": 0,
+   "last_run": "2026-12-28T03:44",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-bh814-hermes",
+   "title": "ntl bh814 hermes",
+   "votes": 0,
+   "last_run": "2026-12-28T03:36",
+   "title_score": null
+  },
+  {
+   "ref": "zgyyyl/ntl-dp50-hermes",
+   "title": "ntl dp50 hermes",
+   "votes": 0,
+   "last_run": "2026-12-28T03:36",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sh075-c9",
+   "title": "ntl sh075 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T03:30",
+   "title_score": null
+  },
+  {
+   "ref": "jessiemccree/ntl724a-selcls-a50",
+   "title": "ntl724a-selcls-a50",
+   "votes": 0,
+   "last_run": "2026-12-28T03:29",
+   "title_score": null
+  },
+  {
+   "ref": "zangty/ntl724a-selcls-a50",
+   "title": "ntl724a-selcls-a50",
+   "votes": 0,
+   "last_run": "2026-12-28T03:28",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0814-dp50",
+   "title": "ntl 0814 dp50",
+   "votes": 0,
+   "last_run": "2026-12-28T03:13",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sm795-c9",
+   "title": "ntl sm795 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T02:53",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bh811-c9",
+   "title": "ntl bh811 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T02:50",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bh814-c9",
+   "title": "ntl bh814 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T02:33",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bb814-c9",
+   "title": "ntl bb814 c9",
+   "votes": 0,
+   "last_run": "2026-12-28T02:29",
+   "title_score": null
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e13-robust-margin-fusion",
+   "title": "NTL E13 Robust Margin Fusion",
+   "votes": 0,
+   "last_run": "2026-12-28T02:28",
+   "title_score": null
+  },
+  {
+   "ref": "guoxiangwangs/ntl-e12-stronger-equal-readers",
+   "title": "NTL E12 Stronger Equal Readers",
+   "votes": 0,
+   "last_run": "2026-12-28T02:27",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v64-0811-share085",
+   "title": "NTL V64 0811 Share085",
+   "votes": 0,
+   "last_run": "2026-12-28T01:22",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v63-0811-share075",
+   "title": "NTL V63 0811 Share075",
+   "votes": 0,
+   "last_run": "2026-12-28T01:05",
+   "title_score": null
+  },
+  {
+   "ref": "bigheadjr/ntl-v62-0814-glm060",
+   "title": "NTL V62 0814 GLM060",
+   "votes": 2,
+   "last_run": "2026-12-28T01:04",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-twin25",
+   "title": "ntl-780-twin25",
+   "votes": 0,
+   "last_run": "2026-12-28T00:54",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-share78",
+   "title": "ntl-780-share78",
+   "votes": 0,
+   "last_run": "2026-12-28T00:54",
+   "title_score": null
+  },
+  {
+   "ref": "bennylbs/e018-stylometry-likelihood-fusion-standalone",
+   "title": "E018 stylometry+likelihood fusion standalone",
+   "votes": 0,
+   "last_run": "2026-12-28T00:24",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-eq-wshift22",
+   "title": "ntl-780-eq-wshift22",
+   "votes": 0,
+   "last_run": "2026-12-28T00:23",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-780-gatewood-eq-r2",
+   "title": "ntl-780-gatewood-eq-r2",
+   "votes": 0,
+   "last_run": "2026-12-28T00:23",
+   "title_score": null
+  },
+  {
+   "ref": "mizuno0522/ntl-own-two-stage-lora-inference",
+   "title": "NTL Own Two-Stage LoRA Inference",
+   "votes": 0,
+   "last_run": "2026-12-28T00:27",
+   "title_score": null
+  },
+  {
+   "ref": "bennylbs/e016l-likelihood-ratios-standalone",
+   "title": "E016L likelihood ratios standalone",
+   "votes": 0,
+   "last_run": "2026-12-28T00:24",
+   "title_score": null
+  }
+ ]
+}
