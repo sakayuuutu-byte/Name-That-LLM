@@ -8,13 +8,19 @@ sampled 1-4 answers per prompt like the hidden test. Two additions to the pipeli
   * a last cell scores the base blend and the final submission against the labels (fresh_eval.json).
 The five multi-depth readers stay removed (as in 0.764) to keep the run near 3-4 GPU hours.
 
-    python notebooks/make_fresh_diag.py
+    python notebooks/make_fresh_diag.py                                   # 0.764 (fresh-diag-764.ipynb)
+    python notebooks/make_fresh_diag.py copy-gatewood-780.ipynb fresh-diag-780.ipynb 0.780
+
+The 0.780 build also snapshots submission.parquet after every cell that changes it (stages/NN.parquet), so each
+later stage can be scored on its own.
 """
 import json
+import sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-nb = json.loads((here / "copy-omer-764.ipynb").read_text())
+SRC, DST, TAG = (sys.argv[1:4] if len(sys.argv) > 3 else ("copy-omer-764.ipynb", "fresh-diag-764.ipynb", "0.764"))
+nb = json.loads((here / SRC).read_text())
 src = lambda c: "".join(c["source"])
 
 BUILD = r'''# fresh-diag: build a labelled test set from passages generated after the public checkpoints
@@ -111,11 +117,32 @@ patch("P = bicl_family(bicl_mix(blend(LP)))\n", DUMP)
 patch('    base_predictions = validate_submission(OUT)\n',
       '    base_predictions = validate_submission(OUT)\n    import shutil; shutil.copy(FINAL_LOGITS, "/kaggle/working/final-logits-base.npz")  # fresh-diag\n')
 
+STAGES = r'''# fresh-diag: keep a copy of submission.parquet after every cell that changes it
+import hashlib as _hl, shutil as _sh
+from pathlib import Path as _P
+_STG = _P("/kaggle/working/stages"); _STG.mkdir(exist_ok=True)
+_stg_last = [None, 0]
+def _stg_hook(result=None):
+    _stg_last[1] += 1
+    try:
+        _o = _P("/kaggle/working/submission.parquet")
+        if _o.is_file():
+            _h = _hl.sha1(_o.read_bytes()).hexdigest()
+            if _h != _stg_last[0]:
+                _stg_last[0] = _h
+                _sh.copy(_o, _STG / f"{_stg_last[1]:03d}.parquet")
+                print(f"[stages] snapshot after cell {_stg_last[1]}", flush=True)
+    except Exception as _e:
+        print("[stages] failed", repr(_e)[:120], flush=True)
+get_ipython().events.register("post_run_cell", _stg_hook)
+'''
+if TAG != "0.764":
+    nb["cells"].insert(next(i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"), {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": STAGES})
 first_code = next(i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code")
 nb["cells"].insert(first_code, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": BUILD})
 nb["cells"].append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": EVAL})
-nb["cells"][0]["source"] = ("# NTL DIAG fresh hold-out (diagnostic only, do not select)\n\nRuns our unchanged copy of the public 0.764 notebook "
+nb["cells"][0]["source"] = ("# NTL DIAG fresh hold-out (diagnostic only, do not select)\n\nRuns our unchanged copy of the public " + TAG + " notebook "
     "on fresh labelled passages (kirderf/ntl-proxy-gens, coltondowning/ntl-passages-non-claude-classes) instead of the "
     "competition test, and dumps the base members for offline checks. It writes no valid competition submission.\n\n" + src(nb["cells"][0]))
-(here / "fresh-diag-764.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1))
-print("wrote fresh-diag-764.ipynb")
+(here / DST).write_text(json.dumps(nb, ensure_ascii=False, indent=1))
+print("wrote", DST)
