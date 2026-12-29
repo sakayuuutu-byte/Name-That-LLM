@@ -1,0 +1,22 @@
+base argmax 0.6707  stage019 0.6707  final 0.6795
+
+stage | changed | right before -> after | BA all (kir / col) | undo only this stage in final [90%]
+GLM                     116 |  35 ->  32 | 0.7069 (0.7839 / 0.6241) | keep-stage gain +0.0427 [+0.0269, +0.0584]
+sibling+typography       76 |  31 ->  10 | 0.6901 (0.7643 / 0.6169) | keep-stage gain -0.0181 [-0.0299, -0.0074]
+Kimi                      8 |   4 ->   2 | 0.6854 (0.7650 / 0.6036) | keep-stage gain -0.0046 [-0.0125, +0.0005]
+GPT class-tag            42 |  18 ->  15 | 0.6837 (0.7643 / 0.5927) | keep-stage gain -0.0017 [-0.0057, +0.0022]
+ATLAS                    25 |  13 ->   8 | 0.6776 (0.7599 / 0.5949) | keep-stage gain -0.0061 [-0.0143, +0.0002]
+within-family assign      3 |   1 ->   1 | 0.6795 (0.7591 / 0.5982) | keep-stage gain +0.0019 [-0.0010, +0.0067]
+
+no-Kimi: 0.6841 vs final 0.6795
+
+lock: keep base answer where base conf >= t (on final / on no-Kimi); kir / col / all
+  t 0.5: final+lock 0.7874/0.5691/0.6683   nokimi+lock 0.7872/0.5787/0.6729
+  t 0.6: final+lock 0.7837/0.5807/0.6819   nokimi+lock 0.7835/0.5903/0.6865
+  t 0.7: final+lock 0.7825/0.6009/0.6962   nokimi+lock 0.7824/0.6105/0.7008
+  t 0.8: final+lock 0.7773/0.5954/0.6885   nokimi+lock 0.7771/0.6049/0.6931
+  t 0.9: final+lock 0.7726/0.5982/0.6876   nokimi+lock 0.7725/0.6077/0.6922
+  t 0.95: final+lock 0.7702/0.5982/0.6861   nokimi+lock 0.7700/0.6077/0.6907
+
+nokimi+lock0.7 vs final: +0.0213 [90% +0.0076, +0.0355]
+final overturned 54 base answers with conf >= 0.7; right before 31 right after 2

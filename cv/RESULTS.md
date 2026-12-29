@@ -1078,3 +1078,20 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 - harshitakumari256 0.783 "Equal Class Balance": the 0.780 notebook with `--sinkhorn 0.30 → 0.75` and `--sinkhorn_target_mix 0.35 → 1.0` (target = uniform shares). Same notebook unchanged scored 0.780 twice; + newer v23 readers 0.779. kozykappa 0.783 = same balance + Gemini punctuation features (unscored adaptation) + a supervisor with per-reader timeouts.
 - Our evidence on stronger balancing: exp2 hard/full Sinkhorn is a proven risk; areebbb's full Sinkhorn 0.754 → 0.746 on LB (12/2x); fresh diag exp36-C: more Sinkhorn direction +0.003..+0.007 on kirderf, ~0 / negative on coltondowning (not significant). +0.003 on public (~5 of 1,600 rows) is within LB noise. It only helps if the hidden test is close to balanced; the train set is (≈150 per class), the test mix is unknown. Status: unverified, not a switch on its own.
 - 0.780 fresh diag (sakayuya/ntl-diag-fresh-780-do-not-select) running at 11:10 UTC 12/29.
+
+## exp37 — 0.780 line on the fresh hold-out, stage by stage (cv/exp37_fresh780_stages.py, output cv/exp37_output.txt)
+Run sakayuya/ntl-diag-fresh-780-do-not-select, ~3-5 h. Base 0.6707 (kir 0.794 / col 0.576), final 0.6795 (0.759 / 0.598). Same 1,753 rows as the 0.764 diag.
+| stage | rows changed | right before → after | keep-stage gain (undo only it) [90%] |
+|---|---:|---:|---|
+| GLM likelihood | 116 | 35 → 32 | **+0.043 [+0.027, +0.058]** |
+| sibling residual + typography | 76 | 31 → 10 | **−0.018 [−0.030, −0.007]** |
+| Kimi apply | 8 | 4 → 2 | −0.005 [−0.013, +0.001] |
+| GPT class-tag | 42 | 18 → 15 | −0.002 [−0.006, +0.002] |
+| ATLAS | 25 | 13 → 8 | −0.006 [−0.014, +0.000] |
+| within-family assignment | 3 | 1 → 1 | +0.002 [−0.001, +0.007] |
+Flash gate changed 0 rows.
+
+**Correction to the 0.764 reading (no-Kimi, lock).** The loss sits in the typography filter ("Typography changes = 58"): 38 Gemini answers moved to kimi-k3 (18 of them right before). The 0.764 analysis reverted every move *into* kimi-k3, so it credited these typography moves to the Kimi stage. The Kimi apply cell alone changes only 8 rows here.
+**The typography loss is most likely an artifact of the fresh data.** Rate of passages with a curly apostrophe, train vs fresh: gemini-3.1-pro 0.06 vs 0.20, gemini-3.8-flash 0.25 vs 0.42, gemini-3.6-flash 0.19 vs 0.34, kimi-k3 0.32 vs 0.05. Fresh Gemini text looks like host Kimi in typography. The fresh generations do not keep the host's typography, so a typography stage cannot be judged on them.
+**Lock:** +0.021 over final with no-Kimi at t 0.7. Without the typography rows it is −0.003 (13 rows: 8 right before, 2 right after, but the 2 are small GLM-flash class rows). Its gain came from undoing typography moves. **No evidence for the lock on the hidden test.**
+**What holds:** the GLM stage is a large, clear win. Kimi apply, GPT class-tag and ATLAS are each within ±0.006 and none is clearly below zero. Decision: do not add the lock. no-Kimi is at best neutral (8 rows). The no-Kimi LB test on 0.764 still tells us whether the Kimi apply matters on the real test.
