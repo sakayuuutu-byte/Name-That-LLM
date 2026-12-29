@@ -1073,3 +1073,8 @@ The later stages lose 0.042 on kirderf and gain 0.043 on coltondowning. Caveat: 
 
 ## Public notebooks 12/28 watch — still 0.780 at the top
 - Many 0.780 copies of the four-equal-readers line (lightningv08, areebbb, maratsaratov, goodpjw2008 "Equal Votes + Fast Kimi", souvikdbiswas guarded). "0811"/"0814" titles (bigheadjr, huanansu, posuto) are version tags of the same line, no new score claim. Nothing above 0.780.
+
+## Public notebooks 12/29 watch — 0.783 = stronger Sinkhorn
+- harshitakumari256 0.783 "Equal Class Balance": the 0.780 notebook with `--sinkhorn 0.30 → 0.75` and `--sinkhorn_target_mix 0.35 → 1.0` (target = uniform shares). Same notebook unchanged scored 0.780 twice; + newer v23 readers 0.779. kozykappa 0.783 = same balance + Gemini punctuation features (unscored adaptation) + a supervisor with per-reader timeouts.
+- Our evidence on stronger balancing: exp2 hard/full Sinkhorn is a proven risk; areebbb's full Sinkhorn 0.754 → 0.746 on LB (12/2x); fresh diag exp36-C: more Sinkhorn direction +0.003..+0.007 on kirderf, ~0 / negative on coltondowning (not significant). +0.003 on public (~5 of 1,600 rows) is within LB noise. It only helps if the hidden test is close to balanced; the train set is (≈150 per class), the test mix is unknown. Status: unverified, not a switch on its own.
+- 0.780 fresh diag (sakayuya/ntl-diag-fresh-780-do-not-select) running at 11:10 UTC 12/29.
