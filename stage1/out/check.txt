@@ -1,10 +1,12 @@
 == bank G ==
 gemini-3.6-flash         n   60  AUC 0.871  rare chars 0.28 (host 0.04)  | em_dash 0.10 vs 0.00, ends_period 0.72 vs 0.99, asterisk 0.08 vs 0.00, hyphen_word 0.96 vs 0.13, digit 1.02 vs 0.13
+glm-5.3-flash            n   55  AUC 0.918  rare chars 0.45 (host 0.15)  | paren 0.17 vs 0.00, word_len 5.82 vs 5.32, digit 2.41 vs 0.67, ends_period 0.96 vs 1.00, em_dash 0.64 vs 1.37
 gpt-5.6-luna             n   60  AUC 0.925  rare chars 0.23 (host 0.13)  | sent_len 18.76 vs 23.90, colon 0.29 vs 0.87, word_len 5.86 vs 5.48, hyphen_word 1.01 vs 0.50, not_x_but 0.05 vs 0.31
 == bank N ==
 gemini-3.6-flash         n   60  AUC 0.851  rare chars 0.20 (host 0.04)  | newline 2.60 vs 0.00, digit 11.02 vs 0.13, em_dash 0.24 vs 0.00, paren 0.56 vs 0.01, colon 1.94 vs 0.17
+glm-5.3-flash            n   54  AUC 0.584  rare chars 0.17 (host 0.15)  | paren 0.02 vs 0.00, we_our 0.29 vs 0.95, semicolon 0.31 vs 0.53, oxford_comma 0.82 vs 1.13, contraction 0.79 vs 1.05
 gpt-5.6-luna             n   60  AUC 0.726  rare chars 0.18 (host 0.13)  | asterisk 0.14 vs 0.01, sent_len 21.12 vs 23.90, hyphen_word 0.82 vs 0.50, oxford_comma 1.50 vs 2.01, curly_dq 0.02 vs 0.23
 == bank R ==
 gemini-3.6-flash         n   60  AUC 0.814  rare chars 0.28 (host 0.04)  | newline 5.84 vs 0.00, digit 22.54 vs 0.13, paren 1.75 vs 0.01, colon 4.79 vs 0.17, em_dash 0.39 vs 0.00
-glm-5.3-flash: only 38 passages, need >= 40
+glm-5.3-flash            n   55  AUC 0.596  rare chars 0.22 (host 0.15)  | paren 0.03 vs 0.00, straight_dq 0.57 vs 0.21, em_dash 1.84 vs 1.37, i_me 0.53 vs 0.16, asterisk 0.02 vs 0.00
 gpt-5.6-luna             n   60  AUC 0.647  rare chars 0.17 (host 0.13)  | sent_len 19.35 vs 23.90, asterisk 0.06 vs 0.01, curly_apos 1.02 vs 0.71, colon 0.67 vs 0.87, contraction 0.95 vs 0.70
