@@ -1,0 +1,12 @@
+== f_rep.csv
+claude-fable-5     auc_all   A 0.7592  B 0.7879  gap +0.0287 (sd over 15 splits 0.0219, splits B>A 14/15)  extra/fold ~704
+claude-fable-5     auc_conf  A 0.5667  B 0.5720  gap +0.0054 (sd over 15 splits 0.0326, splits B>A 9/15)  extra/fold ~704
+== f_new1k.csv
+claude-fable-5     auc_all   A 0.7592  B 0.7421  gap -0.0172 (sd over 15 splits 0.0248, splits B>A 4/15)  extra/fold ~1000
+claude-fable-5     auc_conf  A 0.5667  B 0.5572  gap -0.0094 (sd over 15 splits 0.0342, splits B>A 6/15)  extra/fold ~1000
+== f_newall.csv
+claude-fable-5     auc_all   A 0.7592  B 0.7431  gap -0.0161 (sd over 15 splits 0.0324, splits B>A 5/15)  extra/fold ~4689
+claude-fable-5     auc_conf  A 0.5667  B 0.5543  gap -0.0124 (sd over 15 splits 0.0432, splits B>A 7/15)  extra/fold ~4689
+== f_rep.csv /tmp/claude-0/s/482304567542/scratchpad/f_newall.csv
+claude-fable-5     auc_all   A 0.7592  B 0.7661  gap +0.0068 (sd over 15 splits 0.0322, splits B>A 8/15)  extra/fold ~5393
+claude-fable-5     auc_conf  A 0.5667  B 0.5609  gap -0.0058 (sd over 15 splits 0.0442, splits B>A 9/15)  extra/fold ~5393

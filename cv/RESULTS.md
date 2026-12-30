@@ -1174,3 +1174,18 @@ markbarney + ours            ~359    +0.0116 ( 9/15)       +0.0104 (11/15)
 ```
 - Kimi: a slow rise with dose, but every gap sits within ~1 sd of zero. Not beyond noise; more Kimi data is not a
   good use of money. (Qwen: see its own run.)
+
+## exp39 Fable (12/30): kaanefekeles/ntl-claude-api-generations (CC0, Anthropic batch API) as extra Fable data
+--allow-new adds extra passages on non-train prompts to every B fold (they never share a prompt with the held-out fold).
+```
+extra                                   n/fold   AUC all gap (B>A)    AUC vs confusers (glm-5.3, glm-flash, opus-5, sonnet-5, opus-4-8)
+train-prompt replays (880)               ~704    +0.0287 (14/15)      +0.0054 ( 9/15)   A 0.567
+new prompts, 1,000 sampled              ~1000    -0.0172 ( 4/15)      -0.0094 ( 6/15)
+new prompts, all 4,689                  ~4689    -0.0161 ( 5/15)      -0.0124 ( 7/15)
+replays + all new                       ~5393    +0.0068 ( 8/15)      -0.0058 ( 9/15)
+```
+- Passages on the host's own prompts help; passages on new prompts hurt, at a similar count. The prompt bank matters more
+  than the style judge suggests (exp33c rated this source's new-prompt Fable passages MORE host-like, 0.543 vs 0.624).
+  So the hostlike AUC is not a sufficient proxy for usefulness as training data.
+- Fable vs its confusers stays ~0.57 with any extra data: surface features cannot split Fable from GLM/other Claude.
+  That pair is the GLM likelihood stage's job (exp38).

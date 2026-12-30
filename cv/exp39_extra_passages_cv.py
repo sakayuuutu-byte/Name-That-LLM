@@ -16,11 +16,13 @@ warnings.filterwarnings("ignore")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 tr = pd.read_csv(os.path.join(HERE, "..", "train.csv"))
-ex = pd.concat([pd.read_csv(f) for f in sys.argv[1:]], ignore_index=True)
+ALLOW_NEW = "--allow-new" in sys.argv   # also use extra passages on prompts that are not train prompts (always in B)
+ex = pd.concat([pd.read_csv(f) for f in sys.argv[1:] if not f.startswith("--")], ignore_index=True)
 ex = ex[ex.text.astype(str).str.split().str.len() >= 20]
 ex["prompt_id"] = ex.prompt_id.astype(str).str.lstrip("R")
 CONF = {"kimi-k3": ["gemini-3.8-flash", "glm-5.3", "qwen3.8-max", "gemini-3.6-flash"],
         "qwen3.8-max": ["kimi-k3", "glm-5.3", "gpt-5.5", "claude-sonnet-5"],
+        "claude-fable-5": ["glm-5.3", "glm-5.3-flash", "claude-opus-5", "claude-sonnet-5", "claude-opus-4-8"],
         "gemini-3.8-flash": ["gemini-3.7-flash", "gemini-3.6-flash"],
         "gemini-3.7-flash": ["gemini-3.8-flash", "gemini-3.6-flash"]}
 prompts = tr.prompt_id.unique()
@@ -40,7 +42,7 @@ for L in sorted(set(ex.model) & set(CONF)):
         rng = np.random.RandomState(seed); perm = rng.permutation(prompts); folds = np.array_split(perm, 5)
         for k, held in enumerate(folds):
             te = tr[tr.prompt_id.isin(held)]; tn = tr[~tr.prompt_id.isin(held)]
-            ee = e[~e.prompt_id.isin(held) & e.prompt_id.isin(tn.prompt_id)]
+            ee = e[~e.prompt_id.isin(held) & (e.prompt_id.isin(tn.prompt_id) | (ALLOW_NEW & ~e.prompt_id.isin(prompts)))]
             y = (te.model == L).values; cm = te.model.isin([L] + CONF[L]).values
             for arm, txt, lab in [("A", tn.text, tn.model == L),
                                   ("B", pd.concat([tn.text, ee.text]), np.r_[(tn.model == L).values, np.ones(len(ee), bool)])]:
