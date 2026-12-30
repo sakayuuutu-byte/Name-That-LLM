@@ -1,0 +1,24 @@
+{
+ "ba_pool_heldout": 0.6164,
+ "ba_train_gemini": 0.6233,
+ "auc_pool_heldout": 0.6702,
+ "auc_train_host": 0.6733,
+ "args": {
+  "model": "Qwen/Qwen3-8B-Base",
+  "pool": "pair3738.parquet",
+  "train_csv": "/root/.cache/kagglehub/competitions/name-that-llm/train.csv",
+  "out": "/content/drive/MyDrive/ntl/gemini_pair",
+  "keep": 36,
+  "max_len": 384,
+  "suffix": "\nQuestion: Which AI language model wrote this passage?\nAnswer:",
+  "bs": 8,
+  "accum": 2,
+  "lr": 0.0001,
+  "epochs": 2.0,
+  "seed": 0,
+  "cpu": false,
+  "limit": 0,
+  "labels": "gemini-3.7-flash,gemini-3.8-flash"
+ },
+ "minutes_this_run": 142.5
+}

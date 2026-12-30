@@ -1,0 +1,55 @@
+[   0.0 min] pool rows: train 7358, held-out check 816; train.csv rows to predict 2699; device cuda:0
+[   0.3 min] loading Qwen/Qwen3-8B-Base (first 36 layers, 4-bit)
+[  12.2 min] loaded; trainable 43.8 M; pooled layers [9, 14, 20, 25, 31, 36]
+[  14.5 min] step 20/920 loss 0.7261 eta 107 min
+[  17.1 min] step 40/920 loss 0.7508 eta 110 min
+[  19.8 min] step 60/920 loss 0.7809 eta 109 min
+[  22.2 min] step 80/920 loss 0.7856 eta 105 min
+[  24.7 min] step 100/920 loss 0.8016 eta 103 min
+[  27.2 min] step 120/920 loss 0.7913 eta 100 min
+[  29.8 min] step 140/920 loss 0.7772 eta 98 min
+[  32.6 min] step 160/920 loss 0.8604 eta 97 min
+[  35.3 min] step 180/920 loss 0.8602 eta 95 min
+[  37.9 min] step 200/920 loss 0.7634 eta 93 min
+[  40.6 min] step 220/920 loss 0.7370 eta 90 min
+[  43.1 min] step 240/920 loss 0.7209 eta 88 min
+[  45.9 min] step 260/920 loss 0.7119 eta 86 min
+[  48.6 min] step 280/920 loss 0.7144 eta 83 min
+[  51.1 min] step 300/920 loss 0.7293 eta 80 min
+[  53.7 min] step 320/920 loss 0.7513 eta 78 min
+[  56.2 min] step 340/920 loss 0.7472 eta 75 min
+[  59.0 min] step 360/920 loss 0.7353 eta 73 min
+[  62.0 min] step 380/920 loss 0.7201 eta 71 min
+[  64.4 min] step 400/920 loss 0.7358 eta 68 min
+[  67.2 min] step 420/920 loss 0.7328 eta 66 min
+[  69.8 min] step 440/920 loss 0.7406 eta 63 min
+[  72.4 min] step 460/920 loss 0.7519 eta 60 min
+[  75.4 min] step 480/920 loss 0.7070 eta 58 min
+[  77.9 min] step 500/920 loss 0.7051 eta 55 min
+[  80.5 min] step 520/920 loss 0.7229 eta 53 min
+[  83.0 min] step 540/920 loss 0.7050 eta 50 min
+[  85.6 min] step 560/920 loss 0.7034 eta 47 min
+[  88.0 min] step 580/920 loss 0.7032 eta 44 min
+[  90.5 min] step 600/920 loss 0.6922 eta 42 min
+[  93.1 min] step 620/920 loss 0.6935 eta 39 min
+[  95.9 min] step 640/920 loss 0.6854 eta 37 min
+[  98.5 min] step 660/920 loss 0.6753 eta 34 min
+[ 101.2 min] step 680/920 loss 0.6681 eta 31 min
+[ 103.9 min] step 700/920 loss 0.6556 eta 29 min
+[ 106.6 min] step 720/920 loss 0.6546 eta 26 min
+[ 109.3 min] step 740/920 loss 0.6542 eta 24 min
+[ 111.8 min] step 760/920 loss 0.6498 eta 21 min
+[ 114.2 min] step 780/920 loss 0.6622 eta 18 min
+[ 116.8 min] step 800/920 loss 0.6789 eta 16 min
+[ 119.3 min] step 820/920 loss 0.6702 eta 13 min
+[ 122.2 min] step 840/920 loss 0.6587 eta 10 min
+[ 124.7 min] step 860/920 loss 0.6709 eta 8 min
+[ 127.6 min] step 880/920 loss 0.6671 eta 5 min
+[ 130.4 min] step 900/920 loss 0.6577 eta 3 min
+[ 132.7 min] step 920/920 loss 0.6640 eta 0 min
+[ 132.8 min] training finished in 120.6 min; saved /content/drive/MyDrive/ntl/gemini_pair/gemini_reader.safetensors
+[ 134.9 min] held-out pool check (2 classes, chance 0.50): BA 0.6164 on 816 rows
+[ 142.5 min] train.csv Gemini rows (never trained on): BA 0.6233 on 300 rows (7.5 min for all 2699 rows)
+[ 142.5 min] pair AUC: {'auc_pool_heldout': 0.6702, 'auc_train_host': 0.6733} (the 0.780-line stack has 0.713 on the host's 3.7 vs 3.8 rows; beat it to continue)
+[ 142.5 min] ALL DONE: {"ba_pool_heldout": 0.6164, "ba_train_gemini": 0.6233, "auc_pool_heldout": 0.6702, "auc_train_host": 0.6733, "minutes_this_run": 142.5}
+[ 142.5 min] send these files: /content/drive/MyDrive/ntl/gemini_pair/gemini_train_lp.npz, /content/drive/MyDrive/ntl/gemini_pair/report.json, /content/drive/MyDrive/ntl/gemini_pair/log.txt
