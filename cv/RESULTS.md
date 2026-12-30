@@ -1105,3 +1105,13 @@ Flash gate changed 0 rows.
   - longkang2132 (CC0 Colab Bi-Cluster runners, exp089 on a 1,800-row 18-class vault): readers 2→3→4→5 give 0.641→0.648→0.650/0.656→0.658; public Phi-4 specialists (claude_glm, gpt, gemflash) add 0.000 BA.
   - Compute is not the bottleneck; more readers give diminishing gains. The open question is host-like labelled data for training.
 - GLM lever: notebook sakayuya/ntl-diag-glm-fresh-do-not-select (V1 at full coverage on fresh, raw member scores); offline tuner cv/exp38_glm_lever.py.
+
+## 12/30 data survey: is there host-like labelled data the public readers did not use?
+- Public Bi-Cluster checkpoints (stupidxie/ntl-v24-assets) date from 12/04. The Open Pool (crtproduction, 482k passages, 87 sources) and dhruvtibarewal's 37k pool are older or overlap; assume they are already used.
+- jamesweatherhead/name-that-llm-18-model-verified-corpus (12/21, 12,209 rows, OpenRouter, CC BY-NC-SA 4.0) is new, but not host-like by our stage-0 judge (style AUC host vs source; 0.5 = same, best public sources 0.54-0.75):
+  - hard-twin panels (500 prompts x 6 siblings): AUC 0.85-0.96;
+  - validation vault (150 prompts x 18): 0.78-0.98;
+  - repair rows: 0.89-0.99.
+  - Not worth training on; the NC licence is a second problem.
+- So no untapped host-like data exists. The lever that only we can pull is our own generation with the host's prompt style (exp34: reconstructed host prompts bring style AUC to 0.59-0.69, from 0.72-0.78 for the pool). stage1/pilot.py is ready; `models` resolves all 8 targets (no spend). Prices per M output tokens: luna $1.2, terra $12, sol $30, Gemini 3.6/3.8 Flash $3.75, GLM $0.25-1.55, Kimi $15.9.
+- Open rule question before training on our own generations: whether external data must be published (competition rules on external data).
