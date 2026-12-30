@@ -1,0 +1,74 @@
+rows 1753, member scores for 1753 (100.0%)
+cover 0.25: true GLM rows inside the read part 46/46
+cover 0.40: true GLM rows inside the read part 46/46
+cover 0.60: true GLM rows inside the read part 46/46
+base           BA 0.6707 (kirderf 0.7943 / colton 0.5758)
+shipped 0.40/0.55/W1  BA 0.7089 (kirderf 0.7819 / colton 0.6319)  gain +0.0382
+
+GLM rows (accuracy) vs other rows (BA over the other 16 classes)
+  base                     cover 0.00 alpha 0.55: GLM rows 0.391 (n 46)  others 0.7122  all BA 0.6707
+  mass order               cover 0.25 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6952  all BA 0.7098
+  mass order               cover 0.25 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7015  all BA 0.7239
+  mass order               cover 0.40 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6943  all BA 0.7089
+  mass order               cover 0.40 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7016  all BA 0.7240
+  mass order               cover 0.60 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6874  all BA 0.7029
+  mass order               cover 0.60 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7031  all BA 0.7253
+  mass order               cover 1.00 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6927  all BA 0.7076
+  mass order               cover 1.00 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7031  all BA 0.7253
+  glm-or-fable top2 first  cover 0.25 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6978  all BA 0.7120
+  glm-or-fable top2 first  cover 0.25 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7024  all BA 0.7247
+  glm-or-fable top2 first  cover 0.40 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6942  all BA 0.7088
+  glm-or-fable top2 first  cover 0.40 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7005  all BA 0.7230
+  glm-or-fable top2 first  cover 0.60 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6884  all BA 0.7038
+  glm-or-fable top2 first  cover 0.60 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7016  all BA 0.7240
+  glm-or-fable top2 first  cover 1.00 alpha 0.55: GLM rows 0.826 (n 46)  others 0.6926  all BA 0.7075
+  glm-or-fable top2 first  cover 1.00 alpha 1.00: GLM rows 0.891 (n 46)  others 0.7016  all BA 0.7240
+
+Top 15 settings (BA on all fresh rows; changed = rows that differ from the shipped setting)
+ cover  alpha   wmul     ba  kirderf  colton  changed
+0.8000 1.0000 1.0000 0.7253   0.7866  0.6627       79
+1.0000 1.0000 1.0000 0.7253   0.7866  0.6627       79
+0.6000 1.0000 1.0000 0.7253   0.7866  0.6627       79
+0.5000 1.0000 1.2500 0.7251   0.7862  0.6627       80
+0.5000 1.0000 1.0000 0.7250   0.7860  0.6627       78
+0.8000 1.0000 1.2500 0.7249   0.7858  0.6627       86
+1.0000 1.0000 1.2500 0.7249   0.7858  0.6627       86
+0.6000 1.0000 1.2500 0.7249   0.7858  0.6627       84
+1.0000 1.0000 0.7500 0.7245   0.7852  0.6627       77
+0.5000 1.0000 0.7500 0.7245   0.7852  0.6627       77
+0.8000 1.0000 0.7500 0.7245   0.7852  0.6627       77
+0.6000 1.0000 0.7500 0.7245   0.7852  0.6627       77
+0.2000 1.0000 1.2500 0.7243   0.7863  0.6551       71
+0.2000 1.0000 1.0000 0.7243   0.7863  0.6551       71
+0.2000 1.0000 1.5000 0.7243   0.7863  0.6551       71
+
+Best BA per cover
+cover
+0.2   0.7243
+0.3   0.7239
+0.4   0.7240
+0.5   0.7251
+0.6   0.7253
+0.8   0.7253
+1.0   0.7253
+
+Best BA per alpha
+alpha
+0.00   0.7068
+0.20   0.7157
+0.40   0.7175
+0.55   0.7158
+0.70   0.7205
+0.85   0.7241
+1.00   0.7253
+
+Best BA per wmul
+wmul
+0.50   0.7243
+0.75   0.7245
+1.00   0.7253
+1.25   0.7251
+1.50   0.7243
+2.00   0.7243
+
+best {'cover': np.float64(0.8), 'alpha': np.float64(1.0), 'wmul': np.float64(1.0)} vs shipped: +0.0164, class bootstrap 90% [+0.0062, +0.0288] (optimistic: best of 294)

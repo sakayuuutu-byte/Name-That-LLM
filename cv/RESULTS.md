@@ -1141,3 +1141,23 @@ bank R: all 0.833 (n 60) -> filtered 0.730 (n 38)     bank N: 0.839 -> 0.795 (n 
 Dropping the newline/em-dash features from the judge after filtering changes nothing (0.730 / 0.795 / 0.880).
 - The filter helps on host prompts but leaves Gemini far from host-like (luna R 0.647, glm-flash R 0.596); the remaining
   gaps are digits, colons and parentheses. 37% of R passages are discarded, so cost per kept passage rises by ~1.6x.
+
+## exp38 (12/30): GLM stage lever on fresh data, full-coverage member scores (cv/exp38_glm_lever.py, cv/exp38_output.txt)
+Diag notebook sakayuya/ntl-diag-glm-fresh-do-not-select read all 1,753 fresh rows (3 parts: 6,250 / 8,163 / 10,191 s;
+full coverage is ~3-4x slower per row than the shipped 40% queue). V1 recomputed offline with the stage's own code
+on the 0.780 base logits (no downstream stages).
+- Coverage does not matter: all 46 true GLM rows are already in the first 25% of the GLM-mass queue (same as the
+  train-side estimate on teddybrown414 likelihoods: 99% at 40%). Reading more rows changes nothing for GLM rows and
+  slightly hurts the other rows at alpha 0.55. "glm-or-fable in top 2 first" order: no gain.
+- The lever is hybrid_alpha (share of the 3-way marginal GLM log-odds vs the 18-class term; 0.780/0.785: GLM_ALPHA = 0.55).
+  BA rises monotonically: 0.55 0.7089 -> 0.70 0.7172 -> 0.85 0.7204 -> 1.00 0.7240 (cover 0.40, W x1).
+```
+alpha 1.0 vs shipped 0.55 (cover 0.40): +0.0151, class bootstrap 90% [+0.0045, +0.0273]; 72 rows change, 30 fixed / 19 broken
+  kirderf 0.7819 -> 0.7866 (no GLM rows there: the 18-class term was pushing non-GLM rows around)
+  colton  0.6319 -> 0.6627 (glm-5.3-flash +0.10, glm-5.3 +0.04, gemini/kimi +0.05)
+GLM rows accuracy 0.826 -> 0.891; other 16 classes BA 0.694 -> 0.702
+```
+- Mechanism: alpha 1 drops the 18-class member term, which the stage's own docstring calls the noisy part
+  ("zero-non-GLM-noise marginal"). The member then only says GLM-5.3 / GLM-Flash / not GLM.
+- Caveats: alpha was picked from a grid (but the trend is monotone and both sets improve); 46 GLM rows only;
+  downstream stages (sibling residual, Kimi paired review in 0.785) were not re-run. Zero scoring-time cost (one constant).

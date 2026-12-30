@@ -88,12 +88,15 @@ def call(slug, provider, extra, text, spend, max_tokens=4000):
     body = {"model": slug, "messages": [{"role": "user", "content": text}], "max_tokens": max_tokens,
             "provider": {"order": [provider], "allow_fallbacks": False}, "usage": {"include": True}, **extra}
     for k in range(4):
-        r = requests.post(API + "/chat/completions", headers=hdr(), json=body, timeout=300)
+        try:
+            r = requests.post(API + "/chat/completions", headers=hdr(), json=body, timeout=300)
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError):
+            time.sleep(5 * 2 ** k); continue
         if r.status_code in (429, 500, 502, 503):
             time.sleep(5 * 2 ** k); continue
         r.raise_for_status(); j = r.json(); break
     else:
-        r.raise_for_status()
+        raise RuntimeError("request failed after 4 tries")
     cost = float((j.get("usage") or {}).get("cost") or 0.0); spend.add(cost)
     msg = j["choices"][0]["message"]
     return (msg.get("content") or "").strip(), j.get("model", ""), j.get("provider", ""), cost, j["choices"][0].get("finish_reason")
@@ -212,8 +215,8 @@ def cmd_bulk(a):
         _, prov, extra = TARGETS[lab]
         try:
             txt, served, prov_used, cost, fin = call(slugs[lab], prov, extra, prompt + SUFFIX.format(n=n), spend)
-        except requests.HTTPError as e:
-            print(f"  {lab} {pid}: HTTP {e.response.status_code} {e.response.text[:200]}"); continue
+        except Exception as e:
+            print(f"  {lab} {pid}: {type(e).__name__} {str(e)[:200]}"); continue
         rows.append(dict(key=f"{lab}|{pid}|{k}", model=lab, bank="R", prompt_id=pid, rep=k, n_target=n, text=txt,
                          served_model=served, provider=prov_used, cost=cost, finish=fin))
         if len(rows) % 10 == 0 or i == len(todo) - 1:

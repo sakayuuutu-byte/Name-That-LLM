@@ -95,11 +95,33 @@ def main():
                 bal_acc(y[sets == "kirderf"], p[sets == "kirderf"], np.unique(y[sets == "kirderf"])),
                 bal_acc(y[sets == "coltondowning"], p[sets == "coltondowning"], np.unique(y[sets == "coltondowning"])))
 
+    # Where do the true GLM rows sit in the reading order, and what happens to GLM rows vs the other rows?
+    isg = np.isin(y, g)
+    pos = np.empty(len(ids), dtype=int); pos[order] = np.arange(len(ids))
+    for c in [0.25, 0.40, 0.60]:
+        print(f"cover {c:.2f}: true GLM rows inside the read part {np.sum(isg & (pos < c * len(ids)))}/{isg.sum()}")
+    fab = labels.index("claude-fable-5")
+    top2 = np.argsort(-zl, 1)[:, :2]
+    pri = np.isin(top2, g + [fab]).any(1) & np.isin(top2, g).any(1) | np.isin(top2[:, :1], g).ravel()
+    order_f = np.r_[order[pri[order]], order[~pri[order]]]
+
+    def split(out):
+        p = out.argmax(1)
+        ng = ~isg
+        return np.mean(p[isg] == y[isg]), bal_acc(y[ng], p[ng], np.unique(y[ng])), int(isg.sum())
+
     base = score(zl)
     ref_out = apply(v1, zl, ll_full, have, labels, model, order, 0.40, 0.55, 1.0)
     ref = score(ref_out)
     print(f"base           BA {base[0]:.4f} (kirderf {base[1]:.4f} / colton {base[2]:.4f})")
     print(f"shipped 0.40/0.55/W1  BA {ref[0]:.4f} (kirderf {ref[1]:.4f} / colton {ref[2]:.4f})  gain {ref[0]-base[0]:+.4f}")
+    print("\nGLM rows (accuracy) vs other rows (BA over the other 16 classes)")
+    for name, o in [("base", None), ("mass order", order), ("glm-or-fable top2 first", order_f)]:
+        for cover in ([0.0] if o is None else [0.25, 0.40, 0.60, 1.0]):
+            for alpha in ([0.55] if o is None else [0.55, 1.0]):
+                out = zl if o is None else apply(v1, zl, ll_full, have, labels, model, o, cover, alpha, 1.0)
+                ga, oa, ng = split(out); s_ = score(out)
+                print(f"  {name:24s} cover {cover:.2f} alpha {alpha:.2f}: GLM rows {ga:.3f} (n {ng})  others {oa:.4f}  all BA {s_[0]:.4f}")
     rows = []
     for cover in [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]:
         for alpha in [0.0, 0.2, 0.4, 0.55, 0.7, 0.85, 1.0]:
