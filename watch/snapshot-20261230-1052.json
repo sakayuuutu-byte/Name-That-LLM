@@ -1,0 +1,567 @@
+{
+ "time": "2026-12-30T10:52+00:00",
+ "top": [
+  {
+   "ref": "mizeroluckygall/ntl-class-balance-paired-kimi-review",
+   "title": "NTL | Class Balance + Paired Kimi Review",
+   "votes": 209,
+   "last_run": "2026-12-29T11:23",
+   "title_score": null
+  },
+  {
+   "ref": "alexchilton/name-that-llm-0-785-what-moved-the-board",
+   "title": "Name That LLM 0.785 | What Moved the Board",
+   "votes": 110,
+   "last_run": "2026-12-30T02:52",
+   "title_score": 0.785
+  },
+  {
+   "ref": "mzishran/name-that-llm-sinkhorn-0-85-pre-mask",
+   "title": "Name That LLM : Sinkhorn 0.85 + Pre-Mask",
+   "votes": 59,
+   "last_run": "2026-12-30T06:30",
+   "title_score": null
+  },
+  {
+   "ref": "proamari/ntl-the-line-up-who-is-mistaken-for-whom",
+   "title": "NTL · The Line-up: Who Is Mistaken for Whom?",
+   "votes": 57,
+   "last_run": "2026-12-29T21:37",
+   "title_score": null
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 113,
+   "last_run": "2026-12-30T09:33",
+   "title_score": null
+  },
+  {
+   "ref": "dennis6886/name-that-llm-atlas-pair-decisions",
+   "title": "Name That LLM | ATLAS Pair Decisions",
+   "votes": 207,
+   "last_run": "2026-12-29T03:50",
+   "title_score": null
+  },
+  {
+   "ref": "romantamrazov/name-that-llm-who-am-i-2",
+   "title": "Name That LLM | Who am I 2?",
+   "votes": 101,
+   "last_run": "2026-12-30T09:20",
+   "title_score": null
+  },
+  {
+   "ref": "matterhorn3838/name-that-llm-4-bi-cluster-readers-atlas",
+   "title": "Name That LLM | 4 Bi-Cluster Readers + ATLAS",
+   "votes": 68,
+   "last_run": "2026-12-30T00:24",
+   "title_score": null
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-785-ntl-paired-kimi-review-exact-lab",
+   "title": "How to Hit 0.785 NTL Paired Kimi Review Exact Lab",
+   "votes": 92,
+   "last_run": "2026-12-30T06:07",
+   "title_score": 0.785
+  },
+  {
+   "ref": "kozykappa/0-785-paired-readers-calibration",
+   "title": "0.785 | Paired Readers & Calibration",
+   "votes": 36,
+   "last_run": "2026-12-29T22:11",
+   "title_score": 0.785
+  },
+  {
+   "ref": "vyassenthilkumar/ntl-v309-atlas-pair-decisions",
+   "title": "NTL V309 Atlas Pair Decisions",
+   "votes": 2,
+   "last_run": "2026-12-29T21:01",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-785-ntl-verified-public-lab",
+   "title": "0.785 NTL Verified Public Lab",
+   "votes": 3,
+   "last_run": "2026-12-29T12:20",
+   "title_score": 0.785
+  },
+  {
+   "ref": "bigbag1983/ntl-0785-fork",
+   "title": "ntl 0785 fork",
+   "votes": 0,
+   "last_run": "2026-12-29T15:28",
+   "title_score": 0.785
+  },
+  {
+   "ref": "lbjyang/ntl-785-atlaspair",
+   "title": "ntl-785-atlaspair",
+   "votes": 1,
+   "last_run": "2026-12-29T15:42",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-sinkhorn-kimi-785",
+   "title": "NTL sinkhorn kimi 785",
+   "votes": 0,
+   "last_run": "2026-12-29T17:06",
+   "title_score": null
+  },
+  {
+   "ref": "a14iiiii/ntl-community-top-stack-credited-fork",
+   "title": "NTL Community Top Stack (Credited Fork)",
+   "votes": 0,
+   "last_run": "2026-12-29T17:16",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0785-lanek-ahead-clean",
+   "title": "ntl 0785 laneK ahead clean",
+   "votes": 22,
+   "last_run": "2026-12-29T19:13",
+   "title_score": 0.785
+  },
+  {
+   "ref": "bigbag1983/ntl-0785-w85",
+   "title": "ntl 0785 w85",
+   "votes": 0,
+   "last_run": "2026-12-29T21:43",
+   "title_score": 0.785
+  },
+  {
+   "ref": "takahirookayama/ntl-0785",
+   "title": "ntl-0785",
+   "votes": 0,
+   "last_run": "2026-12-30T02:51",
+   "title_score": 0.785
+  },
+  {
+   "ref": "lbjyang/ntl-785-kimi95",
+   "title": "ntl-785-kimi95",
+   "votes": 0,
+   "last_run": "2026-12-30T03:15",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sv785-c9",
+   "title": "ntl sv785 c9",
+   "votes": 0,
+   "last_run": "2026-12-30T04:26",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-lb785k-c9",
+   "title": "ntl lb785k c9",
+   "votes": 0,
+   "last_run": "2026-12-30T04:35",
+   "title_score": null
+  },
+  {
+   "ref": "prvsiyan/a-fable-of-unchosen-words",
+   "title": "A Fable of Unchosen Words",
+   "votes": 5,
+   "last_run": "2026-12-29T17:42",
+   "title_score": null
+  },
+  {
+   "ref": "banany338/name-that-llm-0-744-small-experiments-explained",
+   "title": "Name That LLM 0.744: small experiments explained",
+   "votes": 87,
+   "last_run": "2026-12-30T09:40",
+   "title_score": 0.744
+  },
+  {
+   "ref": "dhananjayk2609/name-that-llm-style-fingerprints-llm-ensemble",
+   "title": "Name That LLM | Style Fingerprints + LLM Ensemble",
+   "votes": 153,
+   "last_run": "2026-12-30T00:05",
+   "title_score": null
+  },
+  {
+   "ref": "aikhmelnytskyy/0-768-supervised-tiebreak-lora24-cl5-nohouse-lazy",
+   "title": "0-768-supervised-tiebreak-lora24-cl5-nohouse-lazy",
+   "votes": 141,
+   "last_run": "2026-12-29T20:14",
+   "title_score": 0.768
+  },
+  {
+   "ref": "aryanawasthiteykik/0-783-bringing-back-the-forgotten-models",
+   "title": "0.783 | Bringing Back the Forgotten Models",
+   "votes": 1,
+   "last_run": "2026-12-29T08:49",
+   "title_score": 0.783
+  },
+  {
+   "ref": "harshitakumari256/ntl-equal-class-balance-0-783",
+   "title": "ntl equal class balance: 0.783🔥🔥",
+   "votes": 127,
+   "last_run": "2026-12-29T02:30",
+   "title_score": 0.783
+  },
+  {
+   "ref": "huanansu/ntl-yd783-c9",
+   "title": "ntl yd783 c9",
+   "votes": 0,
+   "last_run": "2026-12-29T06:32",
+   "title_score": null
+  },
+  {
+   "ref": "kleniopadilha/ntl-equal-balance-0776",
+   "title": "NTL equal balance 0776",
+   "votes": 4,
+   "last_run": "2026-12-29T10:13",
+   "title_score": 0.776
+  },
+  {
+   "ref": "lbjyang/ntl-783-eqclass",
+   "title": "ntl-783-eqclass",
+   "votes": 0,
+   "last_run": "2026-12-29T15:42",
+   "title_score": null
+  },
+  {
+   "ref": "lucifer19/name-that-llm-the-apex-trial",
+   "title": "🐈‍⬛ Name That LLM | The Apex Trial",
+   "votes": 40,
+   "last_run": "2026-12-29T16:11",
+   "title_score": null
+  },
+  {
+   "ref": "areebbb/0-781-six-replies-four-readers",
+   "title": "0.781 | Six Replies, Four Readers",
+   "votes": 132,
+   "last_run": "2026-12-30T10:24",
+   "title_score": 0.781
+  },
+  {
+   "ref": "huanansu/ntl-yd781-c9",
+   "title": "ntl yd781 c9",
+   "votes": 0,
+   "last_run": "2026-12-29T06:32",
+   "title_score": null
+  },
+  {
+   "ref": "lightningv08/0-780-4-equal-bi-cluster-readers-qwen3-8-27b",
+   "title": "0.780 | 4 Equal Bi-Cluster Readers + Qwen3.8-27B",
+   "votes": 179,
+   "last_run": "2026-12-28T16:49",
+   "title_score": 0.78
+  },
+  {
+   "ref": "leoprovorov/the-usual-suspects",
+   "title": "🕵️ The Usual Suspects",
+   "votes": 8,
+   "last_run": "2026-12-29T12:35",
+   "title_score": null
+  },
+  {
+   "ref": "goodpjw2008/name-that-llm-equal-votes-fast-kimi-lb-0-780",
+   "title": "Name That LLM | Equal Votes + Fast Kimi | LB 0.780",
+   "votes": 108,
+   "last_run": "2026-12-28T04:11",
+   "title_score": 0.78
+  },
+  {
+   "ref": "maratsaratov/0-780-equal-bi-cluster-four-readers",
+   "title": "0.780 | Equal Bi-Cluster four readers",
+   "votes": 174,
+   "last_run": "2026-12-27T08:21",
+   "title_score": 0.78
+  },
+  {
+   "ref": "ghazarosbarseghyan91/0-734-every-model-leaves-a-fingerprint",
+   "title": "0.734 | Every Model Leaves a Fingerprint",
+   "votes": 13,
+   "last_run": "2026-12-28T09:59",
+   "title_score": 0.734
+  },
+  {
+   "ref": "aryanawasthiteykik/0-780-four-readers-tested-on-unseen-text",
+   "title": "0.780 | Four Readers, Tested on Unseen Text",
+   "votes": 57,
+   "last_run": "2026-12-28T09:33",
+   "title_score": 0.78
+  }
+ ],
+ "newest": [
+  {
+   "ref": "sansanlin0618/name-that-llm-baseline",
+   "title": "Name That LLM Baseline",
+   "votes": 0,
+   "last_run": "2026-12-30T10:49",
+   "title_score": null
+  },
+  {
+   "ref": "raunakdey07/name-that-llm-strong-class-balancing",
+   "title": "Name That LLM (Strong Class Balancing)",
+   "votes": 0,
+   "last_run": "2026-12-30T10:18",
+   "title_score": null
+  },
+  {
+   "ref": "orel1986/auto-name-that-name-that-llm-sink-20261230",
+   "title": "auto-name-that--name-that-llm-sink-20261230",
+   "votes": 0,
+   "last_run": "2026-12-30T09:49",
+   "title_score": null
+  },
+  {
+   "ref": "valentinorayisabell/name-that-llm-tf-idf-lr-groupkfold-baseline",
+   "title": "Name That LLM | TF-IDF + LR GroupKFold baseline",
+   "votes": 0,
+   "last_run": "2026-12-30T09:10",
+   "title_score": null
+  },
+  {
+   "ref": "s00u7a/how-to-hit-0-756-public-verified-lab",
+   "title": "How to Hit 0.756 Public Verified Lab",
+   "votes": 0,
+   "last_run": "2026-12-30T08:28",
+   "title_score": 0.756
+  },
+  {
+   "ref": "hoanganhduc/ntl-v8-0-785-verified-public-lab",
+   "title": "NTL v8 0.785 Verified Public Lab",
+   "votes": 0,
+   "last_run": "2026-12-30T07:28",
+   "title_score": 0.785
+  },
+  {
+   "ref": "a14iiiii/ntl-fingerprint-credited-fork",
+   "title": "NTL Fingerprint (Credited Fork)",
+   "votes": 0,
+   "last_run": "2026-12-30T05:07",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-lb785k-c9",
+   "title": "ntl lb785k c9",
+   "votes": 0,
+   "last_run": "2026-12-30T04:35",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sv785-c9",
+   "title": "ntl sv785 c9",
+   "votes": 0,
+   "last_run": "2026-12-30T04:26",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-yd785-c9",
+   "title": "ntl yd785 c9",
+   "votes": 0,
+   "last_run": "2026-12-30T04:25",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-785-kimi95",
+   "title": "ntl-785-kimi95",
+   "votes": 0,
+   "last_run": "2026-12-30T03:15",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-785-sink85",
+   "title": "ntl-785-sink85",
+   "votes": 0,
+   "last_run": "2026-12-30T03:15",
+   "title_score": null
+  },
+  {
+   "ref": "takahirookayama/ntl-0783",
+   "title": "ntl-0783",
+   "votes": 0,
+   "last_run": "2026-12-30T03:01",
+   "title_score": 0.783
+  },
+  {
+   "ref": "takahirookayama/ntl-0785",
+   "title": "ntl-0785",
+   "votes": 0,
+   "last_run": "2026-12-30T02:51",
+   "title_score": 0.785
+  },
+  {
+   "ref": "bigbag1983/ntl-0785-w95",
+   "title": "ntl 0785 w95",
+   "votes": 0,
+   "last_run": "2026-12-29T21:43",
+   "title_score": 0.785
+  },
+  {
+   "ref": "bigbag1983/ntl-0785-w85",
+   "title": "ntl 0785 w85",
+   "votes": 0,
+   "last_run": "2026-12-29T21:43",
+   "title_score": 0.785
+  },
+  {
+   "ref": "kaushik002agrawal/name-that-llm-sibling-errors-tokenizer-visuals",
+   "title": "name-that-llm-sibling-errors-tokenizer-visuals",
+   "votes": 1,
+   "last_run": "2026-12-29T19:09",
+   "title_score": null
+  },
+  {
+   "ref": "kaushik002agrawal/name-that-llm-forensic-eda-metric-guide",
+   "title": "name-that-llm-forensic-eda-metric-guide",
+   "votes": 1,
+   "last_run": "2026-12-29T19:09",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0785-lanek-ahead-clean",
+   "title": "ntl 0785 laneK ahead clean",
+   "votes": 22,
+   "last_run": "2026-12-29T19:13",
+   "title_score": 0.785
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-blend-pipeline-06b",
+   "title": "ntl blend pipeline 06b",
+   "votes": 0,
+   "last_run": "2026-12-30T05:24",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-2b-fine-tune-deberta-v3-base-code-only",
+   "title": "NTL 2b: Fine-tune DeBERTa-v3-base (code only)",
+   "votes": 0,
+   "last_run": "2026-12-29T15:55",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-2-fine-tune-qwen3-4b-with-lora-code-only",
+   "title": "NTL 2: Fine-tune Qwen3-4B with LoRA (code only)",
+   "votes": 0,
+   "last_run": "2026-12-29T15:52",
+   "title_score": null
+  },
+  {
+   "ref": "a14iiiii/ntl-equal-votes-fast-kimi-credited-fork",
+   "title": "NTL Equal Votes Fast Kimi (Credited Fork)",
+   "votes": 0,
+   "last_run": "2026-12-29T17:19",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0785-lanei-wide3-partner",
+   "title": "ntl 0785 laneI wide3 partner",
+   "votes": 0,
+   "last_run": "2026-12-29T19:13",
+   "title_score": 0.785
+  },
+  {
+   "ref": "a14iiiii/ntl-community-top-stack-credited-fork",
+   "title": "NTL Community Top Stack (Credited Fork)",
+   "votes": 0,
+   "last_run": "2026-12-29T17:16",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-sinkhorn075-783",
+   "title": "NTL sinkhorn075 783",
+   "votes": 0,
+   "last_run": "2026-12-29T17:06",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-sinkhorn-kimi-785",
+   "title": "NTL sinkhorn kimi 785",
+   "votes": 0,
+   "last_run": "2026-12-29T17:06",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-3-ensemble-of-tf-idf-qwen-and-deberta",
+   "title": "NTL 3: Ensemble of TF-IDF, Qwen and DeBERTa",
+   "votes": 0,
+   "last_run": "2026-12-29T15:11",
+   "title_score": null
+  },
+  {
+   "ref": "aryanawasthiteykik/name-that-llm-the-models-your-readers-forget",
+   "title": "Name That LLM: The Models Your Readers Forget",
+   "votes": 2,
+   "last_run": "2026-12-29T16:44",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-783-eqclass",
+   "title": "ntl-783-eqclass",
+   "votes": 0,
+   "last_run": "2026-12-29T15:42",
+   "title_score": null
+  },
+  {
+   "ref": "lbjyang/ntl-785-atlaspair",
+   "title": "ntl-785-atlaspair",
+   "votes": 1,
+   "last_run": "2026-12-29T15:42",
+   "title_score": null
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-785-ntl-paired-kimi-exact-lab",
+   "title": "How to Hit 0.785 NTL Paired Kimi Exact Lab",
+   "votes": 2,
+   "last_run": "2026-12-29T15:25",
+   "title_score": 0.785
+  },
+  {
+   "ref": "nickyjliang/ntl-0792-five-reader-fork-v1",
+   "title": "NTL 0792 Five Reader Fork V1",
+   "votes": 0,
+   "last_run": "2026-12-29T12:46",
+   "title_score": 0.792
+  },
+  {
+   "ref": "nickyjliang/ntl-0785-atlas-pair-decisions-v1",
+   "title": "NTL 0785 Atlas Pair Decisions V1",
+   "votes": 0,
+   "last_run": "2026-12-29T12:32",
+   "title_score": 0.785
+  },
+  {
+   "ref": "eugene33/name-that-llm-rel003",
+   "title": "Name That LLM rel003",
+   "votes": 0,
+   "last_run": "2026-12-29T12:26",
+   "title_score": null
+  },
+  {
+   "ref": "bigbag1983/ntl-0785-fork",
+   "title": "ntl 0785 fork",
+   "votes": 0,
+   "last_run": "2026-12-29T15:28",
+   "title_score": 0.785
+  },
+  {
+   "ref": "atulshukla2072/name-that-llm-dennis-atlas-upgraded",
+   "title": "Name That LLM Dennis Atlas Upgraded",
+   "votes": 0,
+   "last_run": "2026-12-29T13:21",
+   "title_score": null
+  },
+  {
+   "ref": "aryanawasthiteykik/name-that-llm-will-the-balance-step-hold",
+   "title": "Name That LLM: Will the Balance Step Hold?",
+   "votes": 1,
+   "last_run": "2026-12-29T12:35",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-v72su-c9",
+   "title": "ntl v72su c9",
+   "votes": 0,
+   "last_run": "2026-12-29T12:33",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-bh790-c9",
+   "title": "ntl bh790 c9",
+   "votes": 0,
+   "last_run": "2026-12-29T12:33",
+   "title_score": null
+  }
+ ]
+}
