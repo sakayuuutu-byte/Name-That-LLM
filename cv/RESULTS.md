@@ -1213,3 +1213,19 @@ B specialist, + ~430 extra    nested 0.7973 (+0.0004); B vs A -0.0004, 90% [-0.0
 - The stack already recognises Qwen well (recall/precision ~0.91), so the specialist's +0.037 AUC has nothing to fix.
   Extra-data readers help only where the stack fails, and the stack fails on pairs that surface features cannot split
   (gemini 3.7/3.8, GPT siblings, Fable/GLM). Stage-1 generation stops here; total spent $9.84.
+
+## exp41 (12/30): full 0.780 pipeline on fresh data with GLM_ALPHA 1.0 (sakayuya/ntl-diag-fresh-780-alpha1-do-not-select)
+Same notebook and rows as the 12/29 fresh diag; only GLM_ALPHA 0.55 -> 1.0. BA after each changing cell, old -> new:
+```
+stage            old     new     diff     kirderf  colton   rows differing
+after GLM (032)  0.7069  0.7245  +0.0176  +0.0016  +0.0320  60
+034              0.6901  0.7018  +0.0117  -0.0024  +0.0280  47
+038              0.6854  0.6965  +0.0111  -0.0027  +0.0243  47
+040              0.6837  0.6947  +0.0110  -0.0029  +0.0243  48
+047 / final      0.6795  0.6914  +0.0120  -0.0009  +0.0203  48
+final class bootstrap 90% [-0.0045, +0.0361]; per class: glm-5.3-flash +0.20 (4 of 20 rows), gemini-3.8 +0.023,
+gpt-5.6-terra +0.023, claude-opus-4-x -0.025, gemini-3.1-pro -0.009, claude-sonnet-5 -0.007
+```
+- The gain survives the downstream stages (+0.012 of the +0.018 at the GLM stage), kirderf is neutral (-0.001).
+- It rests mostly on glm-5.3-flash (4 more right of 20); the interval includes 0. Mechanism is clear (exp38), evidence is
+  thin. An LB A/B (0.780 copy with GLM_ALPHA 1.0 vs our 0.780 copy) would add ~440 GLM rows of evidence on public.
