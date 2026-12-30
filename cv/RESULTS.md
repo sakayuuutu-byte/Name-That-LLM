@@ -1203,3 +1203,13 @@ markbarney + ours             ~342    +0.0371 (14/15)       +0.0262 (13/15)
 - Real gain, diminishing: ~+0.005 per doubling after the first 120. Another $10 (~700 passages) would add roughly +0.005.
 - Open problem: this is specialist AUC. Fresh data has 0 qwen rows, so the gain inside the 0.785 stack must be tested on
   train OOF of a full stack (e.g. tbn12321 OOF) with prompt-grouped folds before any graft.
+
+## exp40 (12/30): Qwen specialist on top of a full stack (tbn12321 OOF, prompt-grouped folds) -> no gain, stop
+```
+stack alone BA 0.7969, qwen recall 0.907 / precision 0.913
+A specialist, train only      nested 0.7977 (+0.0007), beta 0.1
+B specialist, + ~430 extra    nested 0.7973 (+0.0004); B vs A -0.0004, 90% [-0.0011, +0.0000]
+```
+- The stack already recognises Qwen well (recall/precision ~0.91), so the specialist's +0.037 AUC has nothing to fix.
+  Extra-data readers help only where the stack fails, and the stack fails on pairs that surface features cannot split
+  (gemini 3.7/3.8, GPT siblings, Fable/GLM). Stage-1 generation stops here; total spent $9.84.

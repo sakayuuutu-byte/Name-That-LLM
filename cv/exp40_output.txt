@@ -1,0 +1,7 @@
+stack alone BA 0.7969   qwen recall 0.907  precision 0.913  (n qwen 150)
+A train-only  nested BA 0.7977 (+0.0007)  betas [0.1, 0.1, 0.1, 0.1, 0.1]  qwen recall 0.920 precision 0.914
+    in-sample curve 0.0:0.7969  0.2:0.7977  0.4:0.7969  0.6:0.7958  0.8:0.7954  1.0:0.7951  1.2:0.7947  1.4:0.7943
+B +extra      nested BA 0.7973 (+0.0004)  betas [0.05, 0.1, 0.1, 0.1, 0.1]  qwen recall 0.913 precision 0.907
+    in-sample curve 0.0:0.7969  0.2:0.7973  0.4:0.7966  0.6:0.7958  0.8:0.7954  1.0:0.7951  1.2:0.7932  1.4:0.7925
+B vs stack: +0.0004  class bootstrap 90% [+0.0000, +0.0011]
+B vs A: -0.0004  class bootstrap 90% [-0.0011, +0.0000]
