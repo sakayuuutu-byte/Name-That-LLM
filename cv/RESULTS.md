@@ -1229,3 +1229,10 @@ gpt-5.6-terra +0.023, claude-opus-4-x -0.025, gemini-3.1-pro -0.009, claude-sonn
 - The gain survives the downstream stages (+0.012 of the +0.018 at the GLM stage), kirderf is neutral (-0.001).
 - It rests mostly on glm-5.3-flash (4 more right of 20); the interval includes 0. Mechanism is clear (exp38), evidence is
   thin. An LB A/B (0.780 copy with GLM_ALPHA 1.0 vs our 0.780 copy) would add ~440 GLM rows of evidence on public.
+
+## LB A/B (12/31): GLM_ALPHA 1.0 on the 0.780 copy -> 0.775 (vs 0.780) -> not adopted
+- Pre-set rule: -0.005 or worse -> drop. Dropped. (LB noise ~+-0.006, but the rule was fixed before the result.)
+- Second time the fresh hold-out and the LB disagree on a stage: Kimi apply (fresh ~neutral, LB -0.007 without it) and
+  GLM_ALPHA (fresh +0.012, LB -0.005). Likely reason: the fresh GLM rows all come from coltondowning's own generations,
+  while ll_model.json (the 18-class term) was trained on the host's train data, so it fits host-style GLM text better
+  than our fresh GLM text. Fresh data is good for spotting large effects (GLM stage on/off) but not for tuning stages.
