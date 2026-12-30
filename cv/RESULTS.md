@@ -1131,3 +1131,13 @@ gemini-3.7-flash   0.915 -> 0.921 (+0.006, 10/15)            0.578 -> 0.581 (+0.
 - This is specialist AUC, not BA of the 0.780 stack. Fresh data has 0 qwen rows and 21 kimi rows, so the stack-level gain
   cannot be measured on fresh data for qwen; it has to come from prompt-held-out CV on train.
 - Generation cost per passage (from this dataset's reasoning tokens): kimi ~700 tokens x $15.9/M ~ $0.011, qwen ~2,200 x $6/M ~ $0.013.
+
+## Selection filter on generated Gemini passages (12/30, inline check)
+Keep only gemini-3.6-flash pilot passages with no newline, no em dash, 36-274 words (selection, not replacement); same
+hostlike judge, 5 CV shuffles. AUC (0.5 = host-like):
+```
+bank R: all 0.833 (n 60) -> filtered 0.730 (n 38)     bank N: 0.839 -> 0.795 (n 46)     bank G: 0.881 -> 0.880 (n 55)
+```
+Dropping the newline/em-dash features from the judge after filtering changes nothing (0.730 / 0.795 / 0.880).
+- The filter helps on host prompts but leaves Gemini far from host-like (luna R 0.647, glm-flash R 0.596); the remaining
+  gaps are digits, colons and parentheses. 37% of R passages are discarded, so cost per kept passage rises by ~1.6x.
