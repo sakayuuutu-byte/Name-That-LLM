@@ -40,6 +40,7 @@ TARGETS = {
     "glm-5.3":          (["z-ai/", "5.3"],            "Z.AI", {}),
     "glm-5.3-flash":    (["z-ai/", "5.3", "flash"],   "Z.AI", {}),
     "kimi-k3":          (["moonshotai/", "k3"],       "Moonshot AI", {"reasoning": {"effort": "high"}}),
+    "qwen3.8-max":      (["qwen/qwen3.8-max"],        "Alibaba", {}),
 }
 PILOT_MODELS = ["gpt-5.6-luna", "gemini-3.6-flash", "glm-5.3-flash"]
 PROMPT_WRITER = "gemini-3.6-flash"   # writes bank N; cheap, and any lab will do for prompt text
@@ -60,6 +61,10 @@ def catalog():
 def resolve(cat, label):
     terms, _, _ = TARGETS[label]
     hits = [m for m in cat if all(t in m["id"].lower() for t in terms)]
+    if label == "qwen3.8-max":                  # the plain model, not -prime / -0902
+        hits = [m for m in hits if m["id"] == "qwen/qwen3.8-max"] or [{"id": "qwen/qwen3.8-max"}]  # live endpoint, unlisted
+    if label == "kimi-k3":
+        hits = [m for m in hits if m["id"] == "moonshotai/kimi-k3"]
     if label == "glm-5.3":                      # do not pick the flash model for the big one
         hits = [m for m in hits if "flash" not in m["id"].lower()]
     hits = [m for m in hits if ":free" not in m["id"]]
@@ -187,6 +192,36 @@ def cmd_generate(a):
     pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
 
 
+def cmd_bulk(a):
+    """Bank R only (all reconstructed host prompts), a.reps passages per prompt and model -> out/bulk.csv."""
+    spend = Spend(a.cap_usd)
+    rec = pd.read_csv(os.path.join(HERE, "data", "train_prompts_reconstructed.csv"))
+    path = os.path.join(OUT, "bulk.csv")
+    done = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["key"])
+    have = set(done.key); rows = []; rng = random.Random(2)
+    plan = [(lab, f"R{r.prompt_id}", r.inferred_prompt, k, int(round(math.exp(rng.uniform(math.log(40), math.log(250))))))
+            for lab in a.models for r in rec.itertuples() for k in range(a.reps)]
+    if a.limit:
+        plan = plan[:a.limit] if len(a.models) == 1 else [p for lab in a.models for p in [q for q in plan if q[0] == lab][:a.limit]]
+    todo = [p for p in plan if f"{p[0]}|{p[1]}|{p[3]}" not in have]
+    print(f"{len(plan)} planned, {len(todo)} to do; spent so far ${spend.total:.4f}, cap ${a.cap_usd}")
+    slugs = {lab: resolve(catalog(), lab)[0]["id"] for lab in a.models}; print(slugs)
+    for i, (lab, pid, prompt, k, n) in enumerate(todo):
+        if not spend.ok():
+            print(f"CAP REACHED at ${spend.total:.4f}; stopping"); break
+        _, prov, extra = TARGETS[lab]
+        try:
+            txt, served, prov_used, cost, fin = call(slugs[lab], prov, extra, prompt + SUFFIX.format(n=n), spend)
+        except requests.HTTPError as e:
+            print(f"  {lab} {pid}: HTTP {e.response.status_code} {e.response.text[:200]}"); continue
+        rows.append(dict(key=f"{lab}|{pid}|{k}", model=lab, bank="R", prompt_id=pid, rep=k, n_target=n, text=txt,
+                         served_model=served, provider=prov_used, cost=cost, finish=fin))
+        if len(rows) % 10 == 0 or i == len(todo) - 1:
+            pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+            print(f"  {i+1}/{len(todo)}  spent ${spend.total:.4f}  last ${cost:.4f}")
+    pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+
+
 def cmd_check(a):
     p = pd.read_csv(os.path.join(OUT, "passages.csv"))
     p = p[p.text.astype(str).str.split().str.len() >= 20]
@@ -202,11 +237,13 @@ def cmd_check(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["models", "prompts", "generate", "check"])
+    ap.add_argument("step", choices=["models", "prompts", "generate", "check", "bulk"])
     ap.add_argument("--cap_usd", type=float, default=5.0)
     ap.add_argument("--n_prompts", type=int, default=60)
     ap.add_argument("--models", nargs="+", default=PILOT_MODELS)
     ap.add_argument("--train", default=os.path.join(HERE, "..", "train.csv"))
     ap.add_argument("--dry_run", action="store_true")
+    ap.add_argument("--reps", type=int, default=2)
+    ap.add_argument("--limit", type=int, default=0, help="bulk: at most this many requests per model (probe)")
     a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
-    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check}[a.step](a)
+    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check, "bulk": cmd_bulk}[a.step](a)
