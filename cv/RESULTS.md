@@ -1236,3 +1236,15 @@ gpt-5.6-terra +0.023, claude-opus-4-x -0.025, gemini-3.1-pro -0.009, claude-sonn
   GLM_ALPHA (fresh +0.012, LB -0.005). Likely reason: the fresh GLM rows all come from coltondowning's own generations,
   while ll_model.json (the 18-class term) was trained on the host's train data, so it fits host-style GLM text better
   than our fresh GLM text. Fresh data is good for spotting large effects (GLM stage on/off) but not for tuning stages.
+
+## exp42 (12/31): Gemini 3.7 vs 3.8 pair reader (Colab, Qwen3-8B-Base 4-bit LoRA, 2 epochs, 142 min) -> stop
+Data: 4,052 Open Pool prompt groups answered by both (Vertex routes, no proxy rows; reader/make_pair_set.py).
+Outputs: out_pair3738/ (report.json, gemini_train_lp.npz, log.txt).
+```
+pair AUC 3.7 vs 3.8: pool held-out 0.670, host train rows 0.673 (char TF-IDF on the same set: 0.594)
+tbn stack on the same host rows 0.713 (gate: beat it) -> failed
+stack + w x reader: AUC 0.715-0.718; correlation stack vs reader 0.65
+BA with nested w on tbn: 0.7969 -> 0.7969 (w picked 0.0 in all 5 folds); 3.7 recall stays 0.447
+```
+- 8B lifts the pair signal well above surface features (0.59 -> 0.67) but stays below what the stack already knows and
+  overlaps with it. No gain. Gemini 3.7/3.8 stays a ceiling for us.
