@@ -1189,3 +1189,17 @@ replays + all new                       ~5393    +0.0068 ( 8/15)      -0.0058 ( 
   So the hostlike AUC is not a sufficient proxy for usefulness as training data.
 - Fable vs its confusers stays ~0.57 with any extra data: surface features cannot split Fable from GLM/other Claude.
   That pair is the GLM likelihood stage's job (exp38).
+
+## Stage-1 bulk: qwen3.8-max (300 passages, served qwen3.8-max-0902 / Alibaba, $0.0134 each; total spend $9.84)
+- 21/300 stopped at max_tokens (reasoning ate the budget) -> dropped; 279 kept. hostlike AUC 0.604 (0.635 with the cut ones).
+- exp39 dose (qwen "vs rest", prompt-held-out CV on train):
+```
+extra                        n/fold   AUC all gap (B>A)     AUC vs confusers gap (B>A)
+markbarney (1/prompt)         ~119    +0.0263 (14/15)       +0.0228 (13/15)
+ours rep0                     ~112    +0.0203 (12/15)       +0.0101 (11/15)
+ours rep0+1                   ~223    +0.0326 (13/15)       +0.0221 (13/15)
+markbarney + ours             ~342    +0.0371 (14/15)       +0.0262 (13/15)
+```
+- Real gain, diminishing: ~+0.005 per doubling after the first 120. Another $10 (~700 passages) would add roughly +0.005.
+- Open problem: this is specialist AUC. Fresh data has 0 qwen rows, so the gain inside the 0.785 stack must be tested on
+  train OOF of a full stack (e.g. tbn12321 OOF) with prompt-grouped folds before any graft.

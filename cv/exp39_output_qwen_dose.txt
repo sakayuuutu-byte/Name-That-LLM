@@ -1,0 +1,12 @@
+== q_mb.csv
+qwen3.8-max        auc_all   A 0.7918  B 0.8181  gap +0.0263 (sd over 15 splits 0.0159, splits B>A 14/15)  extra/fold ~119
+qwen3.8-max        auc_conf  A 0.7348  B 0.7576  gap +0.0228 (sd over 15 splits 0.0155, splits B>A 13/15)  extra/fold ~119
+== q_bulk_rep0.csv
+qwen3.8-max        auc_all   A 0.7918  B 0.8121  gap +0.0203 (sd over 15 splits 0.0270, splits B>A 12/15)  extra/fold ~112
+qwen3.8-max        auc_conf  A 0.7348  B 0.7449  gap +0.0101 (sd over 15 splits 0.0312, splits B>A 11/15)  extra/fold ~112
+== q_bulk.csv
+qwen3.8-max        auc_all   A 0.7918  B 0.8244  gap +0.0326 (sd over 15 splits 0.0261, splits B>A 13/15)  extra/fold ~223
+qwen3.8-max        auc_conf  A 0.7348  B 0.7569  gap +0.0221 (sd over 15 splits 0.0310, splits B>A 13/15)  extra/fold ~223
+== q_mb.csv /tmp/claude-0/s/482304567542/scratchpad/q_bulk.csv
+qwen3.8-max        auc_all   A 0.7918  B 0.8289  gap +0.0371 (sd over 15 splits 0.0255, splits B>A 14/15)  extra/fold ~342
+qwen3.8-max        auc_conf  A 0.7348  B 0.7610  gap +0.0262 (sd over 15 splits 0.0287, splits B>A 13/15)  extra/fold ~342
