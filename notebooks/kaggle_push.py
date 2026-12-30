@@ -40,6 +40,8 @@ def main():
                     help="attach one more dataset input (repeatable), e.g. our plan-B reader")
     ap.add_argument("--add-model", action="append", default=[], metavar="OWNER/MODEL/FRAMEWORK/VARIATION/VERSION",
                     help="attach one more model input (repeatable), e.g. qwen-lm/qwen-3/transformers/1.7b-base/1")
+    ap.add_argument("--add-kernel", action="append", default=[], metavar="OWNER/SLUG",
+                    help="attach the output of one more notebook (repeatable), e.g. our fresh diag")
     ap.add_argument("--base-json", help="saved kernels/pull response of --base (use when kernels/pull is rate-limited)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -73,6 +75,7 @@ def main():
         stale = [i for i, c in enumerate(nbj["cells"]) if c["cell_type"] == "code" and f'"{old}"' in "".join(c["source"])]
         assert not stale, f"code cells {stale} still name {old}: the scoring run's input check would fail; rename it there too"
     ds = ds + [s for s in a.add_dataset if s not in ds]
+    kn = kn + [s for s in a.add_kernel if s not in kn]
     md = md + [s for s in a.add_model if s.lower() not in {x.lower() for x in md}]
     if a.dry_run:
         print("models:", md)
