@@ -1,6 +1,7 @@
 """Daily incremental update of a Kaggle competition's discussions.
 
-Each run fetches only topics that are new or got new comments since the last run,
+Each run fetches only topics that are new or got new comments since the last run
+(however long ago that was: if the PC was off for days, everything from those days is fetched),
 stores them one file per topic, and rebuilds:
 
     <out>/<competition>_all.txt              every topic, most recently active first
@@ -118,12 +119,17 @@ def main(argv: list[str] | None = None) -> int:
     api = KaggleApi()
     api.authenticate()
 
-    print(f"[{datetime.now():%Y-%m-%d %H:%M}] Checking '{args.competition}' ({len(state['topics'])} topics known) ...")
+    now = datetime.now()
+    last_run = state.get("last_run")
+    since = f"since last run {last_run[:16].replace('T', ' ')}" if last_run else "first run: all topics"
+    print(f"[{now:%Y-%m-%d %H:%M}] Checking '{args.competition}' ({len(state['topics'])} topics known, {since}) ...")
     # topics that failed last time may sit on older pages: scan everything once more
     full_scan = args.full_scan or bool(state.get("failed"))
     changed = find_changed_topics(api, args.competition, state["topics"], full_scan)
     if not changed:
         print("No new or updated topics.")
+        state["last_run"] = now.isoformat()
+        save_state(state_path, state)
         return 0
     print(f"{len(changed)} new or updated topics.")
 
@@ -146,12 +152,14 @@ def main(argv: list[str] | None = None) -> int:
         update_sections.append(f"[{status.upper()}]\n{text}")
 
     state["failed"] = failed
+    state["last_run"] = now.isoformat()
     save_state(state_path, state)
     if update_sections:
         stamp = datetime.now().strftime("%Y%m%d_%H%M")
         upd = out_dir / "updates" / f"{args.competition}_{stamp}.txt"
         upd.write_text(
             f"Competition: {args.competition}\nFetched: {datetime.now():%Y-%m-%d %H:%M}\n"
+            f"Period: {since}\n"
             f"New or updated topics: {len(update_sections)}\n\n" + "\n".join(update_sections),
             encoding="utf-8",
         )
