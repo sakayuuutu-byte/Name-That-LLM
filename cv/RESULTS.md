@@ -1161,3 +1161,16 @@ GLM rows accuracy 0.826 -> 0.891; other 16 classes BA 0.694 -> 0.702
   ("zero-non-GLM-noise marginal"). The member then only says GLM-5.3 / GLM-Flash / not GLM.
 - Caveats: alpha was picked from a grid (but the trend is monotone and both sets improve); 46 GLM rows only;
   downstream stages (sibling residual, Kimi paired review in 0.785) were not re-run. Zero scoring-time cost (one constant).
+
+## Stage-1 bulk: kimi-k3 (300 passages on the 150 reconstructed host prompts x 2, $0.0114 each)
+- hostlike AUC 0.621 (n 300; luna R 0.647, glm-flash R 0.596). 299/300 finish "stop".
+- exp39 dose (kimi "vs rest" specialist, prompt-held-out CV on train, gap B - A over 15 splits):
+```
+extra                       n/fold   AUC all gap (B>A)     AUC vs confusers gap (B>A)
+markbarney (1/prompt)        ~119    +0.0074 (11/15)       +0.0073 (11/15)
+ours rep0 (1/prompt)         ~120    +0.0045 (10/15)       +0.0021 (10/15)
+ours rep0+1 (2/prompt)       ~240    +0.0099 ( 8/15)       +0.0090 (11/15)
+markbarney + ours            ~359    +0.0116 ( 9/15)       +0.0104 (11/15)
+```
+- Kimi: a slow rise with dose, but every gap sits within ~1 sd of zero. Not beyond noise; more Kimi data is not a
+  good use of money. (Qwen: see its own run.)
