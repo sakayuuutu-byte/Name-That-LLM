@@ -29,6 +29,8 @@ ap.add_argument("--epochs", type=float, default=1.0)
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--cpu", action="store_true")
 ap.add_argument("--limit", type=int, default=0, help="code check: use only this many pool rows")
+ap.add_argument("--labels", default="gemini-3.1-pro-preview,gemini-3.6-flash,gemini-3.7-flash,gemini-3.8-flash",
+                help="comma list of the classes to tell apart, e.g. gemini-3.7-flash,gemini-3.8-flash for a pair reader")
 a = ap.parse_args()
 
 T0 = time.time()
@@ -53,9 +55,10 @@ if not cuda and not a.cpu:
 random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
 
 # ---------------- data ----------------
-LABELS = ["gemini-3.1-pro-preview", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.8-flash"]
+LABELS = a.labels.split(",")
 L2I = {l: i for i, l in enumerate(LABELS)}
 pool = pd.read_parquet(a.pool)
+pool = pool[pool.model.isin(LABELS)].reset_index(drop=True)
 if a.limit:
     pool = pool.groupby(["model", "hold"]).head(max(4, a.limit // 8)).reset_index(drop=True)
 train = pd.read_csv(a.train_csv)
@@ -234,14 +237,20 @@ else:
 # ---------------- 2. check on held-out pool prompts, then predict every train.csv row ----------------
 lp_ho = predict(HO)
 ba_ho = ba(y[HO], lp_ho.argmax(1))
-log(f"held-out pool check (4 Gemini classes, chance 0.25): BA {ba_ho:.4f} on {len(HO)} rows")
+log(f"held-out pool check ({len(LABELS)} classes, chance {1 / len(LABELS):.2f}): BA {ba_ho:.4f} on {len(HO)} rows")
 t = time.time()
 lp_te = predict(TE)
 np.savez(os.path.join(a.out, "gemini_train_lp.npz"), ids=train.id.to_numpy().astype(str), lp=lp_te, labels=np.array(LABELS))
 gm = train.model.isin(LABELS).to_numpy()
 ba_tr = ba(train.model[gm].map(L2I).to_numpy(), lp_te[gm].argmax(1))
 log(f"train.csv Gemini rows (never trained on): BA {ba_tr:.4f} on {gm.sum()} rows ({(time.time() - t) / 60:.1f} min for all {len(TE)} rows)")
-rep = dict(ba_pool_heldout=round(ba_ho, 4), ba_train_gemini=round(ba_tr, 4), args=vars(a), minutes_this_run=round((time.time() - T0) / 60, 1))
+pair = {}
+if len(LABELS) == 2:  # pair reader: AUC of "first label" on held-out pool rows and on the host's train rows
+    from sklearn.metrics import roc_auc_score
+    pair["auc_pool_heldout"] = round(float(roc_auc_score(y[HO] == 0, lp_ho[:, 0] - lp_ho[:, 1])), 4)
+    pair["auc_train_host"] = round(float(roc_auc_score(train.model[gm].to_numpy() == LABELS[0], lp_te[gm, 0] - lp_te[gm, 1])), 4)
+    log("pair AUC:", pair, "(the 0.780-line stack has 0.713 on the host's 3.7 vs 3.8 rows; beat it to continue)")
+rep = dict(ba_pool_heldout=round(ba_ho, 4), ba_train_gemini=round(ba_tr, 4), **pair, args=vars(a), minutes_this_run=round((time.time() - T0) / 60, 1))
 json.dump(rep, open(os.path.join(a.out, "report.json"), "w"), indent=1)
 log("ALL DONE:", json.dumps({k: v for k, v in rep.items() if k != "args"}))
 log(f"send these files: {a.out}/gemini_train_lp.npz, {a.out}/report.json, {a.out}/log.txt")
