@@ -1115,3 +1115,19 @@ Flash gate changed 0 rows.
   - Not worth training on; the NC licence is a second problem.
 - So no untapped host-like data exists. The lever that only we can pull is our own generation with the host's prompt style (exp34: reconstructed host prompts bring style AUC to 0.59-0.69, from 0.72-0.78 for the pool). stage1/pilot.py is ready; `models` resolves all 8 targets (no spend). Prices per M output tokens: luna $1.2, terra $12, sol $30, Gemini 3.6/3.8 Flash $3.75, GLM $0.25-1.55, Kimi $15.9.
 - Open rule question before training on our own generations: whether external data must be published (competition rules on external data).
+
+## exp39 (12/30): extra passages on the host's prompts -> better one-label specialist? (cv/exp39_extra_passages_cv.py)
+Free test before paying for stage-1 bulk data. Extra = markbarney/ntl-matched-passages-four-models (1 passage per
+reconstructed train prompt, ~150 per label). Prompt-held-out CV on train.csv (GroupKFold by prompt, 5 folds x 3 shuffles);
+"L vs rest" char 2-5 TF-IDF LR; A = train only, B = train + extra of label L on training-fold prompts only.
+```
+label              AUC vs all: A -> B (gap, B>A splits)     AUC vs confusers: A -> B (gap, B>A)
+qwen3.8-max        0.792 -> 0.818 (+0.026, 14/15)            0.735 -> 0.758 (+0.023, 13/15)
+kimi-k3            0.780 -> 0.788 (+0.007, 11/15)            0.819 -> 0.827 (+0.007, 11/15)
+gemini-3.8-flash   0.903 -> 0.912 (+0.009, 14/15)            0.550 -> 0.555 (+0.005, 10/15)
+gemini-3.7-flash   0.915 -> 0.921 (+0.006, 10/15)            0.578 -> 0.581 (+0.003,  9/15)
+```
+- Qwen: clear gain from ~doubling its host-prompt data. Kimi: small, not clearly beyond noise. Gemini 3.7 vs 3.8 stays near 0.55-0.58.
+- This is specialist AUC, not BA of the 0.780 stack. Fresh data has 0 qwen rows and 21 kimi rows, so the stack-level gain
+  cannot be measured on fresh data for qwen; it has to come from prompt-held-out CV on train.
+- Generation cost per passage (from this dataset's reasoning tokens): kimi ~700 tokens x $15.9/M ~ $0.011, qwen ~2,200 x $6/M ~ $0.013.
