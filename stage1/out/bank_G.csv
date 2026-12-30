@@ -1,0 +1,61 @@
+bank_id,prompt,topic
+G000,Explain prion misfolding and propagation.,prion misfolding and propagation
+G001,Explain sonoluminescence.,sonoluminescence
+G002,Explain Goodhart's law.,Goodhart's law
+G003,Explain kintsugi aesthetic philosophy.,kintsugi aesthetic philosophy
+G004,Explain tidal locking of exoplanets.,tidal locking of exoplanets
+G005,Explain synaptic pruning in adolescent brain development.,synaptic pruning in adolescent brain development
+G006,Explain Nebra Sky Disc.,Nebra Sky Disc
+G007,Explain ant colony optimization and swarm intelligence.,ant colony optimization and swarm intelligence
+G008,Explain stellar nucleosynthesis.,stellar nucleosynthesis
+G009,Explain small-world network model.,small-world network model
+G010,Explain quantum magnetoreception in bird navigation.,quantum magnetoreception in bird navigation
+G011,Explain Simpson's paradox in statistics.,Simpson's paradox in statistics
+G012,Explain Gettier problem in epistemology.,Gettier problem in epistemology
+G013,Explain decipherment of Linear B by Michael Ventris.,decipherment of Linear B by Michael Ventris
+G014,Explain gravitational lensing and Einstein rings.,gravitational lensing and Einstein rings
+G015,Explain Byzantine Generals Problem in distributed computing.,Byzantine Generals Problem in distributed computing
+G016,Explain K-Pg boundary iridium anomaly and mass extinction.,K-Pg boundary iridium anomaly and mass extinction
+G017,Explain chemistry and sensory experience of petrichor.,chemistry and sensory experience of petrichor
+G018,Explain Jevons paradox in economics and energy use.,Jevons paradox in economics and energy use
+G019,Explain Capgras delusion and neuroanatomy of recognition.,Capgras delusion and neuroanatomy of recognition
+G020,Explain Eternalism and the block universe.,Eternalism and the block universe
+G021,Explain prosopagnosia and facial recognition.,prosopagnosia and facial recognition
+G022,Explain acoustic dispersion of cracking lake ice.,acoustic dispersion of cracking lake ice
+G023,Explain the Sorites paradox.,the Sorites paradox
+G024,Explain chaos theory and the Lorenz attractor.,chaos theory and the Lorenz attractor
+G025,Explain chromatophores and cephalopod camouflage.,chromatophores and cephalopod camouflage
+G026,Explain kintsugi and the aesthetics of repair.,kintsugi and the aesthetics of repair
+G027,Explain the decipherment of Linear B.,the decipherment of Linear B
+G028,Explain petrichor and the human perception of geosmin.,petrichor and the human perception of geosmin
+G029,Explain superfluidity in liquid helium.,superfluidity in liquid helium
+G030,Explain 1815 eruption of Mount Tambora and the Year Without a Summer.,1815 eruption of Mount Tambora and the Year Without a Summer
+G031,Explain Chladni figures and cymatics.,Chladni figures and cymatics
+G032,Explain petrichor and geosmin.,petrichor and geosmin
+G033,Explain self-healing ancient Roman seawater concrete.,self-healing ancient Roman seawater concrete
+G034,Explain mechanical watch movements and tourbillons.,mechanical watch movements and tourbillons
+G035,Explain tidal locking of moons.,tidal locking of moons
+G036,Explain multi-generational migration of monarch butterflies.,multi-generational migration of monarch butterflies
+G037,Explain ferrofluids in magnetic fields.,ferrofluids in magnetic fields
+G038,Explain Superfluidity and macroscopic quantum behavior in Helium II.,Superfluidity and macroscopic quantum behavior in Helium II
+G039,Explain Preservation of ancient bog bodies in peat bogs.,Preservation of ancient bog bodies in peat bogs
+G040,Explain Tidally locked exoplanets and twilight boundary zones.,Tidally locked exoplanets and twilight boundary zones
+G041,Explain Prion misfolding and infectious protein propagation.,Prion misfolding and infectious protein propagation
+G042,Explain Stellar nucleosynthesis and cosmic elemental origins.,Stellar nucleosynthesis and cosmic elemental origins
+G043,Explain Quantum tunneling through potential barriers.,Quantum tunneling through potential barriers
+G044,Explain Higher-dimensional projection in Flatland.,Higher-dimensional projection in Flatland
+G045,Explain Troglomorphic regressive evolution in subterranean fauna.,Troglomorphic regressive evolution in subterranean fauna
+G046,Explain Spontaneous pendulum clock synchronization.,Spontaneous pendulum clock synchronization
+G047,Explain Neuroscience of general anesthesia and conscious interruption.,Neuroscience of general anesthesia and conscious interruption
+G048,Explain the Gettier problem.,the Gettier problem
+G049,Explain gravitational lensing.,gravitational lensing
+G050,Explain bacterial quorum sensing.,bacterial quorum sensing
+G051,Explain kintsugi aesthetic.,kintsugi aesthetic
+G052,Explain Cantor's diagonal argument.,Cantor's diagonal argument
+G053,Explain Doggerland submerged landscape.,Doggerland submerged landscape
+G054,Explain Capgras delusion.,Capgras delusion
+G055,Explain banded iron formations.,banded iron formations
+G056,Explain Foucault's Panopticon.,Foucault's Panopticon
+G057,Explain Von Neumann probes.,Von Neumann probes
+G058,Explain Jakob von Uexküll's concept of Umwelt.,Jakob von Uexküll's concept of Umwelt
+G059,Explain general anesthesia and the temporary extinction of consciousness.,general anesthesia and the temporary extinction of consciousness
