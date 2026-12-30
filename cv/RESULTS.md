@@ -1095,3 +1095,13 @@ Flash gate changed 0 rows.
 **The typography loss is most likely an artifact of the fresh data.** Rate of passages with a curly apostrophe, train vs fresh: gemini-3.1-pro 0.06 vs 0.20, gemini-3.8-flash 0.25 vs 0.42, gemini-3.6-flash 0.19 vs 0.34, kimi-k3 0.32 vs 0.05. Fresh Gemini text looks like host Kimi in typography. The fresh generations do not keep the host's typography, so a typography stage cannot be judged on them.
 **Lock:** +0.021 over final with no-Kimi at t 0.7. Without the typography rows it is −0.003 (13 rows: 8 right before, 2 right after, but the 2 are small GLM-flash class rows). Its gain came from undoing typography moves. **No evidence for the lock on the hidden test.**
 **What holds:** the GLM stage is a large, clear win. Kimi apply, GPT class-tag and ATLAS are each within ±0.006 and none is clearly below zero. Decision: do not add the lock. no-Kimi is at best neutral (8 rows). The no-Kimi LB test on 0.764 still tells us whether the Kimi apply matters on the real test.
+
+## 12/30: board, 0.785 line, and what GPU training has (not) done publicly
+- Full public board 12/30: 12,170 teams; top 10% (rank 1,217) = 0.780; 745 teams tie at 0.780, about 860 above it; 0.783: 261 teams, 0.785: 233.
+- gatewood 0.785 = 0.780 + strong class balance (sinkhorn 0.75 / target 1.0, = 0.783) + paired Kimi review (Kimi and GLM token summaries, small LR, 0.90 of the Kimi shift). It also has an 8.5 h supervisor with per-stage checkpoints; the pair reader is written but not run.
+- Remaining fresh errors of the 0.780 copy: 66% within family (GPT-5.6 terra/luna/sol, Gemini flash versions, Opus 4.8 vs Fable).
+- Public GPU-training evidence:
+  - mizuno0522 trained 8 own two-stage LoRAs (OOF 0.57-0.59): none raised the LB.
+  - longkang2132 (CC0 Colab Bi-Cluster runners, exp089 on a 1,800-row 18-class vault): readers 2→3→4→5 give 0.641→0.648→0.650/0.656→0.658; public Phi-4 specialists (claude_glm, gpt, gemflash) add 0.000 BA.
+  - Compute is not the bottleneck; more readers give diminishing gains. The open question is host-like labelled data for training.
+- GLM lever: notebook sakayuya/ntl-diag-glm-fresh-do-not-select (V1 at full coverage on fresh, raw member scores); offline tuner cv/exp38_glm_lever.py.
