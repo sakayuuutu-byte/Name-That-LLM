@@ -1273,3 +1273,16 @@ alone BA: gemma 0.681  mistral 0.682  phi4 0.682  q14 0.681  olmo 0.667
 - droak12 (#773662): differences across four open models' likelihoods separate GLM/Flash/Kimi/Qwen authorship
   (AUC 0.94-0.99 vs 0.73-0.91 for own-model scores); no LB gain shown (Kimi features: 0.773 / 0.764 on a 0.780 base).
 - Joint assignment in prompt groups (+0.2 in CV, #774750) is already in the pipeline; test has 1-3 answers per prompt.
+
+## exp44 (12/31): which base members can go to save time? (fresh hold-out, alpha1 diag, CPU)
+Base blend rebuilt from fresh_members.npz (matches the saved base logits on 1753/1753 argmax). Drop one member, weak Sinkhorn:
+```
+drop r27 (Qwen3.8-27B, ~50 min at 4k rows)  -0.0186 [90% -0.0324, -0.0054]  -> keep, it is the strongest base member
+drop deb  +0.0003 [-0.0077, +0.0074]   (1 min, irrelevant)    drop svc4 -0.0021   drop tfidf +0.0033   drop distort +0.0042 (all noise)
+```
+Runtime of our 0.780 copy (fast disk, 1,753 rows): r27 23 min, Bi-Cluster x4 52 min, GLM int4 13 min + Flash 51 min,
+Kimi 44 min (compute-bound: deq 2017 s of 2276 s, read wait 3 s), rest < 10 min. Estimate at 4,000 rows: ~5.8 h on a fast host.
+Correction to the digest above: there is no post-deadline re-run (#773649, Overview). Each submission's private score is
+fixed by its own run, so disk speed only matters for submissions still to be made. Use: submit the final notebook more than
+once and keep the run with the higher public score when the gap is >= 0.010 (the low mode, likely a stage that fell back);
+within 0.004 it is noise.
