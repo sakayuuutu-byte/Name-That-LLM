@@ -1332,3 +1332,9 @@ The original adapter dataset is no longer reachable (inputs list returns ""); tw
 (kaijunlin404/ntl-clm14-c1-by-chelseathng-mirror, meowbeatz/ntl-clm14-c1-cc-by-sa) are byte-identical
 (adapter_c1.safetensors sha256 2e937307...). Our copy points wr_dir to the kaijunlin404 mirror, Sinkhorn 0.75/1.0 -> 0.30/0.35
 (its own assert updated). Private sakayuya/ntl-copy-796-weak-balance, preview run complete (writer model loads and reads).
+
+## LB 12/31
+- g37bias (0.780 copy + 3.7 bias +0.5): 0.779 (vs 0.780; noise).
+- gemtrio (0.780 copy + Gemini trio TF-IDF w 0.1): status complete, public score empty at 14:00 UTC.
+- copy of 0.796 with weak balancing + mirror adapter: 0.764 (title 0.796). Cause not known: weak balancing on a line
+  tuned with 0.75/1.0, a late stage falling back (the 0.014-0.017 "low mode"), or the title not reproducing.
