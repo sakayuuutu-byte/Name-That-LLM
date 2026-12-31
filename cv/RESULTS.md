@@ -1286,3 +1286,19 @@ Correction to the digest above: there is no post-deadline re-run (#773649, Overv
 fixed by its own run, so disk speed only matters for submissions still to be made. Use: submit the final notebook more than
 once and keep the run with the higher public score when the gap is >= 0.010 (the low mode, likely a stage that fell back);
 within 0.004 it is noise.
+
+## Stage 0 recipe search (12/31): which request settings make API text look like the host's? (spent $3.88; total $13.71)
+exp45 (free, Open Pool by gen_route x gen_reasoning, flags/proxy excluded, host-vs-recipe AUC, 0.5 = like host):
+best per model: gemini-3.6 0.746 (dify), 3.7 0.721 (openrouter|default), 3.8 0.763 (vertex-ai|default); luna 0.694, sol 0.772,
+terra 0.707 (openai-batch); fable 0.543, opus-5 0.600 (anthropic-batch|default); kimi 0.690. Gemini routes with reasoning
+"provider default" carry em dashes (0.15-0.30), the host's Gemini has none (0/150, 1/150, 0/150).
+Our earlier Gemini pilot was broken: 40% finish=length (max_tokens 4000 eaten by thinking). Fixed with max_tokens 8000.
+exp46 (paid, same 40 host prompts for every cell, n ~35-40 so +-0.05 noise; "+nodash" = passages with an em dash dropped):
+```
+gemini-3.6  default 0.596  default+nodash 0.516   low 0.717  low+nodash 0.626
+gemini-3.7  default 0.796  default+nodash 0.788   low 0.770  low+nodash 0.679      <- no setting gets 3.7 close
+gemini-3.8  default 0.633  default+nodash 0.578   low 0.669  low+nodash 0.602
+luna  default 0.744 low 0.684 off 0.670 | sol default 0.626 off 0.751 | terra default 0.718 off 0.666  (no clear winner)
+```
+Gate (<= 0.65): gemini-3.6 and 3.8 pass with default reasoning + no-dash filter (~$0.013 per passage); 3.7 fails;
+GPT trio borderline (and the stack already separates it, pairwise AUC 0.94-0.97).

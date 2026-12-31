@@ -15,15 +15,17 @@ tr = pd.read_csv(sys.argv[1]); FH = style.features(tr.text)
 r = pd.read_csv(os.path.join(H, "recipe.csv")); r = r[r.finish == "stop"]
 cv = StratifiedKFold(5, shuffle=True, random_state=0)
 print("model              variant   n   AUC    em-dash(host)  words  $/passage")
+r2 = r[~r.text.str.contains("—") & r.model.str.startswith("gemini")].assign(variant=lambda d: d.variant + "+nodash")
+r = pd.concat([r, r2])
 for (m, v), g in r.groupby(["model", "variant"]):
     if len(g) < 30:
         continue
     h = FH[tr.model.values == m].values; G = style.features(g.text).values
     X = np.vstack([h, G]); y = np.r_[np.ones(len(h)), np.zeros(len(G))]
     aucs = []
-    for seed in range(5):
+    for seed in range(10):
         p = cross_val_predict(make_pipeline(StandardScaler(), LogisticRegression(C=0.3, max_iter=2000, class_weight="balanced")),
                               X, y, cv=StratifiedKFold(5, shuffle=True, random_state=seed), method="predict_proba")[:, 1]
         aucs.append(roc_auc_score(y, p))
-    print(f"{m:18s} {v:8s} {len(g):3d}  {np.mean(aucs):.3f}  {g.text.str.contains('—').mean():.2f} ({tr.text[tr.model == m].str.contains('—').mean():.2f})"
+    print(f"{m:18s} {v:14s} {len(g):3d}  {np.mean(aucs):.3f}  {g.text.str.contains('—').mean():.2f} ({tr.text[tr.model == m].str.contains('—').mean():.2f})"
           f"   {g.text.str.split().str.len().mean():5.0f}  {g.cost.mean():.4f}")

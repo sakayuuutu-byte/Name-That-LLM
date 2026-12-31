@@ -1,0 +1,20 @@
+model              variant   n   AUC    em-dash(host)  words  $/passage
+gemini-3.6-flash   default         39  0.596  0.13 (0.00)     109  0.0139
+gemini-3.6-flash   default+nodash  34  0.516  0.00 (0.00)      97  0.0134
+gemini-3.6-flash   low             40  0.717  0.17 (0.00)     112  0.0091
+gemini-3.6-flash   low+nodash      33  0.626  0.00 (0.00)      98  0.0088
+gemini-3.7-flash   default         39  0.796  0.10 (0.01)     109  0.0122
+gemini-3.7-flash   default+nodash  35  0.788  0.00 (0.01)      98  0.0113
+gemini-3.7-flash   low             40  0.770  0.23 (0.01)     111  0.0059
+gemini-3.7-flash   low+nodash      31  0.679  0.00 (0.01)      94  0.0060
+gemini-3.8-flash   default         39  0.633  0.13 (0.00)     109  0.0115
+gemini-3.8-flash   default+nodash  34  0.578  0.00 (0.00)     100  0.0105
+gemini-3.8-flash   low             40  0.669  0.17 (0.00)     111  0.0073
+gemini-3.8-flash   low+nodash      33  0.602  0.00 (0.00)     102  0.0072
+gpt-5.6-luna       default         40  0.744  0.28 (0.37)     111  0.0010
+gpt-5.6-luna       low             40  0.684  0.35 (0.37)     114  0.0007
+gpt-5.6-luna       off             40  0.670  0.42 (0.37)     116  0.0002
+gpt-5.6-sol        default         40  0.626  0.23 (0.27)     112  0.0185
+gpt-5.6-sol        off             40  0.751  0.28 (0.27)     117  0.0049
+gpt-5.6-terra      default         40  0.718  0.25 (0.23)     111  0.0072
+gpt-5.6-terra      off             40  0.666  0.47 (0.23)     113  0.0019
