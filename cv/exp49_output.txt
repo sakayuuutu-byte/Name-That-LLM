@@ -1,0 +1,8 @@
+stack BA 0.7969; Gemini trio confusion (rows = truth, cols = predicted trio / other):
+  gemini-3.6-flash   [128, 9, 7] other 6
+  gemini-3.7-flash   [17, 67, 60] other 6
+  gemini-3.8-flash   [8, 33, 106] other 3
+arm P  : spec 3.7-vs-3.8 AUC 0.515 | nested BA 0.7969 (+0.0000) betas [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] | trio recall [0.853 0.447 0.707] (stack [0.853 0.447 0.707])
+arm PO : spec 3.7-vs-3.8 AUC 0.512 | nested BA 0.7969 (+0.0000) betas [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] | trio recall [0.853 0.447 0.707] (stack [0.853 0.447 0.707])
+arm PT : spec 3.7-vs-3.8 AUC 0.523 | nested BA 0.7962 (-0.0007) betas [np.float64(0.0), np.float64(0.0), np.float64(0.1), np.float64(0.0), np.float64(0.0)] | trio recall [0.853 0.433 0.707] (stack [0.853 0.447 0.707])
+arm POT: spec 3.7-vs-3.8 AUC 0.523 | nested BA 0.7969 (+0.0000) betas [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)] | trio recall [0.853 0.447 0.707] (stack [0.853 0.447 0.707])

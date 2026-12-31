@@ -1,0 +1,3 @@
+3.6 vs 3.8: host-CV 0.713 | pool 0.808 | ours(other prompts, n=526) 0.742 | pool+ours 0.823 | ours same prompts (leaky) 0.841
+3.6 vs 3.7: host-CV 0.668 | pool 0.807 | ours(other prompts, n=485) 0.676 | pool+ours 0.816 | ours same prompts (leaky) 0.762
+3.7 vs 3.8: host-CV 0.559 | pool 0.533 | ours(other prompts, n=489) 0.452 | pool+ours 0.521 | ours same prompts (leaky) 0.514

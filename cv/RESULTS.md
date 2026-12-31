@@ -1302,3 +1302,17 @@ luna  default 0.744 low 0.684 off 0.670 | sol default 0.626 off 0.751 | terra de
 ```
 Gate (<= 0.65): gemini-3.6 and 3.8 pass with default reasoning + no-dash filter (~$0.013 per passage); 3.7 fails;
 GPT trio borderline (and the stack already separates it, pairwise AUC 0.94-0.97).
+
+## Stage 1 Gemini (12/31): 1,760 passages on the 150 host prompts x 4 ($20.05; total $33.76) -> no gain on the key pair
+Data: stage1/out/gbulk.csv (3.6 default 599, 3.8 default 600, 3.7 low 561; ~13-22% have an em dash and are dropped).
+exp48 (char TF-IDF, pairwise, trained on our passages of the OTHER half of the prompts -> host rows):
+```
+pair       host-CV  pool  ours(other prompts)  pool+ours  ours same prompts (leaky)
+3.6 v 3.8  0.713    0.808 0.742                0.823      0.841
+3.6 v 3.7  0.668    0.807 0.676                0.816      0.762
+3.7 v 3.8  0.559    0.533 0.452                0.521      0.514
+```
+exp49 (trio specialist inside the tbn stack, nested beta): +0.0000 for every arm (beta 0). The stack's Gemini errors are
+3.7<->3.8 (60 of 150 3.7 rows -> 3.8, 33 of 150 3.8 -> 3.7); 3.6 is already at 0.85 recall. Our data helps only 3.6,
+where there is little to gain, and our 3.7 (the class we could not match, stage-0 AUC 0.68-0.80) points the wrong way
+(0.452). Shallow features cannot separate 3.7 from 3.8 at all; only LLM readers do (stack 0.713, our 8B pair reader 0.673).

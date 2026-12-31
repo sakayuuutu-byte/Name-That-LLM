@@ -77,9 +77,13 @@ class Spend:
         self.cap, self.path = cap, os.path.join(OUT, "spend.json")
         self.total = json.load(open(self.path))["usd"] if os.path.exists(self.path) else 0.0
 
+    import threading as _t
+    _lock = _t.Lock()
+
     def add(self, usd):
-        self.total += usd
-        json.dump({"usd": round(self.total, 6)}, open(self.path, "w"))
+        with self._lock:
+            self.total += usd
+            json.dump({"usd": round(self.total, 6)}, open(self.path, "w"))
 
     def ok(self):
         return self.total < self.cap
@@ -265,6 +269,50 @@ def cmd_recipe(a):
     pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
 
 
+def cmd_gbulk(a):
+    """Stage 1 (12/31): all 150 host prompts x a.reps, one variant per model (MODEL:VARIANT), threaded -> out/gbulk.csv."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    spend = Spend(a.cap_usd); lock = threading.Lock()
+    rec = pd.read_csv(os.path.join(HERE, "data", "train_prompts_reconstructed.csv"))
+    path = os.path.join(OUT, "gbulk.csv")
+    done = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["key"])
+    have = set(done.key); rows = []
+    mv = [x.split(":") for x in a.models]
+    plan = []
+    for lab, v in mv:
+        for r in rec.itertuples():
+            for k in range(a.reps):
+                rng = random.Random(f"{r.prompt_id}|{k}")
+                plan.append((lab, v, f"R{r.prompt_id}", r.inferred_prompt, k, int(round(math.exp(rng.uniform(math.log(40), math.log(250)))))))
+    todo = [p for p in plan if f"{p[0]}|{p[1]}|{p[2]}|{p[4]}" not in have]
+    print(f"{len(plan)} planned, {len(todo)} to do; spent so far ${spend.total:.4f}, cap ${a.cap_usd}", flush=True)
+    slugs = {lab: resolve(catalog(), lab)[0]["id"] for lab, _ in mv}
+
+    def one(p):
+        lab, v, pid, prompt, k, n = p
+        with lock:
+            if not spend.ok():
+                return
+        _, prov, extra = TARGETS[lab]
+        try:
+            txt, served, prov_used, cost, fin = call(slugs[lab], prov, {**extra, **VARIANTS[v]}, prompt + SUFFIX.format(n=n),
+                                                     spend, max_tokens=8000)
+        except Exception as e:
+            print(f"  {lab} {pid} {k}: {type(e).__name__} {str(e)[:150]}", flush=True); return
+        with lock:
+            rows.append(dict(key=f"{lab}|{v}|{pid}|{k}", model=lab, variant=v, prompt_id=pid, rep=k, n_target=n, text=txt,
+                             served_model=served, provider=prov_used, cost=cost, finish=fin))
+            if len(rows) % 25 == 0:
+                pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+                print(f"  {len(rows)}/{len(todo)}  spent ${spend.total:.4f}", flush=True)
+
+    with ThreadPoolExecutor(a.workers) as ex:
+        list(ex.map(one, todo))
+    pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+    print(f"done {len(rows)} new rows, spent ${spend.total:.4f}", flush=True)
+
+
 def cmd_check(a):
     p = pd.read_csv(os.path.join(OUT, "passages.csv"))
     p = p[p.text.astype(str).str.split().str.len() >= 20]
@@ -280,14 +328,15 @@ def cmd_check(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["models", "prompts", "generate", "check", "bulk", "recipe"])
+    ap.add_argument("step", choices=["models", "prompts", "generate", "check", "bulk", "recipe", "gbulk"])
     ap.add_argument("--cap_usd", type=float, default=5.0)
     ap.add_argument("--n_prompts", type=int, default=60)
     ap.add_argument("--models", nargs="+", default=PILOT_MODELS)
     ap.add_argument("--train", default=os.path.join(HERE, "..", "train.csv"))
     ap.add_argument("--dry_run", action="store_true")
+    ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--variants", nargs="+", default=["default"])
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0, help="bulk: at most this many requests per model (probe)")
     a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
-    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check, "bulk": cmd_bulk, "recipe": cmd_recipe}[a.step](a)
+    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check, "bulk": cmd_bulk, "recipe": cmd_recipe, "gbulk": cmd_gbulk}[a.step](a)

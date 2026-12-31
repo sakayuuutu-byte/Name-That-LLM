@@ -1,0 +1,6 @@
+pool {'gemini-3.6-flash': 3000, 'gemini-3.7-flash': 3000, 'gemini-3.8-flash': 3000} | new {'gemini-3.8-flash': 527, 'gemini-3.6-flash': 513, 'gemini-3.7-flash': 439} | host 450
+new rows with a known prompt half: 1.0
+pool only       trio BA 0.531   3.7-vs-3.8 AUC 0.532
+new only        trio BA 0.447   3.7-vs-3.8 AUC 0.464
+pool + new      trio BA 0.520   3.7-vs-3.8 AUC 0.524
+pool + new x3   trio BA 0.518   3.7-vs-3.8 AUC 0.521
