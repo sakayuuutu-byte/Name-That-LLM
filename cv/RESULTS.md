@@ -1248,3 +1248,14 @@ BA with nested w on tbn: 0.7969 -> 0.7969 (w picked 0.0 in all 5 folds); 3.7 rec
 ```
 - 8B lifts the pair signal well above surface features (0.59 -> 0.67) but stays below what the stack already knows and
   overlaps with it. No gain. Gemini 3.7/3.8 stays a ceiling for us.
+
+## exp43 (12/31): 5th Bi-Cluster reader (OLMo-32B, public in stupidxie/ntl-v24-assets) -> hurts, drop
+Data: aryanawasthiteykik/ntl-frozen-features (12/29): 9,018 fresh passages (6,486 outside + 2,532 GLM/Qwen/Kimi from
+r0cking's harvest) with the five public readers' log-probs saved. CPU only.
+```
+alone BA: gemma 0.681  mistral 0.682  phi4 0.682  q14 0.681  olmo 0.667
+4 equal (the 0.780 set) 0.7107;  + olmo w 0.10 0.7095, w 0.20 0.7070, w 0.40 0.7045;  5 equal 0.7070
+5 vs 4, prompt-group bootstrap 90% [-0.0066, -0.0004]; both subsets worse (outside 0.781 -> 0.780, GLM/Qwen/Kimi 0.499 -> 0.488)
+```
+- OLMo is the weakest reader and adds nothing the other four lack; the 0.780 line was right to leave it out.
+- Self-training on test pseudo-labels (tbn OOF as test, prompt folds): -0.001..0.000. Dropped as well.
