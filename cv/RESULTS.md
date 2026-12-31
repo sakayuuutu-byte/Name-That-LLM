@@ -1259,3 +1259,17 @@ alone BA: gemma 0.681  mistral 0.682  phi4 0.682  q14 0.681  olmo 0.667
 ```
 - OLMo is the weakest reader and adds nothing the other four lack; the 0.780 line was right to leave it out.
 - Self-training on test pseudo-labels (tbn OOF as test, prompt folds): -0.001..0.000. Dropped as well.
+
+## Discussion digest 12/31 (latest 100 topics) and what it means for us
+- Score repeats are bimodal (siemmebrahtu #773045, Bao in #773665, tonylica #771189): same notebook within 0.004, or
+  0.014-0.017 lower (0.780 vs 0.764 for one ATLAS kernel). Likely cause: slow /kaggle/input (20-70 MB/s vs 250 MB/s)
+  makes a late stage miss the guard. katsudonchan (#774780): 0.785 scoring takes ~10 h; of three claims only
+  dennis6886's 0.785 ATLAS recipe reproduced exactly (0.790 -> 0.755, 0.783 -> 0.770).
+- anub365 (#773216): GLM stage is disk-bound (92% waiting; 433 GB read in 10,154 s on a slow host); rows barely change
+  the cost (whole model is streamed once; TOKEN_LIMIT 184k caps the rows in that single pass).
+- Our alpha1 fresh diag (1,753 rows, fast disk): r27 23 min, 4 Bi-Cluster readers ~50 min, GLM ~52 min, Kimi 44 min,
+  total 3.2 h. At 4,000 rows the token-bound parts roughly double (~6 h on a fast host); on a slow host GLM alone can take
+  ~3 h, so the Kimi review (worth ~0.007 on LB) is the stage at risk.
+- droak12 (#773662): differences across four open models' likelihoods separate GLM/Flash/Kimi/Qwen authorship
+  (AUC 0.94-0.99 vs 0.73-0.91 for own-model scores); no LB gain shown (Kimi features: 0.773 / 0.764 on a 0.780 base).
+- Joint assignment in prompt groups (+0.2 in CV, #774750) is already in the pipeline; test has 1-3 answers per prompt.
