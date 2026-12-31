@@ -1316,3 +1316,10 @@ exp49 (trio specialist inside the tbn stack, nested beta): +0.0000 for every arm
 3.7<->3.8 (60 of 150 3.7 rows -> 3.8, 33 of 150 3.8 -> 3.7); 3.6 is already at 0.85 recall. Our data helps only 3.6,
 where there is little to gain, and our 3.7 (the class we could not match, stage-0 AUC 0.68-0.80) points the wrong way
 (0.452). Shallow features cannot separate 3.7 from 3.8 at all; only LLM readers do (stack 0.713, our 8B pair reader 0.673).
+
+## exp50 (12/31): where the stack loses BA, and a 3.7 bias (tbn OOF, free)
+Loss per class = (1 - recall)/18: gemini-3.7 0.031 (60 of 150 -> 3.8), gpt-5.6-sol 0.017, fable 0.017, gemini-3.8 0.016,
+sonnet-5 0.013, gpt-5.5 / opus-4-8 / luna / terra 0.012 each. The 3.7/3.8 pair alone costs 0.047.
+Adding a constant to the 3.7 log-prob: +0.5 -> BA 0.7969 -> 0.7995 (3.7 recall 0.447 -> 0.660, 3.8 0.707 -> 0.573);
+nested over the 5 prompt folds: beta 0.5 in every fold, +0.0026. A free 18-class bias: -0.0033 (overfits).
+Our 0.780 pipeline on the fresh hold-out: 0 of 15 gemini-3.7 rows right (7 -> 3.8); too few rows to tune on.
