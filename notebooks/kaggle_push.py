@@ -55,6 +55,7 @@ def main():
             sys.exit(f"kernels/pull failed: {r}")
         m = r["metadata"]
     ds, kn, md = list(m.get("datasetDataSources") or []), list(m.get("kernelDataSources") or []), list(m.get("modelDataSources") or [])
+    ds = [s for s in ds if s]  # an input that was deleted or made private comes back as "" and fails the push
     if a.variant == "kimi":
         from make_kimi import UNUSED_INPUTS, KIMI_INPUTS
         gone = set(UNUSED_INPUTS)

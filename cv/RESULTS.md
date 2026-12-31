@@ -1323,3 +1323,12 @@ sonnet-5 0.013, gpt-5.5 / opus-4-8 / luna / terra 0.012 each. The 3.7/3.8 pair a
 Adding a constant to the 3.7 log-prob: +0.5 -> BA 0.7969 -> 0.7995 (3.7 recall 0.447 -> 0.660, 3.8 0.707 -> 0.573);
 nested over the 5 prompt folds: beta 0.5 in every fold, +0.0026. A free 18-class bias: -0.0033 (overfits).
 Our 0.780 pipeline on the fresh hold-out: 0 of 15 gemini-3.7 rows right (7 -> 3.8); too few rows to tune on.
+
+## 12/31: copy of the public 0.796 (areebbb "Six Replies, Four Readers") with weak balancing
+New over gatewood 0.785: last stage "writer LM" = Qwen3-14B-Base + chelseathng/ntl-clm14-c1 (18-author class-tagged LoRA,
+reads the passage under "Model: <author>" with up to 3 other answers to the same request as context; least certain rows
+first, stops at its deadline). Our 0.780 copy has the same idea only for the 4 GPT classes (clm_member.py, Qwen3-4B).
+The original adapter dataset is no longer reachable (inputs list returns ""); two independent mirrors
+(kaijunlin404/ntl-clm14-c1-by-chelseathng-mirror, meowbeatz/ntl-clm14-c1-cc-by-sa) are byte-identical
+(adapter_c1.safetensors sha256 2e937307...). Our copy points wr_dir to the kaijunlin404 mirror, Sinkhorn 0.75/1.0 -> 0.30/0.35
+(its own assert updated). Private sakayuya/ntl-copy-796-weak-balance, preview run complete (writer model loads and reads).
