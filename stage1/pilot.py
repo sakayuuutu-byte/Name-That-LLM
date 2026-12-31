@@ -36,6 +36,7 @@ TARGETS = {
     "gpt-5.6-luna":     (["openai/", "5.6", "luna"],  "OpenAI", {}),
     "gpt-5.6-terra":    (["openai/", "5.6", "terra"], "OpenAI", {}),
     "gemini-3.6-flash": (["google/", "3.6", "flash"], "Google AI Studio", {}),
+    "gemini-3.7-flash": (["google/", "3.7", "flash"], "Google AI Studio", {}),
     "gemini-3.8-flash": (["google/", "3.8", "flash"], "Google AI Studio", {}),
     "glm-5.3":          (["z-ai/", "5.3"],            "Z.AI", {}),
     "glm-5.3-flash":    (["z-ai/", "5.3", "flash"],   "Z.AI", {}),
@@ -225,6 +226,45 @@ def cmd_bulk(a):
     pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
 
 
+VARIANTS = {  # stage-0 recipe search (12/31): request fields per variant
+    "default": {},
+    "low": {"reasoning": {"effort": "low"}},
+    "off": {"reasoning": {"enabled": False}},
+}
+
+
+def cmd_recipe(a):
+    """Same host prompts (bank R) for every model x variant -> out/recipe.csv; key model|variant|pid."""
+    spend = Spend(a.cap_usd)
+    rec = pd.read_csv(os.path.join(HERE, "data", "train_prompts_reconstructed.csv")).sample(a.n_prompts, random_state=7)
+    path = os.path.join(OUT, "recipe.csv")
+    done = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame(columns=["key"])
+    have = set(done.key); rows = []
+    nwords = {r.prompt_id: int(round(math.exp(random.Random(int(str(r.prompt_id).lstrip("p")))
+                                               .uniform(math.log(40), math.log(250))))) for r in rec.itertuples()}
+    plan = [(lab, v, f"R{r.prompt_id}", r.inferred_prompt, nwords[r.prompt_id]) for lab in a.models for v in a.variants
+            for r in rec.itertuples()]
+    todo = [p for p in plan if f"{p[0]}|{p[1]}|{p[2]}" not in have]
+    print(f"{len(plan)} planned, {len(todo)} to do; spent so far ${spend.total:.4f}, cap ${a.cap_usd}")
+    slugs = {lab: resolve(catalog(), lab)[0]["id"] for lab in a.models}; print(slugs)
+    for i, (lab, v, pid, prompt, n) in enumerate(todo):
+        if not spend.ok():
+            print(f"CAP REACHED at ${spend.total:.4f}; stopping"); break
+        _, prov, extra = TARGETS[lab]
+        try:
+            txt, served, prov_used, cost, fin = call(slugs[lab], prov, {**extra, **VARIANTS[v]}, prompt + SUFFIX.format(n=n),
+                                                     spend, max_tokens=8000)
+        except Exception as e:
+            msg = getattr(getattr(e, "response", None), "text", str(e))
+            print(f"  {lab} {v} {pid}: {type(e).__name__} {str(msg)[:200]}"); continue
+        rows.append(dict(key=f"{lab}|{v}|{pid}", model=lab, variant=v, prompt_id=pid, n_target=n, text=txt,
+                         served_model=served, provider=prov_used, cost=cost, finish=fin))
+        if len(rows) % 10 == 0 or i == len(todo) - 1:
+            pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+            print(f"  {i+1}/{len(todo)}  spent ${spend.total:.4f}  last {lab}/{v} ${cost:.4f} {fin}")
+    pd.concat([done, pd.DataFrame(rows)]).to_csv(path, index=False)
+
+
 def cmd_check(a):
     p = pd.read_csv(os.path.join(OUT, "passages.csv"))
     p = p[p.text.astype(str).str.split().str.len() >= 20]
@@ -240,13 +280,14 @@ def cmd_check(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["models", "prompts", "generate", "check", "bulk"])
+    ap.add_argument("step", choices=["models", "prompts", "generate", "check", "bulk", "recipe"])
     ap.add_argument("--cap_usd", type=float, default=5.0)
     ap.add_argument("--n_prompts", type=int, default=60)
     ap.add_argument("--models", nargs="+", default=PILOT_MODELS)
     ap.add_argument("--train", default=os.path.join(HERE, "..", "train.csv"))
     ap.add_argument("--dry_run", action="store_true")
+    ap.add_argument("--variants", nargs="+", default=["default"])
     ap.add_argument("--reps", type=int, default=2)
     ap.add_argument("--limit", type=int, default=0, help="bulk: at most this many requests per model (probe)")
     a = ap.parse_args(); os.makedirs(OUT, exist_ok=True)
-    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check, "bulk": cmd_bulk}[a.step](a)
+    {"models": cmd_models, "prompts": cmd_prompts, "generate": cmd_generate, "check": cmd_check, "bulk": cmd_bulk, "recipe": cmd_recipe}[a.step](a)

@@ -1,0 +1,108 @@
+== gemini-3.6-flash (host em-dash 0.00)
+   AUC 0.746  n   1812  em-dash 0.00  dify | unknown
+   AUC 0.784  n    731  em-dash 0.00  vertex | default
+   AUC 0.788  n   9509  em-dash 0.00  ? | unknown
+   AUC 0.813  n    764  em-dash 0.00  Google AI Studio | low
+   AUC 0.830  n    276  em-dash 0.00  vertex_gemini | default
+   AUC 0.876  n   2182  em-dash 0.20  vertex | provider default
+   AUC 0.881  n   3954  em-dash 0.21  openrouter | provider default
+   AUC 0.911  n    248  em-dash 0.23  ? | 
+== gemini-3.7-flash (host em-dash 0.01)
+   AUC 0.721  n    263  em-dash 0.00  openrouter | default
+   AUC 0.745  n    704  em-dash 0.00  vertex | default
+   AUC 0.777  n   3418  em-dash 0.00  vertex-ai | default
+   AUC 0.779  n   2007  em-dash 0.00  ? | default
+   AUC 0.790  n    999  em-dash 0.15  Google | provider default
+   AUC 0.791  n    257  em-dash 0.00  vertex_gemini | default
+   AUC 0.856  n    233  em-dash 0.32  openrouter | 
+   AUC 0.875  n   2645  em-dash 0.30  vertex | provider default
+== gemini-3.8-flash (host em-dash 0.00)
+   AUC 0.763  n   3418  em-dash 0.00  vertex-ai | default
+   AUC 0.776  n   1572  em-dash 0.00  dify | unknown
+   AUC 0.786  n    763  em-dash 0.00  vertex | default
+   AUC 0.794  n    908  em-dash 0.00  Google AI Studio | default
+   AUC 0.795  n    583  em-dash 0.00  google-vertex/global/flex | medium
+   AUC 0.808  n   9693  em-dash 0.00  ? | unknown
+   AUC 0.810  n     91  em-dash 0.00  Google AI Studio | other
+   AUC 0.813  n    277  em-dash 0.00  vertex_gemini | default
+== gpt-5.6-luna (host em-dash 0.37)
+   AUC 0.694  n   8985  em-dash 0.41  openai-batch | provider default
+   AUC 0.757  n   1670  em-dash 0.25  dify | unknown
+   AUC 0.768  n    966  em-dash 0.31  openai/flex | default
+   AUC 0.777  n    991  em-dash 0.29  OpenAI | unknown
+   AUC 0.782  n   1000  em-dash 0.25  OpenAI | default
+   AUC 0.784  n    506  em-dash 0.25  ? | low
+   AUC 0.789  n   2221  em-dash 0.39  ? | unknown
+   AUC 0.801  n    250  em-dash 0.45  ? | 
+== gpt-5.6-sol (host em-dash 0.27)
+   AUC 0.772  n   8128  em-dash 0.32  openai-batch | provider default
+   AUC 0.788  n   1988  em-dash 0.18  dify | unknown
+   AUC 0.790  n    976  em-dash 0.18  openai/flex | default
+   AUC 0.794  n   2265  em-dash 0.25  ? | unknown
+   AUC 0.810  n    247  em-dash 0.29  ? | 
+   AUC 0.813  n    300  em-dash 0.13  OpenAI | unknown
+   AUC 0.816  n    998  em-dash 0.13  OpenAI | default
+   AUC 0.823  n   8872  em-dash 0.17  openai_codex | default
+== gpt-5.6-terra (host em-dash 0.23)
+   AUC 0.707  n   8890  em-dash 0.34  openai-batch | provider default
+   AUC 0.735  n   1861  em-dash 0.21  dify | unknown
+   AUC 0.777  n    974  em-dash 0.19  openai/flex | default
+   AUC 0.779  n    300  em-dash 0.20  OpenAI | unknown
+   AUC 0.783  n   2272  em-dash 0.27  ? | unknown
+   AUC 0.799  n    998  em-dash 0.20  OpenAI | default
+   AUC 0.801  n    507  em-dash 0.19  ? | low
+   AUC 0.808  n   8470  em-dash 0.27  openai_codex | default
+== claude-fable-5 (host em-dash 0.83)
+   AUC 0.543  n   4272  em-dash 0.79  anthropic-batch | default
+   AUC 0.638  n   2000  em-dash 0.85  Anthropic (Claude subscription, headless command line) | command-line 
+   AUC 0.641  n   2846  em-dash 0.85  anthropic | default
+   AUC 0.660  n    934  em-dash 0.65  openrouter | low
+   AUC 0.663  n   2603  em-dash 0.85  openrouter | provider default
+   AUC 0.681  n    957  em-dash 0.69  anthropic | low
+   AUC 0.689  n   2779  em-dash 0.92  anthropic-batch | provider default
+   AUC 0.691  n   1609  em-dash 0.80  anthropic-messages-api | unknown
+== claude-opus-5 (host em-dash 0.81)
+   AUC 0.600  n   1577  em-dash 0.78  anthropic-batch | default
+   AUC 0.636  n   4118  em-dash 0.69  ? | unknown
+   AUC 0.673  n    164  em-dash 0.70  ? | default
+   AUC 0.682  n   1991  em-dash 0.73  Anthropic (Claude subscription, headless command line) | command-line 
+   AUC 0.684  n   3258  em-dash 0.85  anthropic | default
+   AUC 0.691  n    320  em-dash 0.81  vertex_claude | default
+   AUC 0.703  n   1464  em-dash 0.84  anthropic-messages-api | default
+   AUC 0.704  n   2564  em-dash 0.85  anthropic-batch | provider default
+== claude-sonnet-5 (host em-dash 0.73)
+   AUC 0.655  n   4403  em-dash 0.88  anthropic-batch | default
+   AUC 0.665  n   3012  em-dash 0.68  claude_code_cli | default
+   AUC 0.666  n   3790  em-dash 0.80  anthropic | default
+   AUC 0.678  n   2784  em-dash 0.85  openrouter | provider default
+   AUC 0.690  n   1996  em-dash 0.77  Anthropic (Claude subscription, headless command line) | command-line 
+   AUC 0.725  n   2523  em-dash 0.87  anthropic-batch | provider default
+   AUC 0.743  n   5124  em-dash 0.67  ? | unknown
+   AUC 0.750  n   1484  em-dash 0.88  anthropic-messages-api | default
+== claude-opus-4-8 (host em-dash 0.63)
+   AUC 0.630  n   4311  em-dash 0.65  anthropic-batch | default
+   AUC 0.691  n   3017  em-dash 0.54  claude_code_cli | default
+   AUC 0.716  n   1998  em-dash 0.60  Anthropic (Claude subscription, headless command line) | command-line 
+   AUC 0.738  n   3769  em-dash 0.66  anthropic | default
+   AUC 0.750  n    406  em-dash 0.62  ? | default
+   AUC 0.756  n   5395  em-dash 0.51  ? | unknown
+   AUC 0.765  n   2831  em-dash 0.71  openrouter | provider default
+   AUC 0.765  n   2418  em-dash 0.69  anthropic-batch | provider default
+== claude-opus-4-6 (host em-dash 0.75)
+   AUC 0.647  n   4355  em-dash 0.80  anthropic-batch | default
+   AUC 0.669  n   2209  em-dash 0.68  anthropic-batch | provider default
+   AUC 0.681  n   3390  em-dash 0.77  anthropic | default
+   AUC 0.711  n   2535  em-dash 0.68  openrouter | provider default
+   AUC 0.715  n   2994  em-dash 0.67  claude_code_cli | default
+   AUC 0.728  n   1488  em-dash 0.81  anthropic-messages-api | default
+   AUC 0.729  n   1983  em-dash 0.80  Anthropic (Claude subscription, headless command line) | command-line 
+   AUC 0.735  n    319  em-dash 0.77  vertex_claude | default
+== kimi-k3 (host em-dash 0.52)
+   AUC 0.690  n   2241  em-dash 0.68  openrouter-moonshot | default
+   AUC 0.707  n   1976  em-dash 0.49  Moonshot AI | high
+   AUC 0.720  n    958  em-dash 0.47  openrouter | high
+   AUC 0.729  n    729  em-dash 0.51  moonshotai | high
+   AUC 0.751  n   6936  em-dash 0.78  openrouter | low
+   AUC 0.829  n   1803  em-dash 0.78  ? | unknown
+   AUC 0.847  n    155  em-dash 0.39  InferenceNet | off
+   AUC 0.885  n    251  em-dash 0.75  ? | 
