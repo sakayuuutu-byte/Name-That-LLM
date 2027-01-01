@@ -1388,3 +1388,14 @@ Second Kaggle run (sakayuya/ntl-diag-writer-tta-do-not-select) re-read the fresh
 | all3 | 0.6740 | 0.7318 | +0.003 [−0.005, +0.011] |
 
 Reversing mates changes the writer-alone answer on 83/1,185 rows (score sd 3.05), yet no variant beats the single read beyond noise. Mates help the writer alone (+0.048 over no mates) but the gain is absorbed by the fusion rule. Conclusion: TTA by re-ordering / dropping mates is not worth its GPU time. Fresh groups hold ≤4 passages, so TTA with different mate sets (possible on test, 6 per prompt) is untested.
+
+## exp57 — is the writer's fresh gain inflated by pool overlap? (2027-01-01)
+- Only 5 of 1,753 fresh rows are in the Open Pool (text match); the fresh set was built from rows outside it.
+- On the 1,748 rows outside the pool the public-settings gain is unchanged: +0.050 BA; accuracy +0.047 [+0.036, +0.059].
+  - kirderf rows: +0.055.
+  - coltondowning rows: +0.027, with n=238 (accuracy CI [−0.008, +0.059]).
+- The writer's gain is not a leakage artefact. Output: `cv/exp57_output.txt`.
+- exp57b: after the writer, 357 errors remain, and 282 of them (79%) are inside the true family.
+  - The largest confusion is gemini-3.8-flash read as gemini-3.7-flash (42 rows).
+  - The GPT 5.6 trio (luna/sol/terra) is next.
+  - This motivates plan B, a second writer trained to separate siblings (`docs/PLAN_B_WRITER_JA.md`).

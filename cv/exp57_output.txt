@@ -1,0 +1,11 @@
+fresh rows in the pool: 5 of 1753  (kirderf 5/1515, coltondowning 0/238)
+pool label agrees with fresh label: 1.0
+pool sources of the hits: {'seyitkaangunes/ntl-extra-api-passages': 2, 'willrice/name-that-llm-openrouter-harvest': 1, 'vbandaru/ntl-extra-passages-w05': 1, 'philipvallen/ntl-pools': 1}
+/usr/local/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+in pool                n=   5 classes>=5:  0 | BA 0.780 nan -> writer nan (+nan) | acc gain +0.000 [+0.000, +0.000] | writer-alone acc 1.000, base-table-alone acc 1.000
+not in pool            n=1748 classes>=5: 16 | BA 0.780 0.679 -> writer 0.729 (+0.050) | acc gain +0.047 [+0.036, +0.059] | writer-alone acc 0.745, base-table-alone acc 0.768
+kirderf not in pool    n=1510 classes>=5: 12 | BA 0.780 0.759 -> writer 0.814 (+0.055) | acc gain +0.050 [+0.038, +0.063] | writer-alone acc 0.776, base-table-alone acc 0.800
+coltondowning          n= 238 classes>=5: 12 | BA 0.780 0.598 -> writer 0.625 (+0.027) | acc gain +0.025 [-0.008, +0.059] | writer-alone acc 0.546, base-table-alone acc 0.567

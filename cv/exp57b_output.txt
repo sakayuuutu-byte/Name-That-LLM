@@ -1,0 +1,4 @@
+rows read 1753 of 1753
+errors 357 of 1753 | same family 282
+writer alone errors where truth was scored 439 of 1746 same family 324
+[('gemini-3.7-flash<-gemini-3.8-flash', 42), ('gemini-3.1-pro-preview<-gemini-3.6-flash', 22), ('gpt-5.6-luna<-gpt-5.6-terra', 21), ('gpt-5.6-sol<-gpt-5.6-luna', 19), ('gpt-5.6-luna<-gpt-5.6-sol', 17), ('gemini-3.7-flash<-gemini-3.6-flash', 15), ('gpt-5.6-sol<-gpt-5.6-terra', 14), ('gemini-3.1-pro-preview<-gemini-3.8-flash', 14), ('gemini-3.6-flash<-gemini-3.8-flash', 11), ('claude-fable-5<-claude-opus-4-8', 9), ('gpt-5.6-terra<-gpt-5.6-sol', 9), ('glm-5.3-flash<-kimi-k3', 8)]
