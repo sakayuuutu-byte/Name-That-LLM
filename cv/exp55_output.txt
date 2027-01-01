@@ -1,0 +1,7 @@
+eligible rows 1112, pairs 6672, rows whose true author is a candidate 1094
+start (0.780 final) 0.6795   public writer rule 0.7293
+stacker leaves  3 rounds 200: 0.7242  vs public rule -0.0051 [-0.0183, +0.0084]  answers differing from public rule 92
+stacker leaves  7 rounds 200: 0.7194  vs public rule -0.0099 [-0.0243, +0.0049]  answers differing from public rule 98
+stacker leaves  7 rounds 400: 0.7316  vs public rule +0.0023 [-0.0125, +0.0175]  answers differing from public rule 93
+stacker leaves 15 rounds 300: 0.7298  vs public rule +0.0005 [-0.0140, +0.0156]  answers differing from public rule 91
+logistic stacker: 0.7122  vs public rule -0.0171 [-0.0292, -0.0056]

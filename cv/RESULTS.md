@@ -1367,3 +1367,10 @@ Pseudo rows only where pipeline = writer alone (= base readers for agree3), conf
 by a margin delta. Over 96 settings per kind, **no setting beats the start even on all rows (optimistic best = no change)**.
 Nested: agree2/agree3 -0.004 [-0.013, 0.000]; vs train-only control -0.001 [-0.009, +0.005].
 Self-training of a TF-IDF member is not a way up here: the learner is far weaker than the teacher (0.21 alone on fresh).
+
+## exp55 (1/1): learned final decision for the writer stage (stacking / learning to rank) — no gain
+LightGBM on (row, candidate) pairs with pipeline + writer features, class-balanced, nested prompt-grouped 5 folds,
+1,112 eligible rows: -0.010 ... +0.002 vs the public hand rule (all intervals about +-0.015); logistic stacker -0.017.
+The true author is among the rule's candidates in 1,094 of 1,112 rows (98%): the candidate limit is not the bottleneck,
+and the hand rule is as good as a learned one with this much data. Gains must come from better writer scores
+(more or better reading), not from the decision layer.
