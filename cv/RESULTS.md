@@ -1360,3 +1360,10 @@ confidence >= t labelled by the pipeline (pseudo-label accuracy 0.90 at t 0.6 ..
   The pseudo model mostly learns the pipeline's own answers and pushes its mistakes on the unsure rows.
 - control (train-only TF-IDF, same blend): +0.010 [-0.002, +0.024], not beyond noise; TF-IDF alone scores 0.21 on fresh
   (fresh text style differs from the host's), and the base blend already has TF-IDF members. Not pursued.
+
+## exp54 (1/1): self-training with safeguards (agreement, class cap, no double counting) — drop it
+Pseudo rows only where pipeline = writer alone (= base readers for agree3), conf >= t, at most cap per class
+(pseudo-label accuracy 0.89-0.97); on unsure rows the pseudo TF-IDF only picks among the pipeline's top-k, and only
+by a margin delta. Over 96 settings per kind, **no setting beats the start even on all rows (optimistic best = no change)**.
+Nested: agree2/agree3 -0.004 [-0.013, 0.000]; vs train-only control -0.001 [-0.009, +0.005].
+Self-training of a TF-IDF member is not a way up here: the learner is far weaker than the teacher (0.21 alone on fresh).

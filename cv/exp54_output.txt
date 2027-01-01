@@ -1,0 +1,33 @@
+writer alone BA 0.6831, base readers 0.6707, pipeline 0.7293
+agree2 t 0.6 cap 15: 225 rows, 18 classes, accuracy 0.893
+agree2 t 0.6 cap 30: 416 rows, 18 classes, accuracy 0.906
+agree2 t 0.6 cap 60: 744 rows, 18 classes, accuracy 0.926
+agree2 t 0.8 cap 15: 194 rows, 15 classes, accuracy 0.923
+agree2 t 0.8 cap 30: 359 rows, 15 classes, accuracy 0.953
+agree2 t 0.8 cap 60: 614 rows, 15 classes, accuracy 0.964
+agree3 t 0.6 cap 15: 215 rows, 18 classes, accuracy 0.898
+agree3 t 0.6 cap 30: 404 rows, 18 classes, accuracy 0.913
+agree3 t 0.6 cap 60: 725 rows, 18 classes, accuracy 0.931
+agree3 t 0.8 cap 15: 192 rows, 14 classes, accuracy 0.927
+agree3 t 0.8 cap 30: 357 rows, 14 classes, accuracy 0.955
+agree3 t 0.8 cap 60: 612 rows, 14 classes, accuracy 0.967
+  ctrl fold 0: picked ('ctrl', 0.8, 3, 2.0)
+  ctrl fold 1: picked ('ctrl', 0.8, 3, 2.0)
+  ctrl fold 2: picked ('ctrl', 0.8, 3, 2.0)
+  ctrl fold 3: picked ('ctrl', 0.6, 3, 1.0)
+  ctrl fold 4: picked ('ctrl', 0.8, 3, 2.0)
+ctrl: best on all rows ('ctrl', 0.8, 3, 2.0) 0.7323; nested 0.7261 vs start 0.7293: -0.0032 [-0.0055, -0.0014]
+  agree2 fold 0: picked ('agree2', 15, 0.8, 3, 2.0)
+  agree2 fold 1: picked ('none',)
+  agree2 fold 2: picked ('none',)
+  agree2 fold 3: picked ('none',)
+  agree2 fold 4: picked ('none',)
+agree2: best on all rows ('none',) 0.7293; nested 0.7251 vs start 0.7293: -0.0042 [-0.0125, +0.0000]
+  agree3 fold 0: picked ('agree3', 15, 0.8, 3, 2.0)
+  agree3 fold 1: picked ('none',)
+  agree3 fold 2: picked ('none',)
+  agree3 fold 3: picked ('none',)
+  agree3 fold 4: picked ('none',)
+agree3: best on all rows ('none',) 0.7293; nested 0.7251 vs start 0.7293: -0.0042 [-0.0125, +0.0000]
+agree2 vs control (the pseudo-label effect): -0.0009 [-0.0089, +0.0046]
+agree3 vs control (the pseudo-label effect): -0.0009 [-0.0089, +0.0046]
