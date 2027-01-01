@@ -1374,3 +1374,17 @@ LightGBM on (row, candidate) pairs with pipeline + writer features, class-balanc
 The true author is among the rule's candidates in 1,094 of 1,112 rows (98%): the candidate limit is not the bottleneck,
 and the hand rule is as good as a learned one with this much data. Gains must come from better writer scores
 (more or better reading), not from the decision layer.
+
+## exp56 — writer test-time augmentation on fresh (2027-01-01)
+Second Kaggle run (sakayuya/ntl-diag-writer-tta-do-not-select) re-read the fresh rows with mates reversed (1,185 rows with ≥2 mates) and with no mates (1,575 rows). Averaged the writer scores (nanmean) and replayed the public decision rule (0.6/0.5/1.0/1.0/0.97/top6).
+
+| variant | writer alone | public rule | vs orig (95% bootstrap) |
+|---|---|---|---|
+| orig | 0.6831 | 0.7293 | — |
+| rev | 0.6682 | 0.7333 | +0.004 [−0.002, +0.012] |
+| nomate | 0.6348 | 0.7365 | +0.007 [−0.007, +0.022] |
+| orig+rev | 0.6758 | 0.7292 | −0.000 [−0.002, +0.002] |
+| orig+nomate | 0.6787 | 0.7305 | +0.001 [−0.007, +0.011] |
+| all3 | 0.6740 | 0.7318 | +0.003 [−0.005, +0.011] |
+
+Reversing mates changes the writer-alone answer on 83/1,185 rows (score sd 3.05), yet no variant beats the single read beyond noise. Mates help the writer alone (+0.048 over no mates) but the gain is absorbed by the fusion rule. Conclusion: TTA by re-ordering / dropping mates is not worth its GPU time. Fresh groups hold ≤4 passages, so TTA with different mate sets (possible on test, 6 per prompt) is untested.

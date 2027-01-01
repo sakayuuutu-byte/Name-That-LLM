@@ -1,0 +1,9 @@
+rows read 1753 of 1753
+rows with rev 1185, with nomate 1575
+rev - orig on the same rows: mean +0.126, sd 3.054 (log-prob units); writer-alone answer changes 83 of 1185
+orig         writer alone 0.6831 | with the public rule 0.7293  vs orig +0.0000 [+0.0000, +0.0000]
+rev          writer alone 0.6682 | with the public rule 0.7333  vs orig +0.0040 [-0.0021, +0.0121]
+nomate       writer alone 0.6348 | with the public rule 0.7365  vs orig +0.0072 [-0.0066, +0.0223]
+orig+rev     writer alone 0.6758 | with the public rule 0.7292  vs orig -0.0001 [-0.0024, +0.0022]
+orig+nomate  writer alone 0.6787 | with the public rule 0.7305  vs orig +0.0012 [-0.0072, +0.0108]
+all3         writer alone 0.6740 | with the public rule 0.7318  vs orig +0.0025 [-0.0049, +0.0108]
