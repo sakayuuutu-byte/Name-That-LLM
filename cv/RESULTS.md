@@ -1352,3 +1352,11 @@ Start point = our 0.780 final answers and base score table; true prompt groups (
   Gain comes from the other uncertain rows; with the 0.796 order it is full after ~800 of 1,753 rows (45%).
   The 0.797 interleaved order is not better here (equal or lower at every K).
 - Caveat: the adapter's training data are not published; if it saw kirderf/coltondowning passages the gain is optimistic.
+
+## exp53 (1/1): self-training (pseudo labels) on the fresh passages, after the writer stage — drop it
+Start 0.7293 (0.780 final + writer, exp51). char_wb 2-5 TF-IDF + LR on train.csv + fresh rows with pipeline
+confidence >= t labelled by the pipeline (pseudo-label accuracy 0.90 at t 0.6 ... 0.98 at t 0.95); blended into rows below t.
+- nested pseudo: **-0.012 [-0.024, -0.001]**; pseudo vs the same TF-IDF trained on train.csv only: **-0.023 [-0.037, -0.010]**.
+  The pseudo model mostly learns the pipeline's own answers and pushes its mistakes on the unsure rows.
+- control (train-only TF-IDF, same blend): +0.010 [-0.002, +0.024], not beyond noise; TF-IDF alone scores 0.21 on fresh
+  (fresh text style differs from the host's), and the base blend already has TF-IDF members. Not pursued.

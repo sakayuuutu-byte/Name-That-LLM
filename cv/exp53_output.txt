@@ -1,0 +1,34 @@
+pipeline answers reproduce exp51: 1.0000   BA 0.7293
+confidence quantiles [0.452 0.596 0.86  0.992 0.999]
+t 0.6: 1305 pseudo rows, pseudo-label accuracy 0.903
+t 0.8: 966 pseudo rows, pseudo-label accuracy 0.961
+t 0.9: 802 pseudo rows, pseudo-label accuracy 0.974
+t 0.95: 723 pseudo rows, pseudo-label accuracy 0.981
+TF-IDF alone on fresh: train-only 0.2099   t0.6 0.6387  t0.8 0.4747  t0.9 0.4242  t0.95 0.3953
+
+all rows (optimistic), best per kind:
+  ctrl   ('ctrl', 0.6, 0.5): 0.7398  (start 0.7293)
+  pseudo ('pseudo', 0.6, 0.5): 0.7339  (start 0.7293)
+  ctrl fold 0: picked ('ctrl', 0.6, 0.5)
+  ctrl fold 1: picked ('ctrl', 0.6, 0.5)
+  ctrl fold 2: picked ('ctrl', 0.6, 0.5)
+  ctrl fold 3: picked ('ctrl', 0.6, 0.5)
+  ctrl fold 4: picked ('ctrl', 0.6, 0.5)
+nested ctrl: 0.7398 vs start 0.7293: +0.0105 [-0.0023, +0.0240]
+  pseudo fold 0: picked ('pseudo', 0.6, 0.5)
+  pseudo fold 1: picked ('pseudo', 0.6, 1.0)
+  pseudo fold 2: picked ('pseudo', 0.95, 0.35)
+  pseudo fold 3: picked ('pseudo', 0.6, 0.5)
+  pseudo fold 4: picked ('pseudo', 0.6, 0.2)
+nested pseudo: 0.7171 vs start 0.7293: -0.0122 [-0.0235, -0.0009]
+pseudo vs control (the pseudo-label effect itself): -0.0228 [-0.0371, -0.0100]
+
+fixed settings, gain over start [90%]:
+  ctrl   t 0.8 w 0.2: +0.0019 [-0.0008, +0.0048]  changed 18
+  pseudo t 0.8 w 0.2: -0.0018 [-0.0070, +0.0029]  changed 25
+  ctrl   t 0.8 w 0.5: +0.0105 [-0.0023, +0.0240]  changed 63
+  pseudo t 0.8 w 0.5: -0.0032 [-0.0157, +0.0099]  changed 75
+  ctrl   t 0.9 w 0.2: +0.0019 [-0.0008, +0.0048]  changed 18
+  pseudo t 0.9 w 0.2: +0.0001 [-0.0049, +0.0048]  changed 22
+  ctrl   t 0.9 w 0.5: +0.0105 [-0.0023, +0.0240]  changed 63
+  pseudo t 0.9 w 0.5: -0.0026 [-0.0154, +0.0104]  changed 70
