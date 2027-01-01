@@ -1,0 +1,567 @@
+{
+ "time": "2027-01-01T10:59+00:00",
+ "top": [
+  {
+   "ref": "omerfarukmerey/0-797-retrained-readers-and-close-call-writer",
+   "title": "0.797 | Retrained Readers and Close-Call Writer",
+   "votes": 21,
+   "last_run": "2027-01-01T09:26",
+   "title_score": 0.797
+  },
+  {
+   "ref": "areebbb/0-796-six-replies-four-readers",
+   "title": "0.796 | Six Replies, Four Readers",
+   "votes": 371,
+   "last_run": "2026-12-30T20:04",
+   "title_score": 0.796
+  },
+  {
+   "ref": "dhananjayk2609/name-that-llm-style-fingerprints-llm-ensemble",
+   "title": "Name That LLM | Style Fingerprints + LLM Ensemble",
+   "votes": 194,
+   "last_run": "2027-01-01T07:54",
+   "title_score": null
+  },
+  {
+   "ref": "alexchilton/name-that-llm-0-796-what-moved-the-board",
+   "title": "Name That LLM 0.796 | What Moved the Board",
+   "votes": 141,
+   "last_run": "2026-12-31T20:06",
+   "title_score": 0.796
+  },
+  {
+   "ref": "mizeroluckygall/ntl-six-replies-four-readers-a-writer-model",
+   "title": "NTL | Six Replies, Four Readers, a Writer Model",
+   "votes": 113,
+   "last_run": "2026-12-31T18:47",
+   "title_score": null
+  },
+  {
+   "ref": "mzishran/name-that-llm-0-796-pruned-writer-guard",
+   "title": "Name That LLM : 0.796 + Pruned Writer Guard",
+   "votes": 94,
+   "last_run": "2026-12-31T08:30",
+   "title_score": 0.796
+  },
+  {
+   "ref": "banany338/name-that-llm-0-744-small-experiments-explained",
+   "title": "Name That LLM 0.744: small experiments explained",
+   "votes": 87,
+   "last_run": "2027-01-01T09:04",
+   "title_score": 0.744
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 128,
+   "last_run": "2027-01-01T10:06",
+   "title_score": null
+  },
+  {
+   "ref": "ztyz11/ntl-probe4",
+   "title": "ntl probe4",
+   "votes": 34,
+   "last_run": "2026-12-31T06:34",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-796-ntl-mirror-writer-check",
+   "title": "0.796 NTL Mirror Writer Check",
+   "votes": 92,
+   "last_run": "2026-12-31T05:16",
+   "title_score": 0.796
+  },
+  {
+   "ref": "huanansu/ntl-cj796-c9",
+   "title": "ntl cj796 c9",
+   "votes": 7,
+   "last_run": "2026-12-31T04:54",
+   "title_score": null
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0796-glm60-v1",
+   "title": "NTL 0796 glm60 v1",
+   "votes": 2,
+   "last_run": "2026-12-31T07:16",
+   "title_score": 0.796
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-796-ntl-writer-model-exact-lab",
+   "title": "How to Hit 0.796 NTL Writer Model Exact Lab",
+   "votes": 9,
+   "last_run": "2027-01-01T00:51",
+   "title_score": 0.796
+  },
+  {
+   "ref": "junhaolin6/0-796-writer-stage-fork",
+   "title": "0.796 Writer Stage Fork",
+   "votes": 27,
+   "last_run": "2027-01-01T09:18",
+   "title_score": 0.796
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-v30-pruned-writer-guard",
+   "title": "ntl v30 pruned writer guard",
+   "votes": 1,
+   "last_run": "2026-12-31T15:45",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0796-lanen1-mirror-pruned",
+   "title": "ntl 0796 laneN1 mirror pruned",
+   "votes": 15,
+   "last_run": "2026-12-31T16:32",
+   "title_score": 0.796
+  },
+  {
+   "ref": "csvyyds/ntl-writer-796",
+   "title": "NTL writer 796",
+   "votes": 1,
+   "last_run": "2026-12-31T16:44",
+   "title_score": null
+  },
+  {
+   "ref": "svegio/name-that-llm-0796-six-replies-fork",
+   "title": "Name That LLM 0796 Six Replies Fork",
+   "votes": 0,
+   "last_run": "2026-12-31T23:58",
+   "title_score": 0.796
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0785-lanem-writer-lm",
+   "title": "ntl 0785 laneM writer lm",
+   "votes": 24,
+   "last_run": "2026-12-30T21:04",
+   "title_score": 0.785
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v4",
+   "title": "name-that-llm-champion-v4",
+   "votes": 1,
+   "last_run": "2026-12-31T16:10",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-writer-v1",
+   "title": "ntl-796-writer-v1",
+   "votes": 1,
+   "last_run": "2026-12-31T16:54",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-flash3-v2",
+   "title": "ntl-796-flash3-v2",
+   "votes": 0,
+   "last_run": "2026-12-31T17:36",
+   "title_score": null
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v5",
+   "title": "name-that-llm-champion-v5",
+   "votes": 1,
+   "last_run": "2026-12-31T16:11",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0800-laneo1-posthung-safe",
+   "title": "ntl 0800 laneO1 posthung safe",
+   "votes": 0,
+   "last_run": "2026-12-31T17:22",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-laneo1-posthung",
+   "title": "ntl laneo1 posthung",
+   "votes": 0,
+   "last_run": "2027-01-01T02:21",
+   "title_score": null
+  },
+  {
+   "ref": "kozykappa/beyond-0-796",
+   "title": "Beyond 0.796",
+   "votes": 73,
+   "last_run": "2027-01-01T03:37",
+   "title_score": 0.796
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v2",
+   "title": "name-that-llm-champion-v2",
+   "votes": 2,
+   "last_run": "2026-12-31T15:17",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-champion-v2-sibling",
+   "title": "ntl champion v2 sibling",
+   "votes": 0,
+   "last_run": "2026-12-31T15:49",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-v31cal-sink02-postjoint",
+   "title": "ntl-v31cal-sink02-postjoint",
+   "votes": 0,
+   "last_run": "2026-12-31T19:51",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-v31cal-postjoint",
+   "title": "ntl v31cal postjoint",
+   "votes": 0,
+   "last_run": "2027-01-01T02:21",
+   "title_score": null
+  },
+  {
+   "ref": "aikhmelnytskyy/0-785-supervised-tiebreak-lora24-cl5-nohouse-lazy",
+   "title": "0-785-supervised-tiebreak-lora24-cl5-nohouse-lazy",
+   "votes": 144,
+   "last_run": "2026-12-31T13:10",
+   "title_score": 0.785
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0796-lanen2-strong-writer",
+   "title": "ntl 0796 laneN2 strong writer",
+   "votes": 0,
+   "last_run": "2026-12-31T16:32",
+   "title_score": 0.796
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0800-laneo2-postjoint45",
+   "title": "ntl 0800 laneO2 postjoint45",
+   "votes": 0,
+   "last_run": "2026-12-31T17:22",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-laneo2-postjoint",
+   "title": "ntl laneo2 postjoint",
+   "votes": 0,
+   "last_run": "2027-01-01T02:32",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-postwriter-joint",
+   "title": "NTL postwriter joint",
+   "votes": 0,
+   "last_run": "2026-12-31T17:25",
+   "title_score": null
+  },
+  {
+   "ref": "areebbb/0-786-fingerprints-sibling-specialis",
+   "title": "0.786 | Fingerprints + Sibling Specialis",
+   "votes": 94,
+   "last_run": "2026-12-30T21:36",
+   "title_score": 0.786
+  },
+  {
+   "ref": "prvsiyan/a-fable-of-unchosen-words",
+   "title": "A Fable of Unchosen Words",
+   "votes": 10,
+   "last_run": "2027-01-01T08:33",
+   "title_score": null
+  },
+  {
+   "ref": "kirilltym/glm-kimi-atlas-which-vote-changed-the-score",
+   "title": "GLM, Kimi & ATLAS | Which Vote Changed the Score?",
+   "votes": 183,
+   "last_run": "2026-12-30T14:23",
+   "title_score": null
+  },
+  {
+   "ref": "ozertuu/name-that-llm-phi-4-qwen-mistral-nf4",
+   "title": "Name That LLM | Phi-4, Qwen & Mistral NF4",
+   "votes": 136,
+   "last_run": "2026-12-29T10:21",
+   "title_score": null
+  },
+  {
+   "ref": "kirilltym/4-readers-glm-which-replies-get-a-second-look",
+   "title": "4 Readers + GLM | Which Replies Get a Second Look?",
+   "votes": 72,
+   "last_run": "2026-12-31T00:52",
+   "title_score": null
+  }
+ ],
+ "newest": [
+  {
+   "ref": "ajasbinyaupane/ntl-sv800b",
+   "title": "ntl sv800b",
+   "votes": 0,
+   "last_run": "2027-01-01T10:03",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-sv800a",
+   "title": "ntl sv800a",
+   "votes": 0,
+   "last_run": "2027-01-01T10:02",
+   "title_score": null
+  },
+  {
+   "ref": "svegio/name-that-llm-0796-postjoint-v3",
+   "title": "Name That LLM 0796 PostJoint V3",
+   "votes": 0,
+   "last_run": "2027-01-01T09:41",
+   "title_score": 0.796
+  },
+  {
+   "ref": "huanansu/ntl-sv800a-c9",
+   "title": "ntl sv800a c9",
+   "votes": 0,
+   "last_run": "2027-01-01T08:31",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sv800b-c9",
+   "title": "ntl sv800b c9",
+   "votes": 0,
+   "last_run": "2027-01-01T08:29",
+   "title_score": null
+  },
+  {
+   "ref": "ievafil/ntl-v796-six-replies",
+   "title": "ntl v796 six replies",
+   "votes": 0,
+   "last_run": "2027-01-01T08:07",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-souvik-postjoint45",
+   "title": "NTL Souvik Postjoint45",
+   "votes": 0,
+   "last_run": "2027-01-01T06:04",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-writer-796-fork",
+   "title": "NTL Writer 796 Fork",
+   "votes": 0,
+   "last_run": "2027-01-01T05:06",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-780-writer",
+   "title": "NTL 780 Writer",
+   "votes": 0,
+   "last_run": "2027-01-01T05:46",
+   "title_score": null
+  },
+  {
+   "ref": "nozomuk/name-that-llm-truncation",
+   "title": "Name That LLM Truncation | 日本語版",
+   "votes": 0,
+   "last_run": "2027-01-01T04:09",
+   "title_score": null
+  },
+  {
+   "ref": "nnsssadithya/baseline-nn",
+   "title": "Baseline_NN",
+   "votes": 0,
+   "last_run": "2027-01-01T06:20",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-laneo2-postjoint",
+   "title": "ntl laneo2 postjoint",
+   "votes": 0,
+   "last_run": "2027-01-01T02:32",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-laneo1-posthung",
+   "title": "ntl laneo1 posthung",
+   "votes": 0,
+   "last_run": "2027-01-01T02:21",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-v31cal-postjoint",
+   "title": "ntl v31cal postjoint",
+   "votes": 0,
+   "last_run": "2027-01-01T02:21",
+   "title_score": null
+  },
+  {
+   "ref": "knightfork/ntl-0-785-watchdog-845",
+   "title": "NTL 0.785 Watchdog 845",
+   "votes": 0,
+   "last_run": "2027-01-01T01:30",
+   "title_score": 0.785
+  },
+  {
+   "ref": "nozomuk/name-that-llm-unseen-prompt-truncation-audit",
+   "title": "Name That LLM Unseen Prompt Truncation Audit",
+   "votes": 0,
+   "last_run": "2027-01-01T01:07",
+   "title_score": null
+  },
+  {
+   "ref": "svegio/name-that-llm-0796-six-replies-fork",
+   "title": "Name That LLM 0796 Six Replies Fork",
+   "votes": 0,
+   "last_run": "2026-12-31T23:58",
+   "title_score": 0.796
+  },
+  {
+   "ref": "cola1917/ntl-0-796-verified-verbatim",
+   "title": "NTL 0.796 Verified Verbatim",
+   "votes": 0,
+   "last_run": "2026-12-31T22:59",
+   "title_score": 0.796
+  },
+  {
+   "ref": "hassanjamalqadir/name-that-llm-stylometry-eda-groupcv-baseline",
+   "title": "Name That LLM: Stylometry EDA + GroupCV Baseline",
+   "votes": 0,
+   "last_run": "2026-12-31T20:20",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-v31cal-sink02-postjoint",
+   "title": "ntl-v31cal-sink02-postjoint",
+   "votes": 0,
+   "last_run": "2026-12-31T19:51",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-r38-02-blind-fold1",
+   "title": "ntl-r38-02-blind-fold1",
+   "votes": 0,
+   "last_run": "2026-12-31T18:25",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-r38-02-blind-fold0",
+   "title": "ntl-r38-02-blind-fold0",
+   "votes": 0,
+   "last_run": "2026-12-31T18:25",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-780-glm-gate",
+   "title": "NTL 780 GLM Gate",
+   "votes": 0,
+   "last_run": "2026-12-31T17:59",
+   "title_score": null
+  },
+  {
+   "ref": "jane96ss/ntl-780-v4m",
+   "title": "NTL 780 V4M",
+   "votes": 0,
+   "last_run": "2026-12-31T17:58",
+   "title_score": null
+  },
+  {
+   "ref": "udaken10/ntl-5",
+   "title": "ntl-5",
+   "votes": 0,
+   "last_run": "2027-01-01T00:05",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-flash3-v2",
+   "title": "ntl-796-flash3-v2",
+   "votes": 0,
+   "last_run": "2026-12-31T17:36",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0800-laneo1-posthung-safe",
+   "title": "ntl 0800 laneO1 posthung safe",
+   "votes": 0,
+   "last_run": "2026-12-31T17:22",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0800-laneo2-postjoint45",
+   "title": "ntl 0800 laneO2 postjoint45",
+   "votes": 0,
+   "last_run": "2026-12-31T17:22",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-r37-blend055-lookup",
+   "title": "ntl r37 blend055 lookup",
+   "votes": 0,
+   "last_run": "2026-12-31T17:06",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-writer-v1",
+   "title": "ntl-796-writer-v1",
+   "votes": 1,
+   "last_run": "2026-12-31T16:54",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-postwriter-joint",
+   "title": "NTL postwriter joint",
+   "votes": 0,
+   "last_run": "2026-12-31T17:25",
+   "title_score": null
+  },
+  {
+   "ref": "csvyyds/ntl-writer-796",
+   "title": "NTL writer 796",
+   "votes": 1,
+   "last_run": "2026-12-31T16:44",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0796-lanen2-strong-writer",
+   "title": "ntl 0796 laneN2 strong writer",
+   "votes": 0,
+   "last_run": "2026-12-31T16:32",
+   "title_score": 0.796
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0796-lanen1-mirror-pruned",
+   "title": "ntl 0796 laneN1 mirror pruned",
+   "votes": 15,
+   "last_run": "2026-12-31T16:32",
+   "title_score": 0.796
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-r35-03-chunk8",
+   "title": "ntl-r35-03-chunk8",
+   "votes": 0,
+   "last_run": "2026-12-31T16:13",
+   "title_score": null
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v5",
+   "title": "name-that-llm-champion-v5",
+   "votes": 1,
+   "last_run": "2026-12-31T16:11",
+   "title_score": null
+  },
+  {
+   "ref": "chunjiangmaomao/ntl-r35-03-chunk7",
+   "title": "ntl-r35-03-chunk7",
+   "votes": 0,
+   "last_run": "2026-12-31T16:06",
+   "title_score": null
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v4",
+   "title": "name-that-llm-champion-v4",
+   "votes": 1,
+   "last_run": "2026-12-31T16:10",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-champion-v2-sibling",
+   "title": "ntl champion v2 sibling",
+   "votes": 0,
+   "last_run": "2026-12-31T15:49",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-v30-pruned-writer-guard",
+   "title": "ntl v30 pruned writer guard",
+   "votes": 1,
+   "last_run": "2026-12-31T15:45",
+   "title_score": null
+  }
+ ]
+}
