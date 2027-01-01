@@ -1338,3 +1338,6 @@ The original adapter dataset is no longer reachable (inputs list returns ""); tw
 - gemtrio (0.780 copy + Gemini trio TF-IDF w 0.1): exceeded the 9 h limit (no score). The 0.780 copy has no wall-clock guard.
 - copy of 0.796 with weak balancing + mirror adapter: 0.764 (title 0.796). Cause not known: weak balancing on a line
   tuned with 0.75/1.0, a late stage falling back (the 0.014-0.017 "low mode"), or the title not reproducing.
+- copy of 0.796 unchanged (strong balancing 0.75/1.0) + mirror adapter only: **0.796** (same as the title).
+  Same notebook with weak balancing 0.30/0.35: 0.764. Gap 0.032, about twice the known repeat-run gap (0.014-0.017):
+  on this line the weak balancing is the likely cause. One run each; not yet repeated.
