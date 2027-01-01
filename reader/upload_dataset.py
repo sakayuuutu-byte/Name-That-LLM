@@ -23,7 +23,7 @@ for f in files:
     if "token" not in info:
         sys.exit(f"blobs/upload refused: {str(info)[:400]}")
     r = subprocess.run(["curl", "-sS", "-m", "1800", "-X", "PUT", "-H", "Content-Type: application/octet-stream", "--upload-file", f,
-                        "-o", "/dev/null", "-w", "%{http_code}", info["createUrl"]], capture_output=True, text=True)
+                        "-o", "/dev/null", "-w", "%{http_code}", info["createUrl"].replace("https://www.googleapis.com/", "https://storage.googleapis.com/")], capture_output=True, text=True)
     print(os.path.basename(f), "upload HTTP", r.stdout, r.stderr[:200], flush=True)
     tokens.append(dict(token=info["token"]))
 res = api("datasets/create/new", dict(ownerSlug=owner, slug=slug, title=title, licenseName=lic, isPrivate=True,
