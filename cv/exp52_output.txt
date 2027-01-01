@@ -1,0 +1,11 @@
+close-call rows 122: changed 23, fixed 11, broke 9
+other rows 1631: changed 197, fixed 109, broke 29
+
+rows read | 0.796 queue | 0.797 queue   (BA when only the first K rows of the queue get the writer)
+      100 | 0.6848 | 0.6842
+      200 | 0.6837 | 0.6839
+      300 | 0.6922 | 0.6852
+      500 | 0.7169 | 0.7160
+      800 | 0.7280 | 0.7280
+     1200 | 0.7293 | 0.7293
+     1753 | 0.7293 | 0.7293

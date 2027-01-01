@@ -1341,3 +1341,14 @@ The original adapter dataset is no longer reachable (inputs list returns ""); tw
 - copy of 0.796 unchanged (strong balancing 0.75/1.0) + mirror adapter only: **0.796** (same as the title).
   Same notebook with weak balancing 0.30/0.35: 0.764. Gap 0.032, about twice the known repeat-run gap (0.014-0.017):
   on this line the weak balancing is the likely cause. One run each; not yet repeated.
+
+## exp51/exp52 (1/1): the 0.796 writer stage on our 1,753 labelled fresh passages
+Writer = Qwen3-14B-Base nf4 + chelseathng/ntl-clm14-c1 (mirror), read every row (top-8 + present answer, 2xT4, 45 min).
+Start point = our 0.780 final answers and base score table; true prompt groups (the real run estimates them: optimistic).
+- Public settings (0.6/0.5/1.0/1.0/0.97/6): 0.6795 -> **0.7293, +0.050 [+0.036, +0.064]**; 220 changed, right 38 -> 120.
+  kirderf +0.055, coltondowning +0.027. Every class up or equal (3.7: 0/15 -> 3/15, 3.8 .41 -> .48, terra .58 -> .65).
+- Tuning 1,215 settings, nested prompt-grouped 5-fold: -0.001 [-0.015, +0.014] vs public settings. **Keep the public settings.**
+- Reading order (exp52): 0.797's Gemini-Flash / Luna-Terra close calls: 122 rows, fixed 11, broke 9 (about zero).
+  Gain comes from the other uncertain rows; with the 0.796 order it is full after ~800 of 1,753 rows (45%).
+  The 0.797 interleaved order is not better here (equal or lower at every K).
+- Caveat: the adapter's training data are not published; if it saw kirderf/coltondowning passages the gain is optimistic.
