@@ -1,0 +1,567 @@
+{
+ "time": "2027-01-02T10:52+00:00",
+ "top": [
+  {
+   "ref": "wkdrbwnd1/0-798-six-replies-four-readers-4b-writer",
+   "title": "0.798 | Six Replies, Four Readers + 4B writer",
+   "votes": 22,
+   "last_run": "2027-01-02T09:24",
+   "title_score": 0.798
+  },
+  {
+   "ref": "lucifer19/name-that-llm-the-apex-trial",
+   "title": "🐈‍⬛ Name That LLM | The Apex Trial",
+   "votes": 83,
+   "last_run": "2027-01-01T21:41",
+   "title_score": null
+  },
+  {
+   "ref": "ozertuu/name-that-llm-gsq-peer-review",
+   "title": "Name That LLM | GSQ Peer Review",
+   "votes": 128,
+   "last_run": "2027-01-01T15:43",
+   "title_score": null
+  },
+  {
+   "ref": "dhananjayk2609/name-that-llm-style-fingerprints-llm-ensemble",
+   "title": "Name That LLM | Style Fingerprints + LLM Ensemble",
+   "votes": 201,
+   "last_run": "2027-01-02T02:03",
+   "title_score": null
+  },
+  {
+   "ref": "alexchilton/name-that-llm-0-797-what-moved-the-board",
+   "title": "Name That LLM 0.797 | What Moved the Board",
+   "votes": 149,
+   "last_run": "2027-01-02T02:24",
+   "title_score": 0.797
+  },
+  {
+   "ref": "dennis6886/when-gpt-siblings-disagree-a-fingerprint-vote",
+   "title": "When GPT Siblings Disagree - A Fingerprint Vote",
+   "votes": 36,
+   "last_run": "2027-01-01T16:59",
+   "title_score": null
+  },
+  {
+   "ref": "mizeroluckygall/ntl-writer-model-with-peer-odds",
+   "title": "NTL | Writer Model with Peer Odds",
+   "votes": 130,
+   "last_run": "2027-01-01T16:05",
+   "title_score": null
+  },
+  {
+   "ref": "banany338/name-that-llm-0-744-small-experiments-explained",
+   "title": "Name That LLM 0.744: small experiments explained",
+   "votes": 94,
+   "last_run": "2027-01-02T04:56",
+   "title_score": 0.744
+  },
+  {
+   "ref": "evgendvorkin/name-that-llm-one-prompt-18-worlds",
+   "title": "🌐 Name That LLM | One Prompt, 18 Worlds",
+   "votes": 130,
+   "last_run": "2027-01-02T10:08",
+   "title_score": null
+  },
+  {
+   "ref": "matterhorn3838/name-that-llm-4-bi-cluster-readers-atlas",
+   "title": "Name That LLM | 4 Bi-Cluster Readers + ATLAS",
+   "votes": 70,
+   "last_run": "2027-01-02T01:28",
+   "title_score": null
+  },
+  {
+   "ref": "kozykappa/0-797-why-gemini-models-are-so-hard-to-differ",
+   "title": "0.797 | Why Gemini Models Are So Hard to Differ",
+   "votes": 86,
+   "last_run": "2027-01-02T10:11",
+   "title_score": 0.797
+  },
+  {
+   "ref": "gatewood/how-to-hit-0-797-ntl-peer-rerank-exact-lab",
+   "title": "How to Hit 0.797 NTL Peer Rerank Exact Lab",
+   "votes": 19,
+   "last_run": "2027-01-02T01:08",
+   "title_score": 0.797
+  },
+  {
+   "ref": "junhaolin6/0-797-peer-rerank-fork",
+   "title": "0.797 Peer Rerank Fork",
+   "votes": 53,
+   "last_run": "2027-01-02T03:27",
+   "title_score": 0.797
+  },
+  {
+   "ref": "omerfarukmerey/0-797-retrained-readers-and-close-call-writer",
+   "title": "0.797 | Retrained Readers and Close-Call Writer",
+   "votes": 100,
+   "last_run": "2027-01-01T09:26",
+   "title_score": 0.797
+  },
+  {
+   "ref": "fjnulinweisong/0-797-gemini-3-7-vs-3-8-21-mb-adapter-fjnuslw",
+   "title": "0.797 | Gemini 3.7 vs 3.8? 21 MB Adapter | FJNUSLW",
+   "votes": 147,
+   "last_run": "2027-01-02T10:10",
+   "title_score": 0.797
+  },
+  {
+   "ref": "jane96ss/ntl-796-lookup",
+   "title": "NTL 796 Lookup",
+   "votes": 13,
+   "last_run": "2027-01-02T09:31",
+   "title_score": null
+  },
+  {
+   "ref": "hoanganhduc/ntl-v9-0-797-fjnuslw-fork",
+   "title": "NTL v9 0.797 FJNUSLW fork",
+   "votes": 1,
+   "last_run": "2027-01-01T14:05",
+   "title_score": 0.797
+  },
+  {
+   "ref": "svegio/name-that-llm-0797-peer-rerank-fork",
+   "title": "Name That LLM 0797 Peer Rerank Fork",
+   "votes": 0,
+   "last_run": "2027-01-01T19:18",
+   "title_score": 0.797
+  },
+  {
+   "ref": "ds0222/ntl-manual-beyond-0-797-fork",
+   "title": "ntl-manual-beyond-0-797-fork",
+   "votes": 2,
+   "last_run": "2027-01-01T20:53",
+   "title_score": 0.797
+  },
+  {
+   "ref": "shivam2212/ntl-fjnuslw-peer-rerank-fork",
+   "title": "ntl-fjnuslw-peer-rerank-fork",
+   "votes": 0,
+   "last_run": "2027-01-01T22:35",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-peer-rerank-0797",
+   "title": "ntl peer rerank 0797",
+   "votes": 0,
+   "last_run": "2027-01-02T02:22",
+   "title_score": 0.797
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-gsq-peer-review",
+   "title": "ntl gsq peer review",
+   "votes": 0,
+   "last_run": "2027-01-02T02:23",
+   "title_score": null
+  },
+  {
+   "ref": "areebbb/0-796-six-replies-four-readers",
+   "title": "0.796 | Six Replies, Four Readers",
+   "votes": 383,
+   "last_run": "2026-12-30T20:04",
+   "title_score": 0.796
+  },
+  {
+   "ref": "mzishran/name-that-llm-0-796-pruned-writer-guard",
+   "title": "Name That LLM : 0.796 + Pruned Writer Guard",
+   "votes": 96,
+   "last_run": "2026-12-31T08:30",
+   "title_score": 0.796
+  },
+  {
+   "ref": "ztyz11/ntl-probe4",
+   "title": "ntl probe4",
+   "votes": 34,
+   "last_run": "2026-12-31T06:34",
+   "title_score": null
+  },
+  {
+   "ref": "youdai0429/0-796-ntl-mirror-writer-check",
+   "title": "0.796 NTL Mirror Writer Check",
+   "votes": 95,
+   "last_run": "2026-12-31T05:16",
+   "title_score": 0.796
+  },
+  {
+   "ref": "huanansu/ntl-cj796-c9",
+   "title": "ntl cj796 c9",
+   "votes": 7,
+   "last_run": "2026-12-31T04:54",
+   "title_score": null
+  },
+  {
+   "ref": "hhhhhhyc/ntl-0796-glm60-v1",
+   "title": "NTL 0796 glm60 v1",
+   "votes": 2,
+   "last_run": "2026-12-31T07:16",
+   "title_score": 0.796
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-v30-pruned-writer-guard",
+   "title": "ntl v30 pruned writer guard",
+   "votes": 1,
+   "last_run": "2026-12-31T15:45",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0796-lanen1-mirror-pruned",
+   "title": "ntl 0796 laneN1 mirror pruned",
+   "votes": 21,
+   "last_run": "2026-12-31T16:32",
+   "title_score": 0.796
+  },
+  {
+   "ref": "csvyyds/ntl-writer-796",
+   "title": "NTL writer 796",
+   "votes": 1,
+   "last_run": "2026-12-31T16:44",
+   "title_score": null
+  },
+  {
+   "ref": "svegio/name-that-llm-0796-six-replies-fork",
+   "title": "Name That LLM 0796 Six Replies Fork",
+   "votes": 1,
+   "last_run": "2026-12-31T23:58",
+   "title_score": 0.796
+  },
+  {
+   "ref": "ievafil/ntl-v796-six-replies",
+   "title": "ntl v796 six replies",
+   "votes": 0,
+   "last_run": "2027-01-01T08:07",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0797-lanep1-care66-group",
+   "title": "ntl 0797 laneP1 care66 group",
+   "votes": 0,
+   "last_run": "2027-01-01T20:04",
+   "title_score": 0.797
+  },
+  {
+   "ref": "prvsiyan/a-fable-of-unchosen-words",
+   "title": "A Fable of Unchosen Words",
+   "votes": 10,
+   "last_run": "2027-01-01T15:22",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0785-lanem-writer-lm",
+   "title": "ntl 0785 laneM writer lm",
+   "votes": 24,
+   "last_run": "2026-12-30T21:04",
+   "title_score": 0.785
+  },
+  {
+   "ref": "haogebob/name-that-llm-champion-v4",
+   "title": "name-that-llm-champion-v4",
+   "votes": 1,
+   "last_run": "2026-12-31T16:10",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-writer-v1",
+   "title": "ntl-796-writer-v1",
+   "votes": 1,
+   "last_run": "2026-12-31T16:54",
+   "title_score": null
+  },
+  {
+   "ref": "divvelaashish/ntl-796-flash3-v2",
+   "title": "ntl-796-flash3-v2",
+   "votes": 0,
+   "last_run": "2026-12-31T17:36",
+   "title_score": null
+  },
+  {
+   "ref": "souvikdbiswas/ntl-0797-lanep2-closecall-g66",
+   "title": "ntl 0797 laneP2 closecall g66",
+   "votes": 0,
+   "last_run": "2027-01-01T20:05",
+   "title_score": 0.797
+  }
+ ],
+ "newest": [
+  {
+   "ref": "nickyjliang/ntl-v30-writer-ckpt4000-fusion-a060",
+   "title": "NTL V30 Writer Ckpt4000 Fusion A060",
+   "votes": 0,
+   "last_run": "2027-01-02T10:35",
+   "title_score": null
+  },
+  {
+   "ref": "shreyasmenon3008/ntl-kozy-beyond-0-797",
+   "title": "ntl kozy beyond 0 797",
+   "votes": 0,
+   "last_run": "2027-01-02T10:19",
+   "title_score": 0.797
+  },
+  {
+   "ref": "shreyasmenon3008/ntl-ozertuu-gsq-peer-review",
+   "title": "ntl ozertuu gsq peer review",
+   "votes": 0,
+   "last_run": "2027-01-02T10:18",
+   "title_score": null
+  },
+  {
+   "ref": "vivekkopthsd/ntl-0102-ps-046",
+   "title": "ntl-0102-ps-046",
+   "votes": 0,
+   "last_run": "2027-01-02T10:05",
+   "title_score": null
+  },
+  {
+   "ref": "nickyjliang/ntl-v30-writer-ckpt4000",
+   "title": "NTL V30 Writer Ckpt4000",
+   "votes": 0,
+   "last_run": "2027-01-02T08:03",
+   "title_score": null
+  },
+  {
+   "ref": "vivekkopthsd/ntl-0102-ps-042",
+   "title": "ntl-0102-ps-042",
+   "votes": 0,
+   "last_run": "2027-01-02T09:32",
+   "title_score": null
+  },
+  {
+   "ref": "zhihaohuan/name-that-llm-the-apex-trial",
+   "title": "Name That LLM The Apex Trial",
+   "votes": 0,
+   "last_run": "2027-01-02T09:18",
+   "title_score": null
+  },
+  {
+   "ref": "ye070301/ntl-apex-trial-0797-replica",
+   "title": "NTL Apex Trial 0797 Replica",
+   "votes": 0,
+   "last_run": "2027-01-02T08:50",
+   "title_score": 0.797
+  },
+  {
+   "ref": "ye070301/name-that-llm-the-apex-trial",
+   "title": "🐈‍⬛ Name That LLM | The Apex Trial",
+   "votes": 0,
+   "last_run": "2027-01-02T08:49",
+   "title_score": null
+  },
+  {
+   "ref": "generaterealdata/name-that-llm-improve-your-score-lb-0-797",
+   "title": "Name That LLM: Improve Your Score | LB 0.797",
+   "votes": 1,
+   "last_run": "2027-01-02T08:20",
+   "title_score": 0.797
+  },
+  {
+   "ref": "hanleychen744/0-797-fjnuslw-peer-rerank-no-extra-llm-passes",
+   "title": "0.797 | FJNUSLW | Peer Rerank, No Extra LLM Passes",
+   "votes": 0,
+   "last_run": "2027-01-02T10:26",
+   "title_score": 0.797
+  },
+  {
+   "ref": "huanansu/ntl-aj797-c9",
+   "title": "ntl aj797 c9",
+   "votes": 0,
+   "last_run": "2027-01-02T06:32",
+   "title_score": null
+  },
+  {
+   "ref": "vivekkopthsd/ntl-0102-ps-027",
+   "title": "ntl-0102-ps-027",
+   "votes": 0,
+   "last_run": "2027-01-02T07:07",
+   "title_score": null
+  },
+  {
+   "ref": "pananthony/qwen27b-atlas-verbatim-ensemble",
+   "title": "Qwen27B ATLAS Verbatim Ensemble",
+   "votes": 0,
+   "last_run": "2027-01-02T05:43",
+   "title_score": null
+  },
+  {
+   "ref": "vivekkopthsd/ntl-0102-ps-022",
+   "title": "ntl-0102-ps-022",
+   "votes": 0,
+   "last_run": "2027-01-02T05:21",
+   "title_score": null
+  },
+  {
+   "ref": "xiaosongqi/ntl-pkgv21-care66-gated-conflict",
+   "title": "NTL Pkgv21 Care66 Gated Conflict",
+   "votes": 0,
+   "last_run": "2027-01-02T05:09",
+   "title_score": null
+  },
+  {
+   "ref": "cataluna84/name-that-llm-style-and-peer-validation-lab",
+   "title": "Name That LLM Style and Peer Validation Lab",
+   "votes": 0,
+   "last_run": "2027-01-02T04:14",
+   "title_score": null
+  },
+  {
+   "ref": "hanleychen744/0-796-verified-public-lab-name-that-llm",
+   "title": "0.796 Verified Public Lab — Name That LLM",
+   "votes": 0,
+   "last_run": "2027-01-02T05:36",
+   "title_score": 0.796
+  },
+  {
+   "ref": "hanleychen744/0-797-peer-rerank-fork",
+   "title": "0.797 Peer Rerank Fork",
+   "votes": 0,
+   "last_run": "2027-01-02T04:10",
+   "title_score": 0.797
+  },
+  {
+   "ref": "huanansu/ntl-sv797b-c9",
+   "title": "ntl sv797b c9",
+   "votes": 0,
+   "last_run": "2027-01-02T04:35",
+   "title_score": null
+  },
+  {
+   "ref": "huanansu/ntl-sv798a-c9",
+   "title": "ntl sv798a c9",
+   "votes": 0,
+   "last_run": "2027-01-02T04:35",
+   "title_score": null
+  },
+  {
+   "ref": "nickyjliang/ntl-0796-writer-repro-fusion-a040",
+   "title": "NTL 0796 Writer Repro Fusion A040",
+   "votes": 0,
+   "last_run": "2027-01-02T03:39",
+   "title_score": 0.796
+  },
+  {
+   "ref": "vivekkopthsd/ntl-0102-ps-017",
+   "title": "ntl-0102-ps-017",
+   "votes": 0,
+   "last_run": "2027-01-02T04:05",
+   "title_score": null
+  },
+  {
+   "ref": "nickyjliang/ntl-v30-fused-writer-a040",
+   "title": "NTL V30 Fused Writer A040",
+   "votes": 0,
+   "last_run": "2027-01-02T03:13",
+   "title_score": null
+  },
+  {
+   "ref": "aiokajima/nllm-gatewood-0796-public-v1",
+   "title": "nllm gatewood 0796 public v1",
+   "votes": 0,
+   "last_run": "2027-01-02T03:28",
+   "title_score": 0.796
+  },
+  {
+   "ref": "pananthony/qwen14b-reader-fusion",
+   "title": "Qwen14B Reader Fusion",
+   "votes": 0,
+   "last_run": "2027-01-02T03:20",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-peer-stage-lab",
+   "title": "ntl peer stage lab",
+   "votes": 0,
+   "last_run": "2027-01-02T02:58",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-writer-close-calls",
+   "title": "ntl writer close calls",
+   "votes": 0,
+   "last_run": "2027-01-02T02:57",
+   "title_score": null
+  },
+  {
+   "ref": "hazard1919/0-796-verified-public-lab-name-that-llm",
+   "title": "0.796 Verified Public Lab — Name That LLM",
+   "votes": 0,
+   "last_run": "2027-01-02T02:26",
+   "title_score": 0.796
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-gsq-peer-review",
+   "title": "ntl gsq peer review",
+   "votes": 0,
+   "last_run": "2027-01-02T02:23",
+   "title_score": null
+  },
+  {
+   "ref": "ajasbinyaupane/ntl-peer-rerank-0797",
+   "title": "ntl peer rerank 0797",
+   "votes": 0,
+   "last_run": "2027-01-02T02:22",
+   "title_score": 0.797
+  },
+  {
+   "ref": "wkdrbwnd1/0-798-six-replies-four-readers-4b-writer",
+   "title": "0.798 | Six Replies, Four Readers + 4B writer",
+   "votes": 22,
+   "last_run": "2027-01-02T09:24",
+   "title_score": 0.798
+  },
+  {
+   "ref": "rommie29/ntl-13-specialist-for-similar-llms-code-only",
+   "title": "NTL 13: Specialist for similar LLMs (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:56",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-10-add-a-public-14b-model-code-only",
+   "title": "NTL 10: Add a public 14B model (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:54",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-9-submission-qwen3-8b-tf-idf-code-only",
+   "title": "NTL 9: Submission, Qwen3-8B, TF-IDF (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:52",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-8-blend-qwen3-8b-and-tf-idf-code-only",
+   "title": "NTL 8: Blend Qwen3-8B and TF-IDF (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:50",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-7-fine-tune-qwen3-8b-with-lora-code-only",
+   "title": "NTL 7: Fine-tune Qwen3-8B with LoRA (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:48",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-5-which-texts-and-prompts-fail-code-only",
+   "title": "NTL 5: Which texts and prompts fail (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:46",
+   "title_score": null
+  },
+  {
+   "ref": "rommie29/ntl-4-submission-tf-idf-and-qwen3-4b-code-only",
+   "title": "NTL 4: Submission, TF-IDF and Qwen3-4B (code only)",
+   "votes": 0,
+   "last_run": "2027-01-01T23:43",
+   "title_score": null
+  },
+  {
+   "ref": "nickyjliang/ntl-v30-joint-1-2-switch065",
+   "title": "NTL V30 Joint 1.2 Switch065",
+   "votes": 0,
+   "last_run": "2027-01-01T23:38",
+   "title_score": null
+  }
+ ]
+}
