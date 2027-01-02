@@ -1417,3 +1417,13 @@ Reversing mates changes the writer-alone answer on 83/1,185 rows (score sd 3.05)
   - A fake writer2 (c1 + Gaussian noise, sd 3) "passes" the class bootstrap at w 0.5 (+0.0125 [+0.002, +0.024]).
   - It does not pass the noise control (95th percentile +0.017).
   - The rule's sensitivity to perturbation is about ±0.015, so the gate is: beat the 95th percentile of 20 noise draws, and a positive nested pick.
+
+## Plan B S1 trial on Kaggle 2×T4 (2027-01-02)
+- Run: `sakayuya/ntl-writer2-train-do-not-select`, QLoRA fp16 on 2 GPUs, then scoring the 1,753 fresh rows.
+- Both stages run end to end.
+- Training speed: 57.6 s per 16 passages, about 1,000 passages per hour on 2×T4. That is too slow for a useful pilot: 5.5 h would cover about 5,500 of the 91k passages.
+- Scoring with a trained adapter: about 2.9 s per row per T4 with 9 candidates; the 1,753 rows took 45 min on 2 GPUs.
+- exp58 on this 20-step adapter (320 passages, effectively untrained): writer2 alone accuracy 0.095 among its candidates. Mixing it in only hurts (nested −0.0025).
+  - This is expected, and it confirms the gate pipeline.
+- Change: DISC now uses at most 2 random siblings + 1 other-family tag (was all siblings), about 25 % fewer tokens per passage.
+- Plan: train on a Colab A100/L4 (bf16, no dequantisation) when one is free. Kaggle stays free for other work.

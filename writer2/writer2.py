@@ -5,7 +5,7 @@ Input layout, as in the public writer (chelseathng/ntl-clm14-c1): [BOS] + other 
 
 Training loss per passage (docs/PLAN_B_WRITER_JA.md, idea 1):
   LM   = mean next-token loss of the passage under its true tag (imitation, as the public writer);
-  DISC = cross-entropy of tau * score over {true tag, every sibling tag of its family, one or two tags of other families},
+  DISC = cross-entropy of tau * score over {true tag, up to --max_sib random sibling tags, one or two tags of other families},
          the score taken on the first --disc_tokens tokens. Siblings are where 79 % of the remaining errors are.
   loss = LM + lam * DISC.
 
@@ -196,6 +196,7 @@ def train(a):
         if len(x) < 8:
             x = x + T.ids(" .") * 8     # keep every process on the same number of backward passes per step
         sib = [c for c in fam[fam_of[y]] if c != y]
+        sib = random.sample(sib, min(len(sib), a.max_sib))
         other = [c for c in range(len(cfg["tags"])) if fam_of[c] != fam_of[y]]
         neg = sib + random.sample(other, 1 if sib else 2)
         with amp:
@@ -312,6 +313,7 @@ if __name__ == "__main__":
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--lam", type=float, default=0.5)
     ap.add_argument("--disc_tokens", type=int, default=128)
+    ap.add_argument("--max_sib", type=int, default=2, help="sibling tags per passage in the DISC term (drawn at random)")
     ap.add_argument("--drop_mates", type=float, default=0.1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
