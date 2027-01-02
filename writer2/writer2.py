@@ -155,15 +155,35 @@ def train(a):
     m.train()
     stats, step, t_start, last_save = [], 0, time.time(), time.time()
 
+    # resume: LoRA weights, optimizer, loss scale, steps done and the plan come back from --out (any GPU count)
+    done, st_path = 0, os.path.join(a.out, "train_state.pt")
+    if a.resume and os.path.isfile(st_path):
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+        set_peft_model_state_dict(m, load_file(os.path.join(a.out, "adapter_model.safetensors")))
+        for p_ in params:
+            p_.data = p_.data.float() if qlora else p_.data
+        st = torch.load(st_path, map_location="cpu", weights_only=False)
+        opt.load_state_dict(st["opt"])
+        if qlora and st.get("scaler"):
+            scaler.load_state_dict(st["scaler"])
+        step, done, plan, stats = st["step"], st["done"], st["plan"], st["stats"]
+        if rank == 0:
+            log(f"resumed at step {step}, {done} passages done, plan {plan}")
+
     def save(tag=""):
         if rank:
             return
         m.save_pretrained(a.out)
-        json.dump(dict(cfg, steps=step, passages=step * a.accum * world, minutes=(time.time() - t_start) / 60,
-                       log=stats[-200:]), open(os.path.join(a.out, "writer2.json"), "w"), indent=1)
+        torch.save({"opt": opt.state_dict(), "scaler": scaler.state_dict() if qlora else None, "step": step,
+                    "done": done + (step - step0) * a.accum * world, "plan": plan, "stats": stats[-2000:]}, st_path + ".tmp")
+        os.replace(st_path + ".tmp", st_path)
+        json.dump(dict(cfg, steps=step, passages=done + (step - step0) * a.accum * world, minutes=(time.time() - t_start) / 60,
+                       plan=plan, log=stats[-200:]), open(os.path.join(a.out, "writer2.json"), "w"), indent=1)
         log(f"saved {tag} step {step}")
 
-    rows = d.to_dict("records")[rank::world]
+    step0 = step
+    rows = d.iloc[done:].to_dict("records")[rank::world]
     amp = torch.autocast("cuda", dtype=torch.float16, enabled=qlora)
     for k, r in enumerate(rows):
         y = int(r["y"])
@@ -202,22 +222,27 @@ def train(a):
         scaler.step(opt), scaler.update(), opt.zero_grad(set_to_none=True)
         step += 1
         el = time.time() - t_start
-        if step == 20:   # size the run to the time budget; every process takes rank 0's plan
-            n = torch.tensor([min(total, int(a.budget_h * 3600 / (el / step)))], device="cpu" if a.cpu else f"cuda:{dev}")
+        if step - step0 == 20 and not plan.get("fixed"):   # size the whole run (--total_h) once; every process takes rank 0's plan
+            n = torch.tensor([min(total, int((a.total_h or a.budget_h) * 3600 / (el / 20)))], device="cpu" if a.cpu else f"cuda:{dev}")
             if world > 1:
                 dist.broadcast(n, 0)
             plan["steps"] = int(n.item())
             plan["warm"] = max(1, int(0.03 * plan["steps"]))
+            plan["fixed"] = True
             if rank == 0:
                 log(f"{el / step:.2f} s/step ({a.accum * world} passages) -> {plan['steps']} of {total} planned steps")
         if step % 20 == 0 and rank == 0:
             s_ = np.array(stats[-20 * a.accum:])
             log(f"step {step}/{plan['steps']} lm {s_[:, 0].mean():.3f} disc {s_[:, 1].mean():.3f} "
-                f"true-best {s_[:, 2].mean():.3f} eta {(plan['steps'] - step) * el / step / 60:.0f} min")
+                f"true-best {s_[:, 2].mean():.3f} eta {(plan['steps'] - step) * el / max(1, step - step0) / 60:.0f} min")
         if time.time() - last_save > 1800:
             save("(periodic)")
             last_save = time.time()
-        if step >= plan["steps"]:
+        stop = torch.tensor([int(step >= plan["steps"] or time.time() - t_start > a.budget_h * 3600)],
+                            device="cpu" if a.cpu else f"cuda:{dev}")
+        if world > 1:
+            dist.broadcast(stop, 0)
+        if int(stop.item()):
             break
     save("(final)")
     if world > 1:
@@ -280,7 +305,9 @@ if __name__ == "__main__":
     ap.add_argument("--adapter")
     ap.add_argument("--plan")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--budget_h", type=float, default=1.0)
+    ap.add_argument("--budget_h", type=float, default=1.0, help="hours of training in this session")
+    ap.add_argument("--total_h", type=float, default=0, help="planned hours over all sessions (sets the lr schedule); 0 = budget_h")
+    ap.add_argument("--resume", action="store_true", help="continue from the state saved in --out")
     ap.add_argument("--accum", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--lam", type=float, default=0.5)

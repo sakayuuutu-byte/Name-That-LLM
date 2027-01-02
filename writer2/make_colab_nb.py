@@ -20,8 +20,10 @@ passages with it, loaded the way a Kaggle T4 will load it (4-bit, float16). Resu
 3. Set BUDGET_H in cell 1 if asked (pilot 1.0). Run all cells from top to bottom; keep the tab open.
 """
 c_cfg = """# 1. Settings
-RUN = 'pilot'        # folder name in Drive
-BUDGET_H = 1.0       # training hours (pilot 1.0, main 2.5)
+RUN = 'pilot'        # folder name in Drive (same name = continue the same training)
+TOTAL_H = 1.0        # planned training hours over all sessions (sets the learning-rate schedule; keep it fixed)
+BUDGET_H = 1.0       # training hours in this session; if Colab disconnects, run all cells again: training resumes
+SCORE = True         # score the 1,753 fresh passages after training
 !nvidia-smi --query-gpu=name,memory.total --format=csv
 """
 c_drive = """# 2. Google Drive: results survive the end of the session
@@ -65,19 +67,20 @@ c_train = """# 5. Train. After about 20 steps a line "... s/step -> N of N plann
 import subprocess, sys
 AD = os.path.join(OUT, 'adapter')
 p = subprocess.Popen([sys.executable, '-u', 'writer2.py', 'train', '--base', MDIR, '--data', DATA, '--out', AD,
-                      '--budget_h', str(BUDGET_H)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                      '--budget_h', str(BUDGET_H), '--total_h', str(TOTAL_H), '--resume'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 for line in p.stdout:
     if 'warn' not in line.lower():
         print(line, end='')
 print('exit', p.wait())
 """
-c_score = """# 6. Score the 1,753 fresh passages, loaded as on a Kaggle T4 (4-bit, float16). About 15-25 minutes.
-p = subprocess.Popen([sys.executable, '-u', 'writer2.py', 'score', '--base', MDIR, '--adapter', AD, '--plan', PLAN,
+c_score = """# 6. Score the 1,753 fresh passages, loaded as on a Kaggle T4 (4-bit, float16). About 15-25 minutes on an A100.
+if SCORE:
+  p = subprocess.Popen([sys.executable, '-u', 'writer2.py', 'score', '--base', MDIR, '--adapter', AD, '--plan', PLAN,
                       '--out', os.path.join(OUT, 'fresh_w2.npz')], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-for line in p.stdout:
-    if 'warn' not in line.lower():
-        print(line, end='')
-print('exit', p.wait())
+  for line in p.stdout:
+      if 'warn' not in line.lower():
+          print(line, end='')
+  print('exit', p.wait())
 for f in sorted(os.listdir(OUT)):
     print(f)
 """
