@@ -16,7 +16,7 @@ from peft import LoraConfig, get_peft_model
 sys.argv = ['x']
 import writer2 as W
 t = time.time()
-MDIR = os.path.dirname(glob.glob(os.path.join(kagglehub.model_download('mistral-ai/mistral/pyTorch/7b-v0.1-hf'), '**', 'config.json'), recursive=True)[0])
+MDIR = os.path.dirname([f for f in glob.glob('/kaggle/input/**/config.json', recursive=True) if 'mistral' in f.lower()][0])
 PLAN = glob.glob('/kaggle/input/**/plan.json', recursive=True)[0]
 print(MDIR, PLAN, f'download {time.time() - t:.0f} s', flush=True)
 m = W.load_model(MDIR, False, True, torch.float16)

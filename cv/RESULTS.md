@@ -1399,3 +1399,21 @@ Reversing mates changes the writer-alone answer on 83/1,185 rows (score sd 3.05)
   - The largest confusion is gemini-3.8-flash read as gemini-3.7-flash (42 rows).
   - The GPT 5.6 trio (luna/sol/terra) is next.
   - This motivates plan B, a second writer trained to separate siblings (`docs/PLAN_B_WRITER_JA.md`).
+
+## Plan B S0 — writer2 built and checked (2027-01-02)
+- Data (`writer2/build_data.py`): 91,259 rows.
+  - 2,699 from train.csv, spread through the stream; the rest are Open Pool rows.
+  - Pool filters: KB-proxy rows dropped (both flags); kimi-k3 kept only with reasoning "high"; kirderf prompts and texts dropped. 348,023 → 246,029 rows.
+  - Quota 4,000 per class, 6,000 per Gemini/GPT class. kimi-k3 has only 2,560 rows.
+  - Up to 4 mates per row; 69% of rows have 4.
+  - Private dataset `sakayuya/ntl-writer2-data`, with plan.json for the fresh rows.
+- Trainer/scorer: `writer2/writer2.py`. Loss = LM + 0.5 × cross-entropy over {true tag, siblings, 1–2 other-family tags} on the first 128 tokens.
+  - CPU check with a tiny Mistral passes.
+  - Padded batch scores equal a plain forward to float precision.
+- Kaggle T4 check (`sakayuya/ntl-diag-writer2-speed-do-not-select`, zero adapter): Mistral-7B nf4/fp16 + PEFT loads and scores.
+  - Speed: 2.4–2.75 s per row with 9 candidates per GPU, so about 1.3 s/row on 2×T4 (the 0.796 writer takes about 1.5 s/row).
+  - Sharing the context's KV cache, as the 0.796 writer does, would cut this further. This is only needed if S3 is short of time.
+- Gate script `cv/exp58_writer2_fresh.py` adds a noise control.
+  - A fake writer2 (c1 + Gaussian noise, sd 3) "passes" the class bootstrap at w 0.5 (+0.0125 [+0.002, +0.024]).
+  - It does not pass the noise control (95th percentile +0.017).
+  - The rule's sensitivity to perturbation is about ±0.015, so the gate is: beat the 95th percentile of 20 noise draws, and a positive nested pick.
