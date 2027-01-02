@@ -92,51 +92,79 @@ def families(tags):
     return f
 
 
-def load_model(base, cpu, four_bit, dtype):
+def load_model(base, cpu, four_bit, dtype, dev=0):
     from transformers import AutoModelForCausalLM, BitsAndBytesConfig
     kw = {}
     if four_bit:
         kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                                                        bnb_4bit_compute_dtype=dtype)
-    return AutoModelForCausalLM.from_pretrained(base, dtype=dtype, device_map=None if cpu else {"": 0},
+    return AutoModelForCausalLM.from_pretrained(base, dtype=dtype, device_map=None if cpu else {"": dev},
                                                 low_cpu_mem_usage=True, **kw)
 
 
 def train(a):
+    """One GPU with bfloat16 and >= 20 GB (A100, L4): LoRA on the bfloat16 model.
+    Otherwise (T4): QLoRA, the base in 4-bit with float16 compute, LoRA in float32, loss scaling.
+    Several GPUs (torchrun): each process reads its own share of the rows; LoRA gradients are averaged at each step."""
     import pandas as pd
-    from peft import LoraConfig, get_peft_model
+    import torch.distributed as dist
+    from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoTokenizer
 
-    random.seed(a.seed), np.random.seed(a.seed), torch.manual_seed(a.seed)
-    dt = torch.float32 if a.cpu else torch.bfloat16
-    cfg = dict(CFG, base=os.path.basename(a.base.rstrip("/")), lam=a.lam, disc_tokens=a.disc_tokens)
+    world, rank = int(os.environ.get("WORLD_SIZE", "1")), int(os.environ.get("RANK", "0"))
+    if world > 1:
+        dist.init_process_group("gloo" if a.cpu else "nccl")
+    dev = int(os.environ.get("LOCAL_RANK", "0"))
+    if not a.cpu:
+        torch.cuda.set_device(dev)
+    random.seed(a.seed + rank), np.random.seed(a.seed + rank), torch.manual_seed(a.seed)
+    big = (not a.cpu) and torch.cuda.is_bf16_supported() and torch.cuda.get_device_properties(dev).total_memory > 20e9
+    qlora = not a.cpu and (a.qlora or not big)
+    dt = torch.float32 if a.cpu else (torch.float16 if qlora else torch.bfloat16)
+    cfg = dict(CFG, base=os.path.basename(a.base.rstrip("/")), lam=a.lam, disc_tokens=a.disc_tokens,
+               mode="qlora-fp16" if qlora else ("cpu" if a.cpu else "lora-bf16"), gpus=world)
+    if rank == 0:
+        log(f"mode {cfg['mode']}, {world} process(es)")
     T = Tok(AutoTokenizer.from_pretrained(a.base), cfg)
-    m = load_model(a.base, a.cpu, False, dt)
-    m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-    m.enable_input_require_grads()
+    m = load_model(a.base, a.cpu, qlora, dt, dev)
+    if qlora:
+        m = prepare_model_for_kbit_training(m, use_gradient_checkpointing=True,
+                                            gradient_checkpointing_kwargs={"use_reentrant": False})
+    else:
+        m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        m.enable_input_require_grads()
     m = get_peft_model(m, LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
                                      target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
-    m.print_trainable_parameters()
+    params = [p for p in m.parameters() if p.requires_grad]
+    if qlora:
+        for p in params:
+            p.data = p.data.float()
+    if rank == 0:
+        m.print_trainable_parameters()
     core, head = m.get_base_model().model, m.get_base_model().lm_head
     d = pd.read_parquet(a.data)
     if a.limit:
         d = d.iloc[: a.limit]
     fam = families(cfg["tags"])
     fam_of = {i: k for k, v in fam.items() for i in v}
-    opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.0)
-    steps_plan = math.ceil(len(d) / a.accum)
-    warm = max(1, int(0.03 * steps_plan))
-    sched = lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / max(1, steps_plan))))
+    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0)
+    scaler = torch.amp.GradScaler("cuda", enabled=qlora)
+    total = math.ceil(len(d) / (a.accum * world))
+    plan = {"steps": total, "warm": max(1, int(0.03 * total))}
+    sched = lambda s: min(1.0, (s + 1) / plan["warm"]) * 0.5 * (1 + math.cos(math.pi * min(1.0, s / max(1, plan["steps"]))))
     m.train()
     stats, step, t_start, last_save = [], 0, time.time(), time.time()
 
     def save(tag=""):
+        if rank:
+            return
         m.save_pretrained(a.out)
-        json.dump(dict(cfg, steps=step, passages=step * a.accum, minutes=(time.time() - t_start) / 60,
+        json.dump(dict(cfg, steps=step, passages=step * a.accum * world, minutes=(time.time() - t_start) / 60,
                        log=stats[-200:]), open(os.path.join(a.out, "writer2.json"), "w"), indent=1)
         log(f"saved {tag} step {step}")
 
-    rows = d.to_dict("records")
+    rows = d.to_dict("records")[rank::world]
+    amp = torch.autocast("cuda", dtype=torch.float16, enabled=qlora)
     for k, r in enumerate(rows):
         y = int(r["y"])
         mates = list(r["mates"])
@@ -146,42 +174,55 @@ def train(a):
         ctx = T.context(mates)
         x = T.text(r["text"])
         if len(x) < 8:
-            continue
+            x = x + T.ids(" .") * 8     # keep every process on the same number of backward passes per step
         sib = [c for c in fam[fam_of[y]] if c != y]
         other = [c for c in range(len(cfg["tags"])) if fam_of[c] != fam_of[y]]
         neg = sib + random.sample(other, 1 if sib else 2)
-        lp_true = batch_scores(core, head, T, ctx, x, [y], True)[0]
+        with amp:
+            lp_true = batch_scores(core, head, T, ctx, x, [y], True)[0]
+            xd = x[: a.disc_tokens]
+            lp_neg = batch_scores(core, head, T, ctx, xd, neg, True)
         lm = -lp_true.mean()
-        xd = x[: a.disc_tokens]
-        lp_neg = batch_scores(core, head, T, ctx, xd, neg, True)
         s = torch.cat([lp_true[: len(xd)].sum()[None], lp_neg.sum(1)])
         disc = F.cross_entropy((cfg["tau"] * s)[None], torch.zeros(1, dtype=torch.long, device=s.device))
-        loss = (lm + a.lam * disc) / a.accum
-        loss.backward()
+        scaler.scale((lm + a.lam * disc) / a.accum).backward()
         stats.append([round(float(lm), 4), round(float(disc), 4), int(s.argmax() == 0)])
         if (k + 1) % a.accum:
             continue
+        if world > 1:
+            for p in params:
+                if p.grad is None:
+                    p.grad = torch.zeros_like(p)
+                dist.all_reduce(p.grad)
+                p.grad /= world
         for g in opt.param_groups:
             g["lr"] = a.lr * sched(step)
-        torch.nn.utils.clip_grad_norm_([p for p in m.parameters() if p.requires_grad], 1.0)
-        opt.step(), opt.zero_grad(set_to_none=True)
+        scaler.unscale_(opt)
+        torch.nn.utils.clip_grad_norm_(params, 1.0)
+        scaler.step(opt), scaler.update(), opt.zero_grad(set_to_none=True)
         step += 1
         el = time.time() - t_start
-        if step == 20:   # size the run to the time budget, as train_reader.py does
-            per = el / step
-            steps_plan = min(steps_plan, int(a.budget_h * 3600 / per))
-            warm = max(1, int(0.03 * steps_plan))
-            log(f"{per:.2f} s/step -> {steps_plan} of {math.ceil(len(d) / a.accum)} planned steps")
-        if step % 20 == 0:
+        if step == 20:   # size the run to the time budget; every process takes rank 0's plan
+            n = torch.tensor([min(total, int(a.budget_h * 3600 / (el / step)))], device="cpu" if a.cpu else f"cuda:{dev}")
+            if world > 1:
+                dist.broadcast(n, 0)
+            plan["steps"] = int(n.item())
+            plan["warm"] = max(1, int(0.03 * plan["steps"]))
+            if rank == 0:
+                log(f"{el / step:.2f} s/step ({a.accum * world} passages) -> {plan['steps']} of {total} planned steps")
+        if step % 20 == 0 and rank == 0:
             s_ = np.array(stats[-20 * a.accum:])
-            log(f"step {step}/{steps_plan} lm {s_[:, 0].mean():.3f} disc {s_[:, 1].mean():.3f} "
-                f"true-best {s_[:, 2].mean():.3f} eta {(steps_plan - step) * el / step / 60:.0f} min")
+            log(f"step {step}/{plan['steps']} lm {s_[:, 0].mean():.3f} disc {s_[:, 1].mean():.3f} "
+                f"true-best {s_[:, 2].mean():.3f} eta {(plan['steps'] - step) * el / step / 60:.0f} min")
         if time.time() - last_save > 1800:
             save("(periodic)")
             last_save = time.time()
-        if step >= steps_plan:
+        if step >= plan["steps"]:
             break
     save("(final)")
+    if world > 1:
+        dist.barrier()
+        dist.destroy_process_group()
 
 
 @torch.inference_mode()
@@ -251,6 +292,7 @@ if __name__ == "__main__":
     ap.add_argument("--shards", type=int, default=1)
     ap.add_argument("--deadline", type=float, default=0)
     ap.add_argument("--no4bit", action="store_true")
+    ap.add_argument("--qlora", action="store_true", help="force 4-bit training even on a large GPU")
     ap.add_argument("--cpu", action="store_true")
     a = ap.parse_args()
     if a.out and a.cmd == "train":
